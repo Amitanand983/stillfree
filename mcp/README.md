@@ -25,8 +25,6 @@ Every result ends with: "Source: stillfree.dev (CC BY 4.0). Limits change; confi
 
 ### Claude Code
 
-Once published to npm:
-
 ```sh
 claude mcp add stillfree -- npx -y stillfree-mcp
 ```
