@@ -1,0 +1,104 @@
+{
+  "id": "jetbrains-student-pack",
+  "name": "JetBrains Student Pack",
+  "url": "https://www.jetbrains.com/academy/student-pack/",
+  "summary": "All JetBrains IDEs, free coding courses and a JetBrains AI Pro trial for verified students, for as long as you study. Several single IDEs are free for students without verification.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "All JetBrains IDEs, courses and an AI Pro trial",
+      "quote": "For broader access to all JetBrains IDEs, free coding courses, and a JetBrains AI Pro trial",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "highlight": 3
+    },
+    {
+      "what": "How to qualify",
+      "value": "University email, ISIC/ITIC card or GitHub Student Pack",
+      "quote": "Verify your student status with your university email address, ISIC/ITIC card, or GitHub Student Developer Pack.",
+      "source": "https://www.jetbrains.com/academy/student-pack/"
+    },
+    {
+      "what": "How long",
+      "value": "While you study",
+      "quote": "Access tools at no cost for the duration of your studies",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "highlight": 2
+    },
+    {
+      "what": "IDEs included",
+      "value": "10 JetBrains IDEs, full versions",
+      "quote": "10 JetBrains IDEs – the full versions of IntelliJ IDEA and PyCharm, plus GoLand, PhpStorm, and others.",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Devices",
+      "value": "Use the free IDE licence on multiple devices",
+      "quote": "Yes! Just like a regular individual subscription, the JetBrains Student Pack allows you to use your free JetBrains IDE license on multiple devices.",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "limit"
+    },
+    {
+      "what": "Single-IDE option",
+      "value": "One IDE with no student verification",
+      "quote": "For students who only need one IDE for a class, a personal project, or the language they’re learning – no student verification required.",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Programme eligibility",
+      "value": "Accredited programmes lasting longer than one year",
+      "quote": "Student licenses are available only to those enrolled in accredited educational programs lasting longer than one year.",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Renewal",
+      "value": "Renew with the link in your JetBrains Account",
+      "quote": "To renew your free access, simply use the renewal link, which you can find in your JetBrains Account or in the automatic email reminder we send two weeks before your subscription expires.",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "watch"
+    },
+    {
+      "what": "Non-commercial use",
+      "value": "Licences are for non-commercial educational use only",
+      "quote": "JetBrains IDE licenses for students are strictly for non-commercial educational purposes, including academic research.",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "watch"
+    },
+    {
+      "what": "AI tools",
+      "value": "AI tools are a limited trial",
+      "quote": "The Student Pack includes a limited trial of JetBrains AI tools built into your IDE",
+      "source": "https://www.jetbrains.com/academy/student-pack/",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.jetbrains.com/academy/student-pack/",
+      "title": "JetBrains Student Pack"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No card required",
+      "source": "https://www.jetbrains.com/academy/student-pack/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-08"
+}

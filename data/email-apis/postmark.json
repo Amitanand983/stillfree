@@ -1,0 +1,123 @@
+{
+  "id": "postmark",
+  "name": "Postmark",
+  "url": "https://postmarkapp.com/",
+  "summary": "Transactional email with a free developer plan of 100 emails a month to test your integration. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "100 emails a month",
+      "quote": "Test your integration with 100 emails/month",
+      "source": "https://postmarkapp.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "emails",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Free plan duration",
+      "value": "Never expires",
+      "quote": "Everyone starts on our free Developer plan, which includes 100 emails every month. And it never expires or runs out.",
+      "source": "https://postmarkapp.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "At the Free limit",
+      "value": "No overages allowed",
+      "quote": "We offer a Free Developer plan that is limited to 100 emails a month with no monthly overages allowed.",
+      "source": "https://postmarkapp.com/support/article/1107-how-does-monthly-pricing-work",
+      "kind": "overage"
+    },
+    {
+      "what": "What counts as an email",
+      "value": "Sent, sandboxed and inbound messages each count as 1, and each CC or BCC address counts as 1 more",
+      "quote": "A sent Transactional or Broadcast message, a Sandboxed test message, and a processed Inbound message all count as 1 email.",
+      "source": "https://postmarkapp.com/support/article/1107-how-does-monthly-pricing-work",
+      "kind": "watch"
+    },
+    {
+      "what": "No middle tier",
+      "value": "No plan between 100 and 10,000 emails a month",
+      "quote": "We do not offer a tier between 100 emails/month (our free developer plan) and 10,000 emails/month.",
+      "source": "https://postmarkapp.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Basic plan",
+      "value": "$15 a month for 10,000 emails a month",
+      "quote": "Basic $15.00/mo For solo developers and smaller teams Starting at 10,000 emails/month.",
+      "source": "https://postmarkapp.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 15,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Bootstrapper credit",
+      "value": "$75 account credit for eligible paid accounts",
+      "quote": "we’re happy to support our fellow bootstrappers with a 75$ credit.",
+      "source": "https://postmarkapp.com/support/article/1285-pricing-billing-faq",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Bootstrapper credit: who qualifies",
+      "value": "Fully launched, no outside funding, charging for the product",
+      "quote": "To be eligible for the Bootstrapper credits you should be fully launched, not receiving any outside funding, and charging for your product.",
+      "source": "https://postmarkapp.com/support/article/1285-pricing-billing-faq",
+      "kind": "eligibility"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No Credit Card Required",
+      "source": "https://postmarkapp.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://account.postmarkapp.com/sign_up",
+    "docs_url": "https://postmarkapp.com/developer/user-guide/send-email-with-api",
+    "key_env": "POSTMARK_SERVER_TOKEN"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Use a server token (API Tokens tab of your Postmark server).\ncurl https://api.postmarkapp.com/email \\\n  -H \"Accept: application/json\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"X-Postmark-Server-Token: $POSTMARK_SERVER_TOKEN\" \\\n  -d '{\"From\": \"you@your-domain\", \"To\": \"someone@your-domain\", \"Subject\": \"Hello\", \"TextBody\": \"It works\"}'",
+    "base_url_quote": "https://api.postmarkapp.com/email",
+    "base_url_source": "https://postmarkapp.com/developer/user-guide/send-email-with-api"
+  },
+  "next_plan": "Basic plan",
+  "sources": [
+    {
+      "url": "https://postmarkapp.com/pricing",
+      "title": "Postmark pricing"
+    },
+    {
+      "url": "https://postmarkapp.com/support/article/1107-how-does-monthly-pricing-work",
+      "title": "Postmark pricing"
+    },
+    {
+      "url": "https://postmarkapp.com/support/article/1285-pricing-billing-faq",
+      "title": "Postmark pricing"
+    }
+  ],
+  "category": "email-apis",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,62 @@
+name: CI
+
+# Minutes: GitHub bills each job rounded up to a whole minute, so everything runs in one job.
+# Changes to docs/ or Markdown files at the root only don't run CI: nothing here reads them.
+
+on:
+  pull_request:
+    paths-ignore: ['docs/**', '*.md']
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '*.md']
+
+# A newer push to a pull request stops the older run. Every push to main finishes its checks.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # the quote checks compare with the pull request's base commit
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        id: install
+      - run: npm run validate
+      - run: npm test
+      - run: node scripts/check-embeddings.ts
+      - run: npm run build
+      - run: npm test --prefix mcp
+
+      # Pull requests only. These also run when a step above failed, so one run shows every problem.
+      - name: Check numbers in changed facts
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.install.outcome == 'success' }}
+        env:
+          QUOTE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/evidence-numbers.mjs --strict --base "$QUOTE_BASE_SHA"
+      - name: Check changed entry and history quotes
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.install.outcome == 'success' }}
+        env:
+          QUOTE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          QUOTE_NO_DOTENV: '1'
+          # Reads pages that need JavaScript (TinyFetch). Secrets aren't passed to pull requests from forks,
+          # so those still check raw HTML only, as before.
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
+        run: |
+          git diff --name-only -z --no-renames --diff-filter=AM "$QUOTE_BASE_SHA" HEAD -- 'data/*/*.json' 'data/changes.json' 'data/graveyard.json' > "$RUNNER_TEMP/quote-paths"
+          mapfile -d '' -t files < "$RUNNER_TEMP/quote-paths"
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No evidence files changed."
+            exit 0
+          fi
+          npm run check-quotes -- "${files[@]}"

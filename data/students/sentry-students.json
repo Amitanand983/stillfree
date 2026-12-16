@@ -1,0 +1,94 @@
+{
+  "id": "sentry-students",
+  "name": "Sentry for students",
+  "url": "https://sentry.io",
+  "summary": "A larger Sentry plan for students (50K errors, Team features) for a year, renewable, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "50K errors, 100K transactions, Team features, 1 year (renewable)",
+      "quote": "Students enjoy: 50K errors, 100K transactions, 1GB attachments, 500 replays, Team features, 1 yr limit (can renew)",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "Team members",
+      "value": "Unlimited team members",
+      "quote": "Unlimited team members, 50K errors, 5GB logs, 5M spans, 500 replays,",
+      "source": "https://sentry.io/for/education",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Seer credits",
+      "value": "$20 of Seer credits a month for 1 year",
+      "quote": "and $20 Seer credits per month for free for 1 year",
+      "source": "https://sentry.io/for/education",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Who qualifies (Sentry page)",
+      "value": "Students, teachers and university researchers",
+      "quote": "If you're a student, teacher, or work in research at a university, you can use Sentry for free.",
+      "source": "https://sentry.io/for/education",
+      "kind": "eligibility"
+    },
+    {
+      "what": "How to activate",
+      "value": "Eligible once you hold the GitHub Student Developer Pack",
+      "quote": "When you receive your GitHub Student Developer Pack you become eligible for a free Sentry education account.",
+      "source": "https://sentry.io/for/education",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Paid step",
+      "value": "$29 a month (Team plan)",
+      "quote": "Team $29/mo $29/mo For teams that need more powerful debugging",
+      "source": "https://sentry.io/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://sentry.io/for/education",
+      "title": "Sentry for students docs"
+    },
+    {
+      "url": "https://sentry.io/pricing/",
+      "title": "Sentry for students pricing"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

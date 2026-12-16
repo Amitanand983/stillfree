@@ -1,0 +1,70 @@
+---
+import { FREE_TYPE, formatDate, host, limitShort, type Entry } from '../lib/data';
+import { primaryMetric, secondaryMetric, proofKey, sameProof } from '../lib/entry-card';
+import Logo from './Logo.astro';
+import CopyButton from './CopyButton.astro';
+import type { SortValues } from '../lib/sort';
+import { worth, moneyRange } from '../lib/worth';
+interface Props { entry: Entry; sort?: SortValues }
+const { entry: e, sort } = Astro.props;
+const sortData = sort && Object.keys(sort).length
+  ? JSON.stringify(Object.fromEntries(Object.entries(sort).map(([k, { v, i }]) => {
+      const l = e.limits[i];
+      // For one-off credits show only the provider's wording, not eligibility glosses.
+      const value = l.n?.unlimited ? `Unlimited, per ${e.name}` : l.n?.per === 'once' ? l.quote : limitShort(l);
+      return [k, [v, l.what, value, l.quote, l.source, l.quote_context ?? '']];
+    })))
+  : undefined;
+const lim = primaryMetric(e.limits);
+const second = secondaryMetric(e.limits, lim);
+const catchFact = e.limits.find((l) => ['watch', 'eligibility', 'overage'].includes(l.kind ?? '') && l.quote && l.source);
+const w = worth(e);
+const chips = [
+  e.signup.card_required.value === false && 'No card',
+  e.signup.card_required.value === true && 'Card needed',
+  e.signup.phone_required.value === false && 'No phone',
+  e.signup.phone_required.value === true && 'Phone needed',
+].filter(Boolean) as string[];
+---
+<article data-card data-type={e.free_type} data-nocard={String(e.signup.card_required.value === false)} data-sort={sortData}
+  class="glow-card flex min-w-0 flex-col rounded-2xl border border-line bg-sheet p-5 transition-[border-color,box-shadow] duration-200 hover:border-free hover:shadow-[0_18px_40px_-24px_rgba(35,33,29,0.35)]">
+  <div class="flex items-center gap-3">
+    <Logo id={e.id} name={e.name} class="size-10" />
+    <div class="min-w-0 flex-1">
+      <h3 class="font-semibold"><a href={`/${e.category}/${e.id}`} class="break-words hover:text-free">{e.name}</a></h3>
+      <p class="break-all text-xs text-muted">{host(e.url)}</p>
+    </div>
+    <span class="shrink-0 rounded-full bg-free-soft px-2.5 py-0.5 text-xs text-free">{FREE_TYPE[e.free_type]}</span>
+  </div>
+  {e.ends && <p data-ends={e.ends.date} class="expiry-badge mt-4 w-fit rounded-md px-2 py-0.5 text-xs font-medium">Ends {formatDate(e.ends.date)}</p>}
+  <div class="mt-5 grid grid-cols-1 gap-3 border-y border-line py-4">
+    <div class="min-w-0">
+      <p class="text-sm text-muted" data-lim-what>{lim.what}</p>
+      <p class="break-words text-xl leading-snug font-semibold tracking-tight tabular-nums" data-lim-value>{lim.n?.unlimited ? `Unlimited, per ${e.name}` : limitShort(lim)}</p>
+    </div>
+    {second && <div data-secondary-metric class="min-w-0">
+      <p class="text-sm text-muted">{second.what}</p>
+      <p class="break-words text-xl leading-snug font-semibold tracking-tight tabular-nums">{second.n?.unlimited ? `Unlimited, per ${e.name}` : limitShort(second)}</p>
+    </div>}
+  </div>
+  <p class="mt-2 hidden text-xs text-muted" data-lim-none>No number to compare for this sort.</p>
+  {catchFact && <p class="mt-3 text-sm leading-relaxed"><span class="font-semibold">Check:</span> {catchFact.what}: {catchFact.value}</p>}
+  {chips.length > 0 && <ul class="mt-3 flex flex-wrap gap-1.5 text-xs">{chips.map((c) => <li class="rounded-full border border-line px-2 py-0.5">{c}</li>)}</ul>}
+  <details class="mt-4 text-sm">
+    <summary class="tap cursor-pointer font-medium text-free">View proof</summary>
+    <div class="mt-2 space-y-3 leading-relaxed">
+      <div><p class="mt-1 text-xs text-muted" data-lim-context>{lim.quote_context ?? ''}</p><span class="evidence" data-lim-quote>{lim.quote}</span><a data-lim-source href={lim.source} class="tap-zone text-xs text-free underline underline-offset-4" target="_blank" rel="noopener noreferrer">Source for this limit</a></div>
+      {second && <div data-secondary-metric data-secondary-proof={proofKey(second)} hidden={sameProof(lim, second)}>{second.quote_context && <p class="mt-1 text-xs text-muted">{second.quote_context}</p>}<span class="evidence">{second.quote}</span><a href={second.source} class="tap-zone text-xs text-free underline underline-offset-4" target="_blank" rel="noopener noreferrer">Source for {second.what}</a></div>}
+      {catchFact && <div data-catch-proof={proofKey(catchFact)} hidden={sameProof(lim, catchFact) || !!(second && sameProof(second, catchFact))}>{catchFact.quote_context && <p class="mt-1 text-xs text-muted">{catchFact.quote_context}</p>}<span class="evidence">{catchFact.quote}</span><a href={catchFact.source} class="tap-zone text-xs text-free underline underline-offset-4" target="_blank" rel="noopener noreferrer">Source for {catchFact.what}</a></div>}
+    </div>
+  </details>
+  {w && <p class="mt-3 text-xs text-muted">Worth {moneyRange(w.low, w.high, w.currency)} a month at {e.name}’s own rates</p>}
+  <div class="mt-auto pt-5"><div class="border-t border-line pt-4">
+    <p class="text-xs text-muted"><span class="fresh-dot" aria-hidden="true"></span><span data-checked={e.last_verified}>Checked {formatDate(e.last_verified)}</span></p>
+    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
+      <a href={`/${e.category}/${e.id}`} class="tap-zone text-free underline underline-offset-4">Details<span class="sr-only"> for {e.name}</span></a>
+      <a href={`/compare?ids=${e.id}`} class="tap-zone text-free underline underline-offset-4">Compare<span class="sr-only"> {e.name}</span></a>
+      {e.snippet && <CopyButton text={e.snippet.code} />}
+    </div>
+  </div></div>
+</article>

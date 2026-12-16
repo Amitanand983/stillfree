@@ -1,0 +1,78 @@
+{
+  "id": "nvidia-build",
+  "name": "NVIDIA API Catalog (build.nvidia.com)",
+  "category": "llm-apis",
+  "url": "https://build.nvidia.com/",
+  "summary": "NVIDIA advertises free inference on hosted models; limits and sign-up terms are not published on its official pages.",
+  "free_type": "free-tier",
+  "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "moonshotai/kimi-k3.1-pro"
+  ],
+  "limits": [
+    {
+      "what": "Free inference",
+      "value": "Stated, no limits published",
+      "quote": "Free inference with leading models",
+      "source": "https://build.nvidia.com/",
+      "highlight": 1
+    },
+    {
+      "what": "Free serverless APIs",
+      "value": "For development",
+      "quote": "Free serverless APIs for development",
+      "source": "https://build.nvidia.com/settings/api-keys",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Developer Program terms",
+      "value": "Signing in means joining the NVIDIA Developer Program and accepting the Technology Access Terms of Use",
+      "quote": "By proceeding, I agree to join the NVIDIA Developer Program and accept the NVIDIA Technology Access Terms of Use",
+      "source": "https://build.nvidia.com/settings/api-keys",
+      "kind": "watch"
+    },
+    {
+      "what": "No free limit increases",
+      "value": "Forum post quoting a moderator: free tier limits depend on model and traffic, with no official way to raise them (not an official docs page)",
+      "quote": "There is no official way to circumvent this rate limit or to receive a rate limit increase on that same tier.",
+      "source": "https://forums.developer.nvidia.com/t/api-credit-rate-limit-increase-request-for-build-nvidia-com-free-tier/382934",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://build.nvidia.com/",
+    "docs_url": "https://docs.api.nvidia.com/",
+    "key_env": "NVIDIA_API_KEY"
+  },
+  "sources": [
+    {
+      "url": "https://build.nvidia.com/",
+      "title": "NVIDIA API Catalog"
+    },
+    {
+      "url": "https://build.nvidia.com/settings/api-keys",
+      "title": "NVIDIA API Catalog (build.nvidia.com) docs"
+    },
+    {
+      "url": "https://forums.developer.nvidia.com/t/api-credit-rate-limit-increase-request-for-build-nvidia-com-free-tier/382934",
+      "title": "NVIDIA API Catalog (build.nvidia.com) docs"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

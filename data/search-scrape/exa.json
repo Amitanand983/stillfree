@@ -1,0 +1,148 @@
+{
+  "id": "exa",
+  "name": "Exa",
+  "url": "https://exa.ai/",
+  "summary": "Starter search API for individuals: $10 in free credits per month (about 2,500 Lite searches), with no payment method required.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly credits (Starter)",
+      "value": "$10 a month (about 2,500 Lite searches)",
+      "quote": "$10 of free credits per month (about 2,500 Lite searches)",
+      "source": "https://exa.ai/pricing",
+      "n": {
+        "amount": 10,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Rate limit (Starter)",
+      "value": "10 searches per second",
+      "quote": "10 Search QPS",
+      "source": "https://exa.ai/pricing",
+      "n": {
+        "amount": 10,
+        "unit": "searches",
+        "per": "second"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "One-time onboarding bonus",
+      "value": "$10 extra credits, does not expire",
+      "quote": "A user’s first team also earns a one-time $10 bonus when that user completes onboarding in the dashboard. The bonus does not expire.",
+      "source": "https://docs.exa.ai/reference/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Results per search (Starter)",
+      "value": "Up to 100",
+      "quote": "Up to 100 results per search",
+      "source": "https://exa.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Agent concurrency (Starter)",
+      "value": "50 runs at once",
+      "quote": "50 Agent concurrency",
+      "source": "https://exa.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Contents rate",
+      "value": "100 a second on every plan",
+      "quote": "/contents 100 QPS 100 QPS 100 QPS",
+      "source": "https://docs.exa.ai/reference/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "requests",
+        "per": "second"
+      }
+    },
+    {
+      "what": "Free credits do not carry over",
+      "value": "Unused free credits are lost each month",
+      "quote": "The grant does not accumulate: unused free credits from one month do not carry into the next, so this grant never holds more than $10 at a time.",
+      "source": "https://docs.exa.ai/reference/rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "First team only",
+      "value": "Only a user's first team gets the monthly grant",
+      "quote": "Only a user’s first team receives the monthly grant.",
+      "source": "https://docs.exa.ai/reference/rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "No Snapshot",
+      "value": "Exa Snapshot is not on Starter",
+      "quote": "The Starter plan (free) does not include Exa Snapshot.",
+      "source": "https://docs.exa.ai/reference/rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Developer plan",
+      "value": "Pay as you go, search from $4 per 1,000 requests",
+      "quote": "Pay as you go No commitment. Search from $4 per 1k requests.",
+      "source": "https://exa.ai/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Exa Startup Program",
+      "value": "Up to $15,000 in credits for eligible startups, on approval",
+      "quote": "For eligible startups: up to $15,000 in Exa credits, with starting credits on approval and more unlocked 1:1 as you grow.",
+      "source": "https://exa.ai/pricing",
+      "kind": "eligibility"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "$10 credits a month plus a $10 bonus, no payment method required FOR INDIVIDUALS",
+      "source": "https://exa.ai/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://dashboard.exa.ai/api-keys",
+    "docs_url": "https://exa.ai/docs/search/quickstart",
+    "key_env": "EXA_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl -s -X POST https://api.exa.ai/search \\\n  -H \"Authorization: Bearer $EXA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"free LLM APIs for developers\", \"type\": \"auto\"}'",
+    "base_url_quote": "https://api.exa.ai/search",
+    "base_url_source": "https://exa.ai/docs/search/quickstart"
+  },
+  "sources": [
+    {
+      "url": "https://exa.ai/pricing",
+      "title": "Exa pricing"
+    },
+    {
+      "url": "https://docs.exa.ai/reference/rate-limits",
+      "title": "Exa docs"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

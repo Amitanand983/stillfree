@@ -1,0 +1,39 @@
+{
+  "id": "astro-examples",
+  "name": "Astro starter templates",
+  "url": "https://github.com/withastro/astro/tree/main/examples",
+  "summary": "Official Astro starter projects in the Astro repo, MIT licensed.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence (repo)",
+      "value": "MIT",
+      "quote": "MIT License",
+      "source": "https://raw.githubusercontent.com/withastro/astro/main/LICENSE",
+      "highlight": 1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/withastro/astro/main/LICENSE",
+      "title": "Astro licence"
+    }
+  ],
+  "category": "templates",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

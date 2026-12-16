@@ -1,0 +1,191 @@
+{
+  "id": "resend",
+  "name": "Resend",
+  "url": "https://resend.com/",
+  "summary": "Email API for developers with a free-forever plan limited to 100 emails a day.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Daily limit (Free)",
+      "value": "100 emails",
+      "quote": "Daily limit 100",
+      "source": "https://resend.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "emails",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Plan",
+      "value": "Free forever",
+      "quote": "No, but we provide a free-forever plan",
+      "source": "https://resend.com/pricing"
+    },
+    {
+      "what": "Emails per month (Free)",
+      "value": "3,000 a month",
+      "quote": "daily email quota of 100 emails/day and 3,000 emails/month.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 3000,
+        "unit": "emails",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Received emails count",
+      "value": "Inbound emails count toward the daily and monthly quota",
+      "quote": "Each received email counts as 1 email against your daily and monthly limits, just like sent emails.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Marketing contacts (Free)",
+      "value": "Unlimited emails to up to 1,000 contacts",
+      "quote": "Marketing emails: unlimited emails to up to 1,000 contacts per month.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "contacts",
+        "per": "month"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Domains (Free)",
+      "value": "Up to 3 verified domains",
+      "quote": "Domains: up to 3 verified domains.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Data retention",
+      "value": "30 days on every plan",
+      "quote": "Resend retains email data for 30 days across all plans (Free, Pro, and Scale).",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Email not retried at the quota",
+      "value": "Resend does not queue or retry the blocked email",
+      "quote": "Resend doesn’t queue or retry that email.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Extra emails on Free",
+      "value": "Not available",
+      "quote": "Free $0/mo 3,000 Not available",
+      "source": "https://resend.com/docs/knowledge-base/what-is-resend-pricing",
+      "kind": "overage",
+      "quote_context": "Transactional plans table, Free row. Columns: Plan, Price, Emails/mo, Overage per 1,000 emails"
+    },
+    {
+      "what": "Over the contact limit",
+      "value": "You can add contacts but cannot send broadcasts until under the limit",
+      "quote": "You can add more contacts beyond your plan’s limit, but you won’t be able to send broadcasts until you upgrade your plan or remove contacts to get back within the limit.",
+      "source": "https://resend.com/docs/api-reference/rate-limit",
+      "kind": "overage"
+    },
+    {
+      "what": "Pro plan (transactional)",
+      "value": "$20 a month for 50,000 emails a month",
+      "quote": "Pro $20/mo 50,000 $0.90",
+      "source": "https://resend.com/docs/knowledge-base/what-is-resend-pricing",
+      "kind": "paid",
+      "quote_context": "Transactional plans table, Pro row. Columns: Plan, Price, Emails/mo, Overage per 1,000 emails",
+      "price": {
+        "amount": 20,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Pro Marketing plan",
+      "value": "$40 a month for 5,000 contacts",
+      "quote": "Pro Marketing $40/mo 5,000",
+      "source": "https://resend.com/docs/knowledge-base/what-is-resend-pricing",
+      "kind": "paid",
+      "quote_context": "Marketing plans table, Pro Marketing row. Columns: Plan, Price, Contacts/mo"
+    },
+    {
+      "what": "Bounce rate",
+      "value": "Keep bounces under 4% or sending may be paused",
+      "quote": "Maintaining a bounce rate above 4% may result in a temporary pause in sending until the bounce rate is reduced.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Spam rate",
+      "value": "Keep spam complaints under 0.08% or sending may be paused",
+      "quote": "Maintaining a spam rate over 0.08% may result in a temporary pause in sending until the spam rate is reduced.",
+      "source": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Nonprofit discount",
+      "value": "50% off paid plans for registered nonprofits",
+      "quote": "Registered nonprofits can apply for 50% off paid plans at resend.com/nonprofits.",
+      "source": "https://resend.com/pricing",
+      "kind": "eligibility"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://resend.com/api-keys",
+    "docs_url": "https://resend.com/docs/api-reference/emails/send-email",
+    "key_env": "RESEND_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Send from an address on a domain you have verified in Resend.\ncurl -X POST https://api.resend.com/emails \\\n  -H \"Authorization: Bearer $RESEND_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": \"you@your-domain\", \"to\": [\"someone@your-domain\"], \"subject\": \"Hello\", \"html\": \"<p>It works</p>\"}'",
+    "base_url_quote": "https://api.resend.com/emails",
+    "base_url_source": "https://resend.com/docs/api-reference/emails/send-email"
+  },
+  "next_plan": "Pro plan (transactional)",
+  "sources": [
+    { "url": "https://resend.com/llms.txt", "title": "Resend product and plan information" },
+    {
+      "url": "https://resend.com/pricing",
+      "title": "Resend pricing"
+    },
+    {
+      "url": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+      "title": "Resend docs"
+    },
+    {
+      "url": "https://resend.com/docs/knowledge-base/what-is-resend-pricing",
+      "title": "Resend pricing"
+    },
+    {
+      "url": "https://resend.com/docs/api-reference/rate-limit",
+      "title": "Resend docs"
+    }
+  ],
+  "category": "email-apis",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Resend has a free plan with no credit card required: 3,000 transactional emails a month (up to 100 a day) and 1,000 marketing contacts.",
+      "source": "https://resend.com/llms.txt"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

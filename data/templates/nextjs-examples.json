@@ -1,0 +1,50 @@
+{
+  "id": "nextjs-examples",
+  "name": "Next.js examples",
+  "url": "https://github.com/vercel/next.js/tree/canary/examples",
+  "summary": "Official Next.js example apps in the Next.js repo, MIT licensed.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence (repo)",
+      "value": "MIT",
+      "quote": "The MIT License (MIT)",
+      "source": "https://raw.githubusercontent.com/vercel/next.js/canary/license.md",
+      "highlight": 1
+    },
+    {
+      "what": "Examples can be removed",
+      "value": "Examples are removed if they break on the current release or lose a maintainer",
+      "quote": "An example becomes an eviction candidate when any of the following is true and there is no maintainer stepping forward",
+      "source": "https://github.com/vercel/next.js/tree/canary/examples",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/vercel/next.js/canary/license.md",
+      "title": "Next.js licence"
+    },
+    {
+      "url": "https://github.com/vercel/next.js/tree/canary/examples",
+      "title": "Next.js examples docs"
+    }
+  ],
+  "category": "templates",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

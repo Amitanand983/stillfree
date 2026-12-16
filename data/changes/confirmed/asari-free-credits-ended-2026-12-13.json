@@ -1,0 +1,22 @@
+{
+  "id": "asari-free-credits-ended-2026-12-13",
+  "entryId": "asari",
+  "category": "llm-apis",
+  "provider": "Asari AI",
+  "fact": "Free inference credits",
+  "date": "2026-12-13",
+  "type": "ended",
+  "old": {
+    "value": "$20 in free credits",
+    "quote": "Get $20 in free credits. Limited spots available through Dec 31."
+  },
+  "new": {
+    "value": "our initial promotional credits have all been claimed",
+    "quote": "Due to high demand, our initial promotional credits have all been claimed."
+  },
+  "source": "https://docs.google.com/forms/d/e/1FAIpQLSfYzaGx6A_4GLOxIr95TMdwt9FVRbwLWSMQWWebvIvvRNcRsg/viewform",
+  "oldSource": "https://asari.ai/",
+  "status": "confirmed",
+  "reviewReason": "The offer line is gone from asari.ai, the form linked there says the credits have all been claimed, and the billing docs say new organizations start with a $0 balance. Amit approved the ended record on 2026-12-13.",
+  "confirmedBy": "Amit"
+}

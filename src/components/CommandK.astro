@@ -1,0 +1,116 @@
+---
+// ⌘K: ranked search that loads its index on first open. Enter opens the highlighted result.
+---
+<dialog data-search-dialog aria-label="Search the directory" class="m-auto w-[min(36rem,calc(100vw-2rem))] max-sm:mt-[max(1rem,env(safe-area-inset-top))] k-glass rounded-2xl border border-line p-0 text-ink">
+  <input data-k-input type="search" aria-label="Search the directory" enterkeyhint="search" placeholder="Search providers, models, or what you want to build" autocomplete="off" aria-controls="k-list" class="w-full border-b border-line bg-transparent px-5 py-4 text-lg focus:outline-none" />
+  <ul id="k-list" data-k-list class="max-h-80 overflow-y-auto overscroll-contain p-2 max-sm:max-h-[min(20rem,45dvh)]"></ul>
+  <p data-k-empty hidden class="px-5 pb-3 text-sm text-muted"></p>
+  <a data-k-all hidden class="block border-t border-line px-5 py-3 text-sm text-muted hover:bg-paper hover:text-ink focus:bg-paper"></a>
+</dialog>
+<style>
+  /* Blur and dim the page behind the search box; plain dimming when the user asks for less transparency. */
+  dialog[data-search-dialog]::backdrop { -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+    background: radial-gradient(40rem 26rem at 50% 20%, rgb(79 211 160 / 0.28), transparent 70%), rgb(35 33 29 / 0.28); }
+  /* The panel itself: frosted, with soft green light inside so the glass reads. */
+  .k-glass { position: relative; overflow: hidden; isolation: isolate; border-color: rgb(255 255 255 / 0.75);
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.5));
+    -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8);
+    box-shadow: inset 0 1px 0 #fff, 0 40px 90px -30px rgb(20 80 60 / 0.55), 0 8px 24px -12px rgb(35 33 29 / 0.3); }
+  .k-glass::before, .k-glass::after { content: ''; position: absolute; z-index: -1; border-radius: 9999px; filter: blur(40px); pointer-events: none; }
+  .k-glass::before { width: 14rem; height: 10rem; left: -3rem; top: -4rem; background: #4fd3a0; opacity: .5; }
+  .k-glass::after { width: 14rem; height: 10rem; right: -3rem; bottom: -4rem; background: #7fe0c8; opacity: .5; }
+  :global(html[data-theme='dark']) .k-glass { border-color: rgb(255 255 255 / 0.2); background: linear-gradient(160deg, rgb(40 46 42 / 0.82), rgb(24 27 25 / 0.7)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 40px 90px -30px rgb(0 0 0 / 0.8); }
+  :global(html[data-theme='dark']) .k-glass::before, :global(html[data-theme='dark']) .k-glass::after { opacity: .3; }
+  [data-k-input] { border-bottom-color: rgb(120 140 130 / 0.25) !important; }
+  [data-k-list] :global(a) { transition: background-color .15s, transform .15s; }
+  [data-k-list] :global(a:hover), [data-k-list] :global(a:focus) { background: linear-gradient(160deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.4)) !important; box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgb(20 80 60 / 0.4); outline: none; }
+  :global(html[data-theme='dark']) [data-k-list] :global(a:hover), :global(html[data-theme='dark']) [data-k-list] :global(a:focus) { background: rgb(255 255 255 / 0.1) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2); }
+  dialog[data-search-dialog][open] { animation: search-enter 320ms cubic-bezier(.2,.8,.2,1); }
+  [data-k-input]:focus-visible { outline: 2px solid var(--color-free); outline-offset: -3px; }
+  @keyframes search-enter { from { opacity: 0; transform: translateY(0.75rem) scale(.96); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { dialog[data-search-dialog][open] { animation: none; } }
+  @media (prefers-reduced-transparency: reduce) { .k-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--color-sheet); } dialog[data-search-dialog]::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(35 33 29 / 0.55); } }
+</style>
+<script>
+  import { loadIndex, meaning, pickCurrent, esc, type IndexDoc } from '../lib/search-client';
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]')!;
+  const input = dialog.querySelector<HTMLInputElement>('[data-k-input]')!;
+  const list = dialog.querySelector<HTMLElement>('[data-k-list]')!;
+  const empty = dialog.querySelector<HTMLElement>('[data-k-empty]')!;
+  const all = dialog.querySelector<HTMLAnchorElement>('[data-k-all]')!;
+  const item = (d: IndexDoc, why = '') => `<li><a href="${d.url}" class="flex items-baseline justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-paper focus:bg-paper">
+    <span>${esc(d.name)}${why ? ` <span class="text-xs text-muted">${why}</span>` : ''}</span><span class="shrink-0 text-sm text-muted">${esc(d.cn)}</span></a></li>`;
+  let run = 0, timer = 0;
+  function showError() {
+    list.innerHTML = ''; all.hidden = true; empty.hidden = false;
+    empty.innerHTML = 'Search failed to load. <button type="button" data-retry class="tap-zone min-h-11 px-2 underline">Retry</button>';
+  }
+  empty.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-retry]')) filter(); });
+  async function filter() {
+    const q = input.value.trim();
+    const me = ++run;
+    let idx: Awaited<ReturnType<typeof loadIndex>>;
+    try { idx = await loadIndex(); } catch { if (me === run) showError(); return; }
+    if (me !== run) return;
+    if (!q) {
+      list.innerHTML = '';
+      empty.hidden = false; empty.textContent = 'Type a provider, a model, or a job like “send email”.';
+      all.hidden = true; return;
+    }
+    const words = idx.words(q, 8).map((h) => idx.byId.get(h.id)!);
+    const paint = (extra: IndexDoc[]) => {
+      if (me !== run) return;
+      list.innerHTML = words.map((d) => item(d)).join('') + extra.map((d) => item(d, 'related')).join('');
+      const n = words.length + extra.length;
+      empty.hidden = n > 0; empty.textContent = n ? '' : `Nothing matches “${q}” yet.`;
+      all.hidden = false; all.href = `/search?q=${encodeURIComponent(q)}`; all.textContent = `See all results for “${q}”`;
+    };
+    paint([]);
+    clearTimeout(timer);
+    timer = window.setTimeout(async () => {
+      const ids = await meaning(q);
+      if (!ids) return;
+      const seen = new Set(words.map((d) => d.id));
+      paint(ids.filter((id) => !seen.has(id)).slice(0, Math.max(0, 10 - words.length)).map((id) => idx.byId.get(id)!).filter(Boolean));
+    }, 300);
+  }
+  const open = () => { if (dialog.open) return; dialog.showModal(); input.value = ''; filter(); input.focus(); };
+  input.addEventListener('input', () => { list.innerHTML = ''; all.hidden = true; filter(); });
+  const links = () => [...dialog.querySelectorAll<HTMLAnchorElement>('[data-k-list] a, [data-k-all]:not([hidden])')];
+  dialog.addEventListener('keydown', (e) => {
+    const ls = links(), at = ls.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'Enter' && document.activeElement === input) {
+      e.preventDefault(); clearTimeout(timer); ++run;
+      const q = input.value;
+      if (q.trim()) pickCurrent(q, () => dialog.open ? input.value : '').then((first) => {
+        if (first && dialog.open && input.value === q) location.href = first.url;
+        else if (dialog.open && input.value === q) filter();
+      }).catch(() => { if (dialog.open && input.value === q) showError(); });
+    }
+    if (e.key === 'ArrowDown') { e.preventDefault(); ls[Math.min(ls.length - 1, at + 1)]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); at <= 0 ? input.focus() : ls[at - 1]?.focus(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dialog.open ? dialog.close() : open(); }
+  });
+  document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', open));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  // Screen readers hear copy results through one polite live region.
+  const live = Object.assign(document.createElement('p'), { className: 'sr-only' });
+  live.setAttribute('aria-live', 'polite'); document.body.append(live);
+  const announce = (t: string) => { live.textContent = ''; setTimeout(() => (live.textContent = t), 50); };
+  // Copy buttons anywhere on the page.
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+    if (!btn) return;
+    const out = btn.querySelector<HTMLElement>('[data-copy-label]') ?? btn;
+    if (btn.dataset.label === undefined) btn.dataset.label = out.textContent!;
+    clearTimeout(Number(btn.dataset.timer));
+    delete btn.dataset.copied; delete btn.dataset.failed;
+    const attempt = String(Number(btn.dataset.attempt || 0) + 1); btn.dataset.attempt = attempt;
+    try { await navigator.clipboard.writeText(btn.dataset.copy!); if (btn.dataset.attempt !== attempt) return; out.textContent = 'Copied'; btn.dataset.copied = ''; announce('Copied to clipboard'); }
+    catch { if (btn.dataset.attempt !== attempt) return; out.textContent = 'Copy failed'; btn.dataset.failed = ''; announce('Copy failed. Please try again.'); }
+    btn.dataset.timer = String(setTimeout(() => { out.textContent = btn.dataset.label!; delete btn.dataset.copied; delete btn.dataset.failed; }, 1800));
+  });
+</script>

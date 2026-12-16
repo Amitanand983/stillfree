@@ -1,0 +1,88 @@
+{
+  "id": "vosk",
+  "name": "Vosk",
+  "url": "https://alphacephei.com/vosk/",
+  "summary": "Offline speech recognition with small models (about 50 MB per language); runs on Raspberry Pi and phones. Apache 2.0.",
+  "free_type": "open-weights",
+  "limits": [
+    {
+      "what": "Runs where",
+      "value": "Offline, including Raspberry Pi, Android, iOS",
+      "quote": "Works offline, even on lightweight devices - Raspberry Pi, Android, iOS",
+      "source": "https://alphacephei.com/vosk/"
+    },
+    {
+      "what": "Model size",
+      "value": "About 50 MB per language",
+      "quote": "Portable per-language models are only 50Mb each",
+      "source": "https://alphacephei.com/vosk/",
+      "highlight": 2
+    },
+    {
+      "what": "Licence",
+      "value": "Apache 2.0",
+      "quote": "Apache License",
+      "source": "https://raw.githubusercontent.com/alphacep/vosk-api/master/COPYING",
+      "highlight": 1
+    },
+    {
+      "what": "Languages",
+      "value": "20+ languages and dialects",
+      "quote": "Supports 20+ languages and dialects",
+      "source": "https://alphacephei.com/vosk/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Larger models",
+      "value": "Bigger server models are also available",
+      "quote": "but there are much bigger server models available.",
+      "source": "https://alphacephei.com/vosk/",
+      "kind": "limit"
+    },
+    {
+      "what": "Streaming API",
+      "value": "Streaming API provided",
+      "quote": "Provides streaming API for the best user experience",
+      "source": "https://alphacephei.com/vosk/",
+      "kind": "limit"
+    },
+    {
+      "what": "Language bindings",
+      "value": "Java, C#, JavaScript and others",
+      "quote": "There are bindings for different programming languages, too - java/csharp/javascript etc.",
+      "source": "https://alphacephei.com/vosk/",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://alphacephei.com/vosk/",
+      "title": "Vosk"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/alphacep/vosk-api/master/COPYING",
+      "title": "Vosk licence"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "docs_url": "https://alphacephei.com/vosk/"
+  }
+}

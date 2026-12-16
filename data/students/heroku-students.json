@@ -1,0 +1,119 @@
+{
+  "id": "heroku-students",
+  "name": "Heroku for students",
+  "url": "https://www.heroku.com/students",
+  "summary": "Heroku platform credits of $13 a month for GitHub Student Developer Pack members, usable on dynos, Postgres and Key-Value Store. The page states 24 months in its FAQ and 12 months in another section.",
+  "conflict": "the offer is 24 months in the FAQ and 12 months in another section.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credit",
+      "value": "$13 a month in platform credits",
+      "quote": "Enjoy a credit of $13 USD per month for 24 months.",
+      "source": "https://education.github.com/pack",
+      "n": {
+        "amount": 13,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "How long",
+      "value": "24 months (one section of Heroku's page says 12)",
+      "quote": "eligible for Heroku platform credits worth $13 per month for 24 months, totaling $312",
+      "source": "https://www.heroku.com/students",
+      "highlight": 2
+    },
+    {
+      "what": "Covers",
+      "value": "Dynos, Heroku Postgres, Key-Value Store",
+      "quote": "These credits can be used for Heroku products such as Dynos, Heroku Postgres, and Heroku Key-Value Store.",
+      "source": "https://www.heroku.com/students"
+    },
+    {
+      "what": "Credit use",
+      "value": "Any Heroku product except paid third-party add-ons",
+      "quote": "Credits do not apply to paid third-party add-ons.",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "watch"
+    },
+    {
+      "what": "Unused credits",
+      "value": "Expire at month end, no rollover",
+      "quote": "Any unused credits will expire and do not roll over month to month.",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "watch"
+    },
+    {
+      "what": "Card needed",
+      "value": "Card required to redeem; excess usage is charged to it",
+      "quote": "Yes, you will need a valid credit or debit card on file to redeem this offer.",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "watch"
+    },
+    {
+      "what": "Above the credit",
+      "value": "Usage beyond $13 a month is charged to the card on file",
+      "quote": "In addition, the credit card will be charged for resources consumed in excess of the $13 per month credit.",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Team accounts",
+      "value": "Cannot be applied to a Heroku Team account",
+      "quote": "Unfortunately, this offer cannot be applied to a Team account.",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "watch"
+    },
+    {
+      "what": "Who qualifies (Heroku page)",
+      "value": "GitHub Student Pack holders aged 18 or older",
+      "quote": "If you qualify for the GitHub Student Developer Pack and are 18 years of age or older, then you are eligible to apply for the Heroku offer.",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Paid step",
+      "value": "$5 a month for an Eco dyno (1000 dyno hours)",
+      "quote": "$5 for 1000 dyno hours/month",
+      "source": "https://www.heroku.com/github-students/",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.heroku.com/students",
+      "title": "Heroku for students"
+    },
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://www.heroku.com/github-students/",
+      "title": "Heroku for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "Yes, you will need a valid credit or debit card on file to redeem this offer.",
+      "source": "https://www.heroku.com/github-students/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

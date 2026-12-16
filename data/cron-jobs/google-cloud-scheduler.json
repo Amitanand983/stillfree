@@ -1,0 +1,77 @@
+{
+  "id": "google-cloud-scheduler",
+  "name": "Google Cloud Scheduler",
+  "category": "cron-jobs",
+  "url": "https://cloud.google.com/scheduler",
+  "summary": "Cron-style job scheduler on Google Cloud. Each billing account gets 3 jobs a month free, counted across all projects; paused jobs count.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free jobs per billing account",
+      "value": "3 jobs per month",
+      "quote": "Each Google billing account gets 3 jobs per month free.",
+      "source": "https://cloud.google.com/scheduler/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Billed per job",
+      "value": "Executions are not billed",
+      "quote": "A job is not billed for individual executions.",
+      "source": "https://cloud.google.com/scheduler/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Free tier is account-level",
+      "value": "Counted per account, not per project",
+      "quote": "Note that the free tier is measured at the account level not the project level.",
+      "source": "https://cloud.google.com/scheduler/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Example across projects",
+      "value": "5 projects with 2 jobs each: 3 free, 7 paid",
+      "quote": "if your account has 5 projects with 2 jobs each, you will have 3 free jobs and 7 paid jobs.",
+      "source": "https://cloud.google.com/scheduler/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Paused jobs",
+      "value": "Still count as a job",
+      "quote": "Note: A paused job is counted as a job.",
+      "source": "https://cloud.google.com/scheduler/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Jobs beyond the free ones",
+      "value": "$0.10 per job per 31 days",
+      "quote": "A job is billed $0.10/job/31 days, which is $0.003 per day for each billable job.",
+      "source": "https://cloud.google.com/scheduler/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://cloud.google.com/scheduler/pricing",
+      "title": "Cloud Scheduler pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

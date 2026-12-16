@@ -1,0 +1,101 @@
+{
+  "id": "namecheap-me-domain",
+  "name": "Namecheap .me domain",
+  "url": "https://nc.me",
+  "summary": "Free .me domain for one year from Namecheap, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Domain",
+      "value": "1 year of a .me domain",
+      "quote": "1 year domain name registration on the .me TLD.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "highlight": 3
+    },
+    {
+      "what": "SSL certificate",
+      "value": "1 SSL certificate free for 1 year",
+      "quote": "Build your ideas in your very own piece of the Internet with a .me domain and 1 SSL certificate FREE for 1 year.",
+      "source": "https://nc.me/landing/github",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Per household",
+      "value": "One of each domain per household or business",
+      "quote": "This offer is limited to one of each domain per household/business.",
+      "source": "https://nc.me/landing/github",
+      "kind": "limit"
+    },
+    {
+      "what": "After year one",
+      "value": "Pay standard annual registration price for the domain and SSL",
+      "quote": "After the first year, you will pay the standard annual registration costs for the domain and SSL.",
+      "source": "https://nc.me/landing/github",
+      "kind": "watch"
+    },
+    {
+      "what": "Auto-renewal",
+      "value": "Renews automatically unless you cancel from the notice email",
+      "quote": "30 days in advance of the first year coming to an end, you will get an email notification letting you know that they will renew automatically on expiry.",
+      "source": "https://nc.me/landing/github",
+      "kind": "watch"
+    },
+    {
+      "what": "Standard renewal price",
+      "value": "$4.88 a year for .me (standard price, subject to change)",
+      "quote": "For example, the standard annual registration price is currently $4.88",
+      "source": "https://nc.me/landing/github",
+      "kind": "paid"
+    },
+    {
+      "what": "Which universities",
+      "value": "Select universities in the US, UK, Canada and Australia",
+      "quote": "We currently support select universities in the US, UK, Canada, and Australia.",
+      "source": "https://nc.me/faq",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://nc.me/landing/github",
+      "title": "Namecheap .me domain docs"
+    },
+    {
+      "url": "https://nc.me/faq",
+      "title": "Namecheap .me domain docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

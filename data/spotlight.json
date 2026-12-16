@@ -1,0 +1,29 @@
+[
+  {
+    "id": "gnani",
+    "kind": "new",
+    "added": "2026-12-10",
+    "big": "₹5,000",
+    "unit": "in free credits on sign-up",
+    "pitch": "~15k mins of speech to text or ~27.8 lakh chars of text to speech. No card needed.",
+    "art": "voice"
+  },
+  {
+    "id": "deepgram",
+    "kind": "value",
+    "added": "2026-12-10",
+    "art": "transcript",
+    "big": "$200",
+    "unit": "in free credit that never expires",
+    "pitch": "Roughly 43,000 minutes of Nova-3 transcription. No card needed."
+  },
+  {
+    "id": "civo",
+    "kind": "value",
+    "added": "2026-12-10",
+    "art": "cluster",
+    "big": "$250",
+    "unit": "in free credit for your first month",
+    "pitch": "Managed Kubernetes in 90 seconds. A verified card is needed to launch."
+  }
+]

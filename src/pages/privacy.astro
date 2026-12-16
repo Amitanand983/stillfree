@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+const p = 'mt-3 max-w-[64ch] leading-relaxed text-ink/85';
+const a = 'underline decoration-line underline-offset-4 hover:text-free';
+---
+<Layout title="Privacy | stillfree.dev" description="stillfree.dev has no accounts, no cookies and no tracking.">
+  <main class="mx-auto max-w-3xl px-5 pt-6 pb-10 sm:px-8">
+    <h1 class="mt-6 text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Privacy</h1>
+    <p class="mt-4 max-w-[60ch] text-lg text-muted">Short version: no accounts, no cookies, no tracking.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">What we collect</h2>
+    <p class={p}>Nothing that says who you are. The site is a set of static pages. There are no sign-ups, no forms, no cookies and no analytics or advertising scripts. Filters and the compare view run in your browser, and “Copy” buttons only write to your own clipboard. Two small features use our server: search by meaning and the visit counter. Both are described below.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">Search</h2>
+    <p class={p}>Matching by words runs in your browser. To also find entries by meaning, the text you type (three letters or more, up to 120 characters) is sent to our server on Cloudflare, where Cloudflare’s AI service compares it with the entries. The answer to a search may be cached for up to a day so the same search doesn’t run twice. We don’t save what you search for with anything about you.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">Visit counter</h2>
+    <p class={p}>The homepage footer shows how many times the page has been visited. It is one shared number, and each internet connection adds at most one visit a day. Your browser also keeps a single flag in session storage, cleared when you close the tab, so reloads don’t ask to be counted.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">Daily limits</h2>
+    <p class={p}>To stop one person inflating the counter or using up the free search allowance, our database keeps a short-lived tally for each day (UTC):</p>
+    <ul class="mt-3 max-w-[64ch] list-disc space-y-2 pl-5 leading-relaxed text-ink/85">
+      <li>a scrambled code (a salted SHA-256 hash) made from your IP address, or from the network part of it for IPv6, one for visits and a different one for searches;</li>
+      <li>next to it, the number of searches by meaning that day, or a mark that the visit was counted;</li>
+      <li>the day’s random salt, and the site’s total number of searches by meaning that day.</li>
+    </ul>
+    <p class={p}>We never store the IP address itself. The salt changes every day, so codes from different days can’t be matched. The first visit or search of a new day deletes the earlier days’ codes and salt. The tally is used for nothing else.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">Hosting</h2>
+    <p class={p}>The site is served by Cloudflare Pages. Like any web host, Cloudflare processes requests (such as IP addresses) to deliver pages and protect the site; see <a href="https://www.cloudflare.com/privacypolicy/" class={a}>Cloudflare’s privacy policy</a>.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">Links to other sites</h2>
+    <p class={p}>Entries link to providers’ own pages, and to X for reports. Those sites have their own privacy policies.</p>
+    <h2 class="mt-10 text-xl font-semibold tracking-tight">Changes</h2>
+    <p class={p}>If we ever add analytics, we will name the tool here first. Questions: message <a href="https://x.com/meowsbyamit" class={a}>@meowsbyamit</a> on X.</p>
+  </main>
+</Layout>

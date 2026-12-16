@@ -1,0 +1,142 @@
+{
+  "id": "plunk",
+  "name": "Plunk",
+  "url": "https://www.useplunk.com/",
+  "summary": "Open-source email platform. Free hosted plan with 1,000 emails a month, no card, or self-host for free.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "1,000 emails a month",
+      "quote": "Free plan: 1,000 emails per month",
+      "source": "https://www.useplunk.com/pricing",
+      "n": {
+        "amount": 1000,
+        "unit": "emails",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Self-host",
+      "value": "Free",
+      "quote": "Self-host for free",
+      "source": "https://www.useplunk.com/pricing"
+    },
+    {
+      "what": "Contacts (Free)",
+      "value": "Unlimited",
+      "quote": "Store as many contacts as you like for free.",
+      "source": "https://www.useplunk.com/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Inbound emails count",
+      "value": "Inbound emails use the same 1,000 allowance",
+      "quote": "Inbound emails count toward the 1,000-email allowance.",
+      "source": "https://docs.useplunk.com/billing",
+      "kind": "limit"
+    },
+    {
+      "what": "Attachments",
+      "value": "Emails with attachments cost 2 credits each",
+      "quote": "Emails with attachments 2 credits per email",
+      "source": "https://docs.useplunk.com/billing",
+      "kind": "watch"
+    },
+    {
+      "what": "At the limit: inbound",
+      "value": "Inbound emails are dropped until the cap resets",
+      "quote": "Inbound emails are dropped silently for the affected project until the cap resets.",
+      "source": "https://docs.useplunk.com/billing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Pay-as-you-go",
+      "value": "€0.001 per email, no monthly fees",
+      "quote": "you're charged per email sent at €0.001 per email. There are no monthly fees and no commitments",
+      "source": "https://docs.useplunk.com/billing",
+      "kind": "paid",
+      "price": {
+        "currency": "EUR",
+        "amount": 0.001,
+        "per": 1,
+        "unit": "emails"
+      }
+    },
+    {
+      "what": "Plunk branding",
+      "value": "Free-tier projects include a Plunk-branded footer in marketing emails",
+      "quote": "Free-tier projects include a Plunk-branded footer in marketing emails.",
+      "source": "https://docs.useplunk.com/billing",
+      "kind": "watch"
+    },
+    {
+      "what": "Upgrade card check",
+      "value": "Upgrading places a single card verification charge of 2.00",
+      "quote": "Immediately afterwards, Plunk places a single card verification charge of 2.00 on your card, in your billing currency.",
+      "source": "https://docs.useplunk.com/billing",
+      "kind": "watch"
+    },
+    {
+      "what": "Licence",
+      "value": "Plunk is open source under AGPL-3.0 (applies to self-hosting)",
+      "quote": "Plunk is open source under AGPL-3.0.",
+      "source": "https://www.useplunk.com/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://www.useplunk.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://next-app.useplunk.com/auth/signup",
+    "docs_url": "https://docs.useplunk.com/api-reference",
+    "key_env": "PLUNK_SECRET_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl https://next-api.useplunk.com/v1/send \\\n  -H \"Authorization: Bearer $PLUNK_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"to\": \"someone@your-domain\", \"subject\": \"Hello\", \"body\": \"<p>It works</p>\"}'",
+    "base_url_quote": "https://next-api.useplunk.com/v1/send",
+    "base_url_source": "https://docs.useplunk.com/api-reference"
+  },
+  "worth": [
+    {
+      "free": "Free plan",
+      "price": "Pay-as-you-go"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.useplunk.com/pricing",
+      "title": "Plunk pricing"
+    },
+    {
+      "url": "https://www.useplunk.com/",
+      "title": "Plunk docs"
+    },
+    {
+      "url": "https://docs.useplunk.com/billing",
+      "title": "Plunk docs"
+    }
+  ],
+  "category": "email-apis",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

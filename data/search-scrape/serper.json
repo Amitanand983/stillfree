@@ -1,0 +1,76 @@
+{
+  "id": "serper",
+  "name": "Serper",
+  "url": "https://serper.dev/",
+  "summary": "Google search results API with 2,500 free queries to start, no card.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Sign-up queries",
+      "value": "2,500 queries, one-off",
+      "quote": "Get 2,500 free queries",
+      "source": "https://serper.dev/",
+      "n": {
+        "amount": 2500,
+        "unit": "searches",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "At zero credits",
+      "value": "New queries are no longer accepted",
+      "quote": "When your credit balance reaches zero, we will stop accepting new queries.",
+      "source": "https://serper.dev/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Successful queries use credits",
+      "value": "Credits are deducted only when you receive a successful response",
+      "quote": "Every time you receive successful responses to queries, we will deduct credits from your account balance.",
+      "source": "https://serper.dev/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Starter top-up",
+      "value": "50,000 credits at $1.00 per 1,000 ($50), no monthly subscription",
+      "quote": "50k credits ($1.00/1k)",
+      "source": "https://serper.dev/",
+      "kind": "paid"
+    },
+    {
+      "what": "Paid credits expire",
+      "value": "Top-up credits are valid for 6 months (stated under paid packs; not stated for the free credits)",
+      "quote": "Credits valid for 6 months",
+      "source": "https://serper.dev/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://serper.dev/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://serper.dev/",
+      "title": "Serper"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,175 @@
+{
+  "id": "browserbase",
+  "name": "Browserbase",
+  "url": "https://www.browserbase.com/",
+  "summary": "Headless browsers in the cloud for agents and scraping. Free plan: 1 browser hour, 3 concurrent browsers, 15-minute sessions.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Browser time (Free)",
+      "value": "1 browser hour",
+      "quote": "1 browser hour",
+      "source": "https://www.browserbase.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Concurrency (Free)",
+      "value": "3 browsers",
+      "quote": "3 concurrent browsers",
+      "source": "https://www.browserbase.com/pricing",
+      "highlight": 2
+    },
+    {
+      "what": "Session length (Free)",
+      "value": "15 minutes",
+      "quote": "15 minutes /session",
+      "source": "https://www.browserbase.com/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Session creation (Free)",
+      "value": "5 new sessions a minute",
+      "quote": "Session Creation Limit per minute 5 25 50 150+",
+      "source": "https://docs.browserbase.com/optimizations/concurrency/overview",
+      "kind": "limit"
+    },
+    {
+      "what": "Agent runs (Free)",
+      "value": "3 calls a month",
+      "quote": "Agents 3 calls 15 calls 50 calls Custom",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit"
+    },
+    {
+      "what": "Search calls (Free)",
+      "value": "1,000 calls a month, 2 a second",
+      "quote": "Search 1,000 calls 1,000 calls 1,000 calls Custom",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "searches",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Search rate limit",
+      "value": "2 a second",
+      "quote": "Search rate limit 2/sec 2/sec 2/sec Custom",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit",
+      "n": {
+        "amount": 2,
+        "unit": "searches",
+        "per": "second"
+      }
+    },
+    {
+      "what": "Fetch calls (Free)",
+      "value": "1,000 calls a month",
+      "quote": "Fetch 1,000 calls 1,000 calls 10,000 calls Custom",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Fetch rate limit",
+      "value": "5 a second",
+      "quote": "Fetch rate limit 5/sec 5/sec 5/sec Custom",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit",
+      "n": {
+        "amount": 5,
+        "unit": "requests",
+        "per": "second"
+      }
+    },
+    {
+      "what": "Projects (Free)",
+      "value": "1 project",
+      "quote": "Projects 1 Up to 2 Up to 5 5+",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "projects",
+        "per": "cap"
+      },
+      "quote_context": "Account table, row ‘Projects’. Columns: Free, Developer, Startup, Scale (Free is first)"
+    },
+    {
+      "what": "Data retention (Free)",
+      "value": "7 days",
+      "quote": "Data Retention 7 days 7 days 30 days 30+ days",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "limit"
+    },
+    {
+      "what": "At the concurrency limit",
+      "value": "New session requests return HTTP 429 and are dropped",
+      "quote": "When reaching the session concurrency limit of your plan, any subsequent request to create a new session will return an HTTP 429 Too Many Requests error.",
+      "source": "https://docs.browserbase.com/optimizations/concurrency/overview",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "No captcha solving",
+      "value": "Captcha solving is not on the Free plan",
+      "quote": "Captcha Solving No Yes Yes Yes",
+      "source": "https://www.browserbase.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "No proxies",
+      "value": "Free plan has 0 GB of proxy bandwidth",
+      "quote": "Proxy 0 GB 1 GB 5 GB Usage-based",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "watch",
+      "quote_context": "Browser allocations, row ‘Proxy’. Columns: Free, Developer, Startup, Scale (Free is first)"
+    },
+    {
+      "what": "Developer plan",
+      "value": "$20 (unlocks proxies)",
+      "quote": "Developer $20 Small projects and hobby usage: unlocks proxies.",
+      "source": "https://docs.browserbase.com/account/billing/plans",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.browserbase.com/pricing",
+      "title": "Browserbase pricing"
+    },
+    {
+      "url": "https://docs.browserbase.com/optimizations/concurrency/overview",
+      "title": "Browserbase docs"
+    },
+    {
+      "url": "https://docs.browserbase.com/account/billing/plans",
+      "title": "Browserbase docs"
+    }
+  ],
+  "category": "search-scrape",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start free, no credit card needed.",
+      "source": "https://docs.browserbase.com/account/billing/plans"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

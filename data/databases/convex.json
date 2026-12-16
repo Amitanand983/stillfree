@@ -1,0 +1,105 @@
+{
+  "id": "convex",
+  "name": "Convex",
+  "category": "databases",
+  "url": "https://www.convex.dev/pricing",
+  "summary": "Free & Starter plan: 1M function calls, 0.5 GB database storage, 1 GB file storage and 1 GB egress included; free has hard resource caps.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Function calls (Free)",
+      "value": "1M included",
+      "quote": "Function calls (per million) 1M included",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Database storage (Free)",
+      "value": "0.5 GB included",
+      "quote": "Database storage (per GB) 0.5 GB included",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "File storage (Free)",
+      "value": "1 GB included",
+      "quote": "File storage (per GB) 1 GB included",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Data egress (Free)",
+      "value": "1 GB included",
+      "quote": "Data egress (per GB) 1 GB included",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Action compute (Free)",
+      "value": "20 GB-hours included",
+      "quote": "Action compute (per GB-hour) 20 GB-hours included",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Database I/O (Free)",
+      "value": "1 GB included",
+      "quote": "Database I/O (per GB) 1 GB included",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Free plan caps",
+      "value": "Hard resource caps on Free",
+      "quote": "Free has hard resource caps.",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Starter plan overage",
+      "value": "Pay as you go beyond free tier limits",
+      "quote": "Starter plan is pay-as-you-go beyond free tier limits.",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Daily backups",
+      "value": "Not included on Free & Starter",
+      "quote": "Daily backups No Yes Yes",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Professional plan",
+      "value": "$25 per developer per month",
+      "quote": "Professional For startups moving from prototype to production $25 per developer/month",
+      "source": "https://www.convex.dev/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.convex.dev/pricing",
+      "title": "Convex pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "vercel-cron-jobs",
+  "name": "Vercel Cron Jobs",
+  "category": "cron-jobs",
+  "url": "https://vercel.com/docs/cron-jobs",
+  "summary": "Cron Jobs are available on all plans. Hobby allows 100 cron jobs per project, each at most once a day, with timing precision of about an hour. Hobby is personal use only.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Frequency (Hobby)",
+      "value": "Cron jobs run once per day",
+      "quote": "Hobby accounts are limited to cron jobs that run once per day",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Cron jobs per project (Hobby)",
+      "value": "100",
+      "quote": "Hobby 100 cron jobs Once per day",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Table columns: Number of cron jobs per project, Minimum interval, Scheduling precision"
+    },
+    {
+      "what": "Timing precision (Hobby)",
+      "value": "Anywhere within the hour",
+      "quote": "will trigger anywhere between 1:00 am and 1:59 am",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "More frequent expressions",
+      "value": "Fail during deployment",
+      "quote": "Cron expressions that would run more frequently will fail during deployment.",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Usage limits",
+      "value": "Same as Vercel Functions",
+      "quote": "Cron jobs invoke Vercel Functions",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Legacy feature",
+      "value": "Cron Jobs are to be migrated to Schedules",
+      "quote": "Cron Jobs are a legacy feature and will be migrated to Schedules in the future.",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Personal, non-commercial use only",
+      "value": "Hobby plan is for personal or non-commercial use",
+      "quote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+      "source": "https://vercel.com/legal/terms",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro plan",
+      "value": "Once per minute, per-minute precision",
+      "quote": "Pro 100 cron jobs Once per minute Per-minute",
+      "source": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://vercel.com/docs/cron-jobs/usage-and-pricing",
+      "title": "Cron Jobs usage and pricing"
+    },
+    {
+      "url": "https://vercel.com/legal/terms",
+      "title": "Vercel Terms of Service"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

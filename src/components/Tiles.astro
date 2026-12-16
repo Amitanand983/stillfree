@@ -1,0 +1,72 @@
+---
+// Big-number tiles at the top of an entry: the facts marked `highlight` (in order), then what
+// happens at the limit. Every number is the fact's own value, split so the figure reads large;
+// the quote is in the tooltip and the source is one tap away.
+import type { Entry, Limit, Outcome } from '../lib/data';
+import { host } from '../lib/data';
+interface Props { entry: Entry; compact?: boolean }
+const { entry: e, compact = false } = Astro.props;
+
+const picks = e.limits.filter((l) => l.highlight).sort((a, b) => a.highlight! - b.highlight!);
+const atLimit = e.limits.find((l) => l.kind === 'overage' && l.outcome);
+
+// "(Free)", "(Hobby plan)" add nothing in a tile; model names and other details stay.
+const PLAN = /\b(free|plan|hobby|spark|starter|developer|tier)\b/i;
+const label = (what: string) => what.replace(/\s*\(([^)]*)\)/g, (_, inner: string) => {
+  const keep = inner.split(',').map((s) => s.trim()).filter((s) => s && !PLAN.test(s));
+  return keep.length ? ` (${keep.join(', ')})` : '';
+}).trim();
+// Split "Up to 10,000 Neurons per day" into lead "Up to", figure "10,000", rest "Neurons per day".
+const FIG = /^(?<lead>(?:up to|about|around|first|at most|over|more than|roughly)\s+)?(?<fig>[$€£₹]?\d[\d,.]*\s?(?:[KMB]\b|%)?(?:\s?(?:GB|MB|TB|GiB|TiB|vCPU)\b)?)(?<rest>.*)$/i;
+// Exact millions read better as "1M" in a tile (same number, shorter); anything else stays as written.
+function short(fig: string) {
+  if (!/^\d{1,3}(,\d{3}){2,}$/.test(fig)) return fig;
+  const n = Number(fig.replace(/,/g, ''));
+  return n % 1e9 === 0 ? `${n / 1e9}B` : n % 1e6 === 0 ? `${n / 1e6}M` : fig;
+}
+function split(l: Limit) {
+  if (l.n?.unlimited) return { fig: 'Unlimited', rest: `per ${e.name}` };
+  const m = l.value.match(FIG);
+  if (m?.groups) return { lead: m.groups.lead?.trim(), fig: short(m.groups.fig.trim()), rest: m.groups.rest.replace(/^[\s,;:]+/, '').trim() };
+  return l.value.length <= 16 ? { fig: l.value, rest: '' } : { text: l.value };
+}
+const OUTCOME: Record<Outcome, string> = { blocked: 'Blocked', paused: 'Paused', slowed: 'Slowed down', charged: 'Charged', upgrade: 'Upgrade needed' };
+const tiles = picks.length || atLimit;
+---
+{tiles && (
+  <ul class:list={['mt-6 grid gap-2.5 max-lg:[&>li:last-child:nth-child(odd)]:col-span-2', compact ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4']} aria-label="At a glance">
+    {picks.map((l) => {
+      const s = split(l);
+      return (
+        <li class="flex flex-col rounded-xl border border-line bg-paper/50 px-4 py-3.5" title={`${l.quote_context ? l.quote_context + ': ' : ''}“${l.quote}”`}>
+          <span class="text-xs leading-snug text-muted">{label(l.what)}</span>
+          {'text' in s ? (
+            <span class="mt-1.5 text-base leading-snug font-semibold [overflow-wrap:anywhere]">{s.text}</span>
+          ) : (
+            <span class="mt-1">
+              {s.lead && <span class="block text-xs text-muted">{s.lead}</span>}
+              <span class:list={['block font-semibold tracking-tight tabular-nums leading-none break-words', compact ? 'text-2xl' : 'text-[clamp(1.6rem,3vw,2.1rem)]']}>{s.fig}</span>
+              {s.rest && <span class="mt-1 block text-sm leading-snug text-ink/80 [overflow-wrap:anywhere]">{s.rest}</span>}
+            </span>
+          )}
+          {l.n?.unlimited && <span class="evidence">{l.quote}</span>}
+          <a href={l.source} rel="noopener" target="_blank" class="mt-auto inline-flex min-w-0 max-w-full items-center gap-1 pt-2.5 text-[0.7rem] text-muted hover:text-ink">
+            <svg viewBox="0 0 12 12" class="size-3 text-free" aria-hidden="true"><path d="M2.5 6.3l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="min-w-0 truncate">{host(l.source)}</span>
+          </a>
+        </li>
+      );
+    })}
+    {atLimit && (
+      <li class:list={['flex flex-col rounded-xl border px-4 py-3.5', atLimit.outcome === 'charged' ? 'warning-panel' : 'border-line bg-paper/50']} title={`“${atLimit.quote}”`}>
+        <span class="text-xs text-muted">At the free limit</span>
+        <span class:list={['mt-1 block font-semibold tracking-tight leading-tight', compact ? 'text-xl' : 'text-2xl', atLimit.outcome === 'charged' && 'warning-text']}>{OUTCOME[atLimit.outcome!]}</span>
+        <span class="mt-1 text-sm leading-snug text-ink/80 [overflow-wrap:anywhere]">{atLimit.value}</span>
+        <a href={atLimit.source} rel="noopener" target="_blank" class="mt-auto inline-flex min-w-0 max-w-full items-center gap-1 pt-2.5 text-[0.7rem] text-muted hover:text-ink">
+          <svg viewBox="0 0 12 12" class="size-3 text-free" aria-hidden="true"><path d="M2.5 6.3l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="min-w-0 truncate">{host(atLimit.source)}</span>
+        </a>
+      </li>
+    )}
+  </ul>
+)}

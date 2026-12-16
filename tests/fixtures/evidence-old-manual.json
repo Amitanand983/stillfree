@@ -1,0 +1,8 @@
+{
+  "name": "Fixture",
+  "verified_by": "manual",
+  "last_verified": "2000-01-01",
+  "limits": [{ "what": "fixture", "quote": "absent quote", "source": "data:text/plain,not%20here" }],
+  "signup": { "card_required": {}, "phone_required": {} },
+  "regions": { "restricted": {} }
+}

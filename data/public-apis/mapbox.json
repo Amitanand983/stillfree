@@ -1,0 +1,114 @@
+{
+  "id": "mapbox",
+  "name": "Mapbox",
+  "category": "public-apis",
+  "url": "https://www.mapbox.com/",
+  "summary": "Maps, search and routing APIs with free monthly tiers: 50,000 GL JS map loads, 100,000 Directions requests, 100,000 temporary Geocoding requests, 200,000 vector tile requests.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Web map loads (Mapbox GL JS)",
+      "value": "Up to 50,000 per month",
+      "quote": "Up to 50,000 Free",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "limit",
+      "highlight": 1,
+      "quote_context": "Mapbox GL JS (Map Loads): monthly map load pricing; columns Monthly loads, Cost per 1,000"
+    },
+    {
+      "what": "Directions API requests",
+      "value": "Up to 100,000 per month",
+      "quote": "Up to 100,000 Free",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Directions API: monthly request pricing; columns Monthly requests, Cost per 1,000"
+    },
+    {
+      "what": "Temporary Geocoding requests",
+      "value": "100,000 per month",
+      "quote": "100,000 free requests per month, then billed per 1,000 requests.",
+      "source": "https://www.mapbox.com/pricing",
+      "n": { "amount": 100000, "unit": "requests", "per": "month", "scope": "temporary-geocoding" },
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Vector Tiles API requests",
+      "value": "Up to 200,000 per month",
+      "quote": "Up to 200,000 Free",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "limit",
+      "quote_context": "Vector Tiles API: monthly tile request pricing; columns Monthly tile requests, Cost per 1,000"
+    },
+    {
+      "what": "Mobile Maps SDK users",
+      "value": "Up to 25,000 monthly active users",
+      "quote": "Up to 25,000 Free",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "limit",
+      "quote_context": "Maps SDKs for Mobile: monthly active user pricing; columns Monthly active users, Cost per 1,000"
+    },
+    {
+      "what": "Static Images API requests",
+      "value": "Up to 50,000 per month",
+      "quote": "Up to 50,000 Free",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "limit",
+      "quote_context": "Static Images API: monthly request pricing; columns Monthly requests, Cost per 1,000"
+    },
+    {
+      "what": "Above the free map loads",
+      "value": "$5.00 per 1,000 loads from 50,001 to 100,000",
+      "quote": "50,001 – 100,000 $5.00",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "overage",
+      "outcome": "charged",
+      "quote_context": "Mapbox GL JS (Map Loads) table; columns Monthly loads, Cost per 1,000"
+    },
+    {
+      "what": "Temporary Geocoding results cannot be stored",
+      "value": "Results are for temporary use only and cannot be stored or cached",
+      "quote": "Results are for temporary use only and cannot be stored or cached.",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Permanent Geocoding has no free tier",
+      "value": "The 100,000 free requests apply to Temporary Geocoding only",
+      "quote": "Permanent Geocoding has no free tier; the 100,000 free monthly requests apply to Temporary Geocoding only.",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Permanent Geocoding price",
+      "value": "$5.00 per 1,000 requests for the first 500,000",
+      "quote": "1 - 500,000 $5.00",
+      "source": "https://www.mapbox.com/pricing",
+      "kind": "paid",
+      "quote_context": "Permanent Geocoding API: monthly request pricing; columns Monthly requests, Cost per 1,000"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mapbox.com/pricing",
+      "title": "Mapbox pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,58 @@
+---
+// Free tiers that ended or were cut: what ended, when, the provider's own words, and checked alternatives.
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { GRAVEYARD, ENTRIES, CONFIRMED_CHANGES, formatDate, host, limitShort, headline } from '../lib/data';
+
+const byId = new Map(ENTRIES.map((e) => [e.id, e]));
+const endedChanges = CONFIRMED_CHANGES.filter(c => c.type === 'ended');
+const added = [...endedChanges].sort((a, b) => b.date.localeCompare(a.date)).filter((c, i, all) =>
+  !GRAVEYARD.some(g => g.id === c.entryId) && all.findIndex(x => x.entryId === c.entryId) === i);
+// "2026-07" → "July 2026"; full dates use the site's format.
+const when = (d: string) => d.length === 7 ? new Date(d + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : formatDate(d);
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Developer free tiers that ended',
+  numberOfItems: added.length + GRAVEYARD.length,
+  itemListElement: [...added.map(c => ({ id: c.entryId, name: c.provider })), ...GRAVEYARD].map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `https://stillfree.dev/no-longer-free/#${g.id}` })),
+};
+---
+<Layout image="/og/pages/no-longer-free.png" title="No longer free: developer free tiers that ended | stillfree.dev" description="Free tiers developers relied on that were shut down or cut, with the provider's own words, the date, and free alternatives we've checked." jsonld={jsonld}>
+  <main class="mx-auto max-w-4xl px-5 pt-8 pb-16 sm:px-8">
+    <h1 class="text-[clamp(2.1rem,5vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]">No longer free</h1>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted">Free tiers that were shut down or cut. Each one has the provider’s own words and, where they give it, the date. The alternatives are live entries we’ve checked.</p>
+    <p class="mt-3 text-sm"><a href="/changes/" class="tap-zone text-free underline">See all changes →</a></p>
+
+    <ol class="mt-10 space-y-6">
+      {added.map(c => <li id={c.entryId} class="scroll-mt-6 rounded-2xl border border-line bg-sheet p-6"><h2 class="text-xl font-semibold"><a href={`/changes/${c.id}/`} class="hover:text-free">{c.provider}: {c.fact}</a></h2><p class="mt-2 text-sm text-muted">Recorded <time datetime={c.date}>{formatDate(c.date)}</time></p><p class="mt-2">{c.new.value}</p><p class="mt-3 border-t border-line pt-2 text-sm text-muted">{c.new.quote !== c.new.value && <>“{c.new.quote}” </>}<a href={c.source} target="_blank" rel="noopener" class="tap-zone underline">{host(c.source)}</a></p>{endedChanges.filter(x => x.entryId === c.entryId && x.id !== c.id).map(x => <p class="mt-2 text-sm"><a href={`/changes/${x.id}/`} class="tap-zone text-free underline">Change recorded {formatDate(x.date)} →</a></p>)}</li>)}
+      {GRAVEYARD.map((g) => (
+        <li id={g.id} class="scroll-mt-6 rounded-2xl border border-line bg-sheet p-6 sm:p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-xl font-semibold tracking-tight"><a href={g.provider_url} rel="noopener" target="_blank" class="hover:text-free">{g.name}</a></h2>
+            <p class="text-sm text-muted">
+              {g.ended ? <>Ended <time datetime={g.ended}>{when(g.ended)}</time></> : <>Noticed <time datetime={g.noticed}>{formatDate(g.noticed)}</time>; no end date given</>}
+            </p>
+          </div>
+          <p class="mt-2 max-w-[70ch]">{g.what_ended}</p>
+          <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink/80"><span class="evidence">{g.quote}</span><a href={g.source} rel="noopener" target="_blank" class="tap-zone whitespace-nowrap text-muted underline decoration-line underline-offset-2 hover:text-ink">{host(g.source)}</a></p>
+          {g.date_quote && <p class="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-ink/80"><span class="evidence">{g.date_quote}</span><a href={g.date_source} rel="noopener" target="_blank" class="tap-zone whitespace-nowrap text-muted underline decoration-line underline-offset-2 hover:text-ink">{host(g.date_source!)}</a></p>}
+          {g.still_offers && <p class="mt-3 text-sm"><span class="text-muted">Still there:</span> {g.still_offers}</p>}
+          {(g.alternatives?.length ?? 0) > 0 && (
+            <div class="mt-5">
+              <p class="text-sm text-muted">Free alternatives we’ve checked</p>
+              <ul class="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-3">
+                {g.alternatives!.map((id) => byId.get(id)).filter(Boolean).map((e) => (
+                  <li><a href={`/${e!.category}/${e!.id}/`} class="flex items-center gap-2.5 rounded-xl border border-line bg-paper/50 p-2.5 hover:border-free focus:border-free focus:outline-none">
+                    <Logo id={e!.id} name={e!.name} class="size-7 shrink-0" />
+                    <span class="min-w-0"><span class="block text-sm font-medium">{e!.name}</span><span class="block truncate text-xs text-muted">{limitShort(headline(e!))}</span></span>
+                  </a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <p class="mt-4 text-xs text-muted">Checked {formatDate(g.checked)}{g.was_entry ? '. This was listed on stillfree until it ended.' : '.'}</p>
+          {endedChanges.filter(c => c.entryId === g.id).map(c => <p class="mt-2 text-sm"><a href={`/changes/${c.id}/`} class="tap-zone text-free underline">Change recorded {formatDate(c.date)} →</a></p>)}
+        </li>
+      ))}
+    </ol>
+  </main>
+</Layout>

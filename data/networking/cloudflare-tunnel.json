@@ -1,0 +1,73 @@
+{
+  "id": "cloudflare-tunnel",
+  "name": "Cloudflare Tunnel",
+  "category": "networking",
+  "url": "https://developers.cloudflare.com/tunnel/",
+  "summary": "Cloudflare Tunnel connects your servers to Cloudflare over outbound-only connections and is documented as available on all plans. Up to 1,000 tunnels per account.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Plan availability",
+      "value": "Available on all Cloudflare plans",
+      "quote": "Available on all plans",
+      "source": "https://developers.cloudflare.com/tunnel/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Tunnels per account",
+      "value": "1,000",
+      "quote": "cloudflared tunnels per account 1,000",
+      "source": "https://developers.cloudflare.com/cloudflare-one/account-limits/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Replicas per tunnel",
+      "value": "25 active cloudflared replicas",
+      "quote": "Active cloudflared replicas per tunnel 25",
+      "source": "https://developers.cloudflare.com/cloudflare-one/account-limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Routes per account",
+      "value": "50,000, shared with Cloudflare Mesh",
+      "quote": "Routes (CIDR routes + Hostname routes) per account 50,000 (shared with Cloudflare Mesh)",
+      "source": "https://developers.cloudflare.com/cloudflare-one/account-limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Virtual networks per account",
+      "value": "1,000",
+      "quote": "Virtual networks per account 1,000",
+      "source": "https://developers.cloudflare.com/cloudflare-one/account-limits/",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/tunnel/",
+      "title": "Cloudflare Tunnel docs"
+    },
+    {
+      "url": "https://developers.cloudflare.com/cloudflare-one/account-limits/",
+      "title": "Cloudflare One account limits"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

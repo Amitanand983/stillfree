@@ -1,0 +1,82 @@
+{
+  "id": "github-codespaces-students",
+  "name": "GitHub Codespaces for students",
+  "url": "https://github.com/features/codespaces",
+  "summary": "Pro-level GitHub Codespaces for verified students, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Pro-level Codespaces",
+      "quote": "Free Pro level access to Codespaces to use anywhere in your account.",
+      "source": "https://education.github.com/pack",
+      "highlight": 2
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "highlight": 3
+    },
+    {
+      "what": "Compute per month (GitHub Pro quota)",
+      "value": "180 hours of compute and 20 GB-month storage a month",
+      "quote": "GitHub Pro 20 GB-month 180 hrs",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+      "kind": "limit",
+      "n": {
+        "amount": 180,
+        "unit": "compute_hours",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Quota resets",
+      "value": "Included compute resets at the start of each billing cycle",
+      "quote": "Your included compute hours reset to the full amount at the start of each billing cycle",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+      "kind": "watch"
+    },
+    {
+      "what": "At the quota",
+      "value": "Usage is blocked unless a payment method is on file",
+      "quote": "If your account does not have a valid payment method on file, usage is blocked once you use up your quota",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+      "kind": "overage",
+      "outcome": "blocked"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+      "title": "GitHub Codespaces for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

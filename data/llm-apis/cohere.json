@@ -1,0 +1,178 @@
+{
+  "id": "cohere",
+  "name": "Cohere",
+  "category": "llm-apis",
+  "url": "https://dashboard.cohere.com/",
+  "summary": "Free trial API keys: 1,000 API calls a month, 20 requests/min on Command A. Not allowed for production or commercial use.",
+  "free_type": "trial",
+  "models": [
+    "command-a-plus-05-2026"
+  ],
+  "limits": [
+    {
+      "what": "Monthly cap (trial keys)",
+      "value": "1,000 API calls a month",
+      "quote": "Trial keys (and prod keys on newer Chat model variants) are limited to 1,000 API calls a month.",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Requests per minute (Command A, trial)",
+      "value": "20 req / min",
+      "quote": "Command A 20 req / min 500 req / min",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "n": {
+        "amount": 20,
+        "unit": "requests",
+        "per": "minute"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Commercial use",
+      "value": "Trial keys are for non-commercial, non-production use only",
+      "quote": "trial keys are rate limited and are not permitted to be used for production or commercial purposes.",
+      "source": "https://cohere.com/pricing",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Trial keys",
+      "value": "Free but limited in usage",
+      "quote": "Trial keys are free but limited in usage.",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Chat models (Trial)",
+      "value": "20 requests a minute on every listed Chat model",
+      "quote": "Command R+ 20 req / min 500 req / min",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Rerank (Trial)",
+      "value": "10 requests a minute",
+      "quote": "Rerank 10 req / min 1,000 req / min",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "requests",
+        "per": "minute",
+        "scope": "rerank"
+      }
+    },
+    {
+      "what": "Embed (Trial)",
+      "value": "2,000 inputs a minute",
+      "quote": "Embed 2,000 inputs / min 2,000 inputs / min",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Audio transcriptions (Trial)",
+      "value": "20 requests a minute, 1,000 a month",
+      "quote": "Audio Transcriptions 20 req / min, 1,000 req / month",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Other endpoints not listed (Trial)",
+      "value": "500 requests a minute",
+      "quote": "Default (anything not covered above) 500 req / min 500 req / min",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 500,
+        "unit": "requests",
+        "per": "minute",
+        "scope": "other-endpoints"
+      }
+    },
+    {
+      "what": "At the limit",
+      "value": "You may receive an error (HTTP 429, rate limit reached)",
+      "quote": "If you exceed the allowed number of requests within a specific time frame, you may receive an error.",
+      "source": "https://docs.cohere.com/docs/cohere-faqs",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Production key",
+      "value": "Pay as you go, billed monthly or at $250 outstanding",
+      "quote": "Your bill will be issued at the end of every calendar month or when you reach $250 in outstanding balances.",
+      "source": "https://cohere.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Evaluation keys",
+      "value": "Free, with the same rate limits as production keys; granted by Cohere on request",
+      "quote": "Evaluation keys are free and have the same rate limits as production keys.",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Production needs an application",
+      "value": "Trial is the only key until you go through the Go to Production workflow",
+      "quote": "Organizations are not automatically given Production API key access, and a member of the organization must still fill out our application form for production access.",
+      "source": "https://cohere.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Newer Chat models",
+      "value": "Production keys act like trial keys (1,000 calls a month) on newer variants such as Command A Reasoning",
+      "quote": "Prod keys work like trial keys for newer model variants such as Command A Reasoning.",
+      "source": "https://docs.cohere.com/docs/rate-limits",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://dashboard.cohere.com/api-keys",
+    "docs_url": "https://docs.cohere.com/docs/compatibility-api",
+    "key_env": "COHERE_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.cohere.ai/compatibility/v1\",\n    api_key=os.environ[\"COHERE_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"command-a-plus-05-2026\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "https://api.cohere.ai/compatibility/v1",
+    "base_url_source": "https://docs.cohere.com/docs/compatibility-api",
+    "label": "Python, OpenAI-compatible"
+  },
+  "sources": [
+    {
+      "url": "https://docs.cohere.com/docs/rate-limits",
+      "title": "Rate limits"
+    },
+    {
+      "url": "https://cohere.com/pricing",
+      "title": "Pricing"
+    },
+    {
+      "url": "https://docs.cohere.com/docs/cohere-faqs",
+      "title": "Cohere docs"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

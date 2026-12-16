@@ -1,0 +1,66 @@
+{
+  "id": "windsurf",
+  "name": "Windsurf",
+  "url": "https://windsurf.com/",
+  "summary": "Free plan with a light quota for agents, limited model availability, and unlimited Tab completions and inline edits.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Agent quota (Free)",
+      "value": "Light quota",
+      "quote": "Light quota to code with agents",
+      "source": "https://windsurf.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Tab completions and inline edits (Free)",
+      "value": "Unlimited",
+      "quote": "Unlimited inline edits * Unlimited Tab completions",
+      "source": "https://windsurf.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Models (Free)",
+      "value": "Limited model availability",
+      "quote": "Limited model availability",
+      "source": "https://windsurf.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$20 a month",
+      "quote": "Pro $20per month",
+      "source": "https://windsurf.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 20,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://windsurf.com/pricing",
+      "title": "Windsurf pricing"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

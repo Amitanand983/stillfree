@@ -1,0 +1,12 @@
+---
+// Every card the homepage shortlist wall can show, fetched when the wall comes near.
+// Keeping these out of the homepage saves ~200 KB of markup and ~2,000 elements. Not linked or in the sitemap.
+import { SHORTLISTS } from '../../lib/shortlists';
+import WallCard from '../../components/WallCard.astro';
+const pool = [...new Map(SHORTLISTS.flatMap((l) => l.items).map((e) => [e.id, e])).values()];
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Shortlist cards</title></head>
+  <body>{pool.map((e) => <WallCard entry={e} />)}</body>
+</html>

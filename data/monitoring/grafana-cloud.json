@@ -1,0 +1,119 @@
+{
+  "id": "grafana-cloud",
+  "name": "Grafana Cloud",
+  "url": "https://grafana.com/",
+  "summary": "Free tier: 10k active metric series, 50 GB of logs and 3 active users a month. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Metrics (Free)",
+      "value": "10k active series a month",
+      "quote": "Limited to 10k active series per month",
+      "source": "https://grafana.com/pricing/",
+      "n": {
+        "amount": 10000,
+        "unit": "series",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Logs (Free)",
+      "value": "50 GB ingested a month",
+      "quote": "Limited to 50 GB ingested per month",
+      "source": "https://grafana.com/pricing/",
+      "n": {
+        "amount": 50,
+        "unit": "gb_ingest",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Users (Free)",
+      "value": "3 active users a month",
+      "quote": "Limited to 3 active users per month",
+      "source": "https://grafana.com/pricing/",
+      "n": {
+        "amount": 3,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Retention (Free)",
+      "value": "14 days for metrics, logs, traces, profiles and k6 tests",
+      "quote": "14 days retention for metrics, logs, traces, profiles, & k6 performance tests",
+      "source": "https://grafana.com/products/cloud/free-tier/",
+      "kind": "limit"
+    },
+    {
+      "what": "k6 performance testing (Free)",
+      "value": "500 virtual user hours a month",
+      "quote": "Limited to 500 virtual user hours per month",
+      "source": "https://grafana.com/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "System-initiated AI pool (Free)",
+      "value": "25M tokens a month for system-initiated usage",
+      "quote": "25M tokens per month for system-initiated usage",
+      "source": "https://grafana.com/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 25000000,
+        "unit": "tokens",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Pro plan",
+      "value": "From $19 a month plus usage",
+      "quote": "From $19 / month + usage",
+      "source": "https://grafana.com/products/cloud/free-tier/",
+      "kind": "paid",
+      "price": {
+        "amount": 19,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "plus usage"
+      }
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://grafana.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://grafana.com/auth/sign-up/create-user",
+    "docs_url": "https://grafana.com/docs/grafana-cloud/learn-and-build/get-started/"
+  },
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://grafana.com/pricing/",
+      "title": "Grafana pricing"
+    },
+    {
+      "url": "https://grafana.com/products/cloud/free-tier/",
+      "title": "Grafana Cloud docs"
+    }
+  ],
+  "category": "monitoring",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

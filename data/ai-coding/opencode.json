@@ -1,0 +1,64 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "url": "https://opencode.ai/",
+  "summary": "An open source coding agent that comes with a set of free models, no account needed. The free models change and are offered for a limited time.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Free models",
+      "value": "A set of free models, no account needed",
+      "quote": "OpenCode comes with a set of free models. No account needed.",
+      "source": "https://opencode.ai/",
+      "highlight": 1
+    },
+    {
+      "what": "Free models are temporary",
+      "value": "Free for a limited time; some have daily request limits",
+      "quote": "SubQ Savant 1.4 Free is free on OpenCode for a limited time, with its own daily request limit.",
+      "source": "https://opencode.ai/docs/console/models/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Bring your own provider",
+      "value": "Use any of 200+ providers",
+      "quote": "Start with free models or bring any of 200+ providers.",
+      "source": "https://opencode.ai/",
+      "kind": "limit"
+    },
+    {
+      "what": "OpenCode Go",
+      "value": "Curated models from $10/month",
+      "quote": "Bring your own subscription, or use OpenCode Go's curated models from $10/month.",
+      "source": "https://opencode.ai/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://opencode.ai/",
+      "title": "OpenCode homepage"
+    },
+    {
+      "url": "https://opencode.ai/docs/console/models/",
+      "title": "OpenCode Console models"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

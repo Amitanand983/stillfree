@@ -1,0 +1,120 @@
+{
+  "id": "huggingface-zerogpu",
+  "name": "Hugging Face ZeroGPU Spaces",
+  "url": "https://huggingface.co/spaces",
+  "summary": "Use ZeroGPU Spaces free with a daily quota; free accounts older than 30 days can host up to 2 ZeroGPU Spaces.",
+  "free_type": "free-tier",
+  "models": [
+    "NVIDIA RTX Pro 6000 Blackwell"
+  ],
+  "limits": [
+    {
+      "what": "Using ZeroGPU Spaces",
+      "value": "Free for all users (daily quota)",
+      "quote": "ZeroGPU Spaces are available to use for free to all users.",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu"
+    },
+    {
+      "what": "Hosting your own",
+      "value": "Up to 2 ZeroGPU Spaces on a free account",
+      "quote": "accounts in good standing (verified email, account older than 30 days) can host up to 2 ZeroGPU Spaces for free.",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu"
+    },
+    {
+      "what": "GPU type",
+      "value": "NVIDIA RTX Pro 6000 Blackwell",
+      "quote": "It dynamically allocates and releases NVIDIA RTX Pro 6000 Blackwell GPUs as needed",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu"
+    },
+    {
+      "what": "Daily GPU quota (free account)",
+      "value": "5 minutes a day",
+      "quote": "Free account 5 minutes Medium",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Daily GPU quota (not signed in)",
+      "value": "2 minutes a day",
+      "quote": "Unauthenticated 2 minutes Low",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "When the quota resets",
+      "value": "24 hours after your first GPU use",
+      "quote": "Included daily quota resets exactly 24 hours after your first GPU usage.",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "limit"
+    },
+    {
+      "what": "Default GPU size",
+      "value": "large: half an RTX Pro 6000 Blackwell, 48GB VRAM, counts 1x against quota",
+      "quote": "large (default) Half NVIDIA RTX Pro 6000 Blackwell 48GB 1×",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "limit"
+    },
+    {
+      "what": "Default time per GPU call",
+      "value": "60 seconds unless you set a longer duration",
+      "quote": "For functions expected to exceed the default 60-second of GPU runtime, you can specify a custom duration:",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Queue priority (free account)",
+      "value": "Medium; remaining quota affects your queue priority",
+      "quote": "Remaining quota directly impacts priority in ZeroGPU queues.",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "overage"
+    },
+    {
+      "what": "At the daily limit",
+      "value": "Only PRO, Team and Enterprise can keep going, with pre-paid credits at $1 per 10 minutes",
+      "quote": "PRO, Team, and Enterprise users can continue using ZeroGPU Spaces beyond their included daily quota by consuming pre-paid credits at the rate of $1 per 10 minutes of GPU time.",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "overage"
+    },
+    {
+      "what": "PRO plan",
+      "value": "40 minutes a day (extensible), highest queue priority, up to 10 ZeroGPU Spaces (monthly price not on the saved pages)",
+      "quote": "PRO account 40 minutes (extensible) Highest",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "paid"
+    },
+    {
+      "what": "Gradio only",
+      "value": "ZeroGPU Spaces currently work only with the Gradio SDK",
+      "quote": "Currently, ZeroGPU Spaces are exclusively compatible with the Gradio SDK",
+      "source": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Free accounts get 5 minutes a day; PRO gets 8x more."
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "title": "ZeroGPU docs"
+    }
+  ],
+  "category": "gpus",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

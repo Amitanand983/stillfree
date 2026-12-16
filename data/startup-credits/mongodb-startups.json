@@ -1,0 +1,115 @@
+{
+  "id": "mongodb-startups",
+  "name": "MongoDB for Startups",
+  "url": "https://www.mongodb.com/solutions/startups",
+  "summary": "Up to $15,000 in MongoDB Atlas credits for accepted startups (Series B or earlier, 7 years old or younger).",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credits",
+      "value": "Up to $15,000 in Atlas credits",
+      "quote": "Accepted startups receive up to $15,000 in MongoDB Atlas credits",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "n": {
+        "amount": 15000,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Eligibility",
+      "value": "Series B or earlier, 7 years old or younger",
+      "quote": "7 years old or younger",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "highlight": 2
+    },
+    {
+      "what": "Amount depends on stage",
+      "value": "Varies by stage and investment partner, up to $15,000",
+      "quote": "The amount depends on the startup’s stage and investment partner, such as a VC or accelerator.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Developer Support",
+      "value": "Free for the first 30 days of a subscription",
+      "quote": "MongoDB Atlas Developer Support is free for the first 30 days of your subscription.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Credit validity",
+      "value": "6 months for $500 credits, 12 months for credits above $500, counted from activation",
+      "quote": "MongoDB Atlas credits are valid from the date you activate your promo code: six months for $500 credits and 12 months for credits above $500.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "watch"
+    },
+    {
+      "what": "Activate within 30 days",
+      "value": "Promo code expires if not activated within 30 days",
+      "quote": "Activate your promo code within 30 days of receiving it.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "watch"
+    },
+    {
+      "what": "Credits cover Atlas only",
+      "value": "Atlas products only, future charges only, not past usage",
+      "quote": "Credits apply to MongoDB Atlas products only, and only to future charges, not past usage.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "watch"
+    },
+    {
+      "what": "Voyage AI tokens separate",
+      "value": "Voyage AI tokens are provided separately unless used through the Atlas API",
+      "quote": "Otherwise, Voyage AI tokens are provided separately.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "watch"
+    },
+    {
+      "what": "Extension request",
+      "value": "Request by email before credits expire; reviewed case by case",
+      "quote": "Request an extension by emailing startups@mongodb.com before your credits expire.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "watch"
+    },
+    {
+      "what": "New and existing Atlas users",
+      "value": "Both new and existing Atlas users are accepted",
+      "quote": "Yes. MongoDB for Startups accepts both new and existing MongoDB Atlas users.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Existing members can ask for more",
+      "value": "Submit a new application to request a higher credit tier",
+      "quote": "Startups already in MongoDB for Startups may qualify for additional credits based on their growth and funding stage.",
+      "source": "https://www.mongodb.com/solutions/startups",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mongodb.com/solutions/startups",
+      "title": "MongoDB for Startups"
+    }
+  ],
+  "category": "startup-credits",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

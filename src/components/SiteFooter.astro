@@ -1,0 +1,59 @@
+---
+// Footer on every page. The homepage puts this under the globe (inline).
+import { REPO, OPEN_SOURCE } from '../lib/data';
+interface Props { inline?: boolean; visits?: boolean }
+const { inline = false, visits = false } = Astro.props;
+const groups: [string, [string, string][]][] = [
+  ['Directory', [['/#categories', 'Categories'], ['/shortlists', 'Shortlists'], ['/stacks', 'Free stacks'], ['/my-stack', 'My Free Stack'], ['/fit', 'Will it fit?'], ['/compare', 'Compare']]],
+  ['Project', [['/about', 'About'], ['/how-we-check', 'How we check'], ['/changes/', 'What changed'], ['/contribute', 'Contribute'], ['/privacy', 'Privacy'], ...(OPEN_SOURCE ? [[REPO, 'GitHub'] as [string, string]] : [])]],
+  ['Open data', [['/api/entries.json', 'All entries (JSON)'], ['/changes.xml', 'What changed (RSS)'], ['/no-longer-free', 'No longer free'], ['/llms.txt', 'llms.txt'], ['/about#data', 'Licence and reuse']]],
+];
+---
+<footer class:list={[!inline && 'border-t border-line mt-16']}>
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-7 px-5 pt-10 pb-8 sm:px-8 md:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] md:gap-10">
+    <div class="col-span-2 md:col-span-1">
+      <a href="/" class="tap inline-flex items-center text-lg font-semibold tracking-tight">stillfree<span class="text-muted">.dev</span></a>
+      <p class="mt-2 max-w-[34ch] text-sm leading-relaxed text-muted">Free developer tiers, every limit quoted from the provider’s own page.</p>
+      <div class="theme-control">
+        <span id="theme-label">Theme</span>
+        {/* Radios, not a select: a native select opens a popup the browser places itself, sometimes far from the control. */}
+        <div id="theme-choice" class="theme-seg" role="radiogroup" aria-labelledby="theme-label">
+          {[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, label]) => (
+            <label><input type="radio" name="theme" value={v} /><span>{label}</span></label>
+          ))}
+        </div>
+      </div>
+    </div>
+    {groups.map(([title, links]) => (
+      <nav aria-label={title} class="max-sm:col-span-2">
+        <h2 class="text-sm font-semibold">{title}</h2>
+        <ul class="mt-1 text-sm text-muted max-sm:grid max-sm:grid-cols-2 max-sm:items-start max-sm:gap-x-6 md:mt-3 md:space-y-2">
+          {links.map(([href, label]) => <li><a href={href} class="tap flex items-center py-1 hover:text-ink active:text-free md:inline md:py-0">{label}</a></li>)}
+          {title === 'Project' && !OPEN_SOURCE && <li class="tap flex items-center gap-1.5 py-1 md:inline md:py-0">GitHub <span class="text-xs">(coming soon)</span></li>}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-5 text-sm text-muted sm:px-8">
+    <p>Not affiliated with any provider listed. Code MIT, data CC BY 4.0. Built in public by <a href="https://x.com/meowsbyamit" class="tap-zone underline decoration-line underline-offset-4 hover:text-ink">@meowsbyamit</a>.</p>
+    {visits && <p data-visits hidden class="tabular-nums"><span data-visits-n></span> <span data-visits-word>visits</span> to this page</p>}
+  </div>
+</footer>
+{visits && (
+  <script>
+    // One count per browser tab session; reloads only read the number. Hidden if the counter is down.
+    const el = document.querySelector<HTMLElement>('[data-visits]');
+    if (el) {
+      const counted = sessionStorage.getItem('stillfree-visit') === '1';
+      fetch('/api/visits', { method: counted ? 'GET' : 'POST' })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then(({ n }: { n: number }) => {
+          if (!counted) sessionStorage.setItem('stillfree-visit', '1');
+          el.querySelector('[data-visits-n]')!.textContent = n.toLocaleString('en-US');
+          if (n === 1) el.querySelector('[data-visits-word]')!.textContent = 'visit';
+          el.hidden = false;
+        })
+        .catch(() => {});
+    }
+  </script>
+)}

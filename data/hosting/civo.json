@@ -1,0 +1,67 @@
+{
+  "id": "civo",
+  "name": "Civo",
+  "url": "https://www.civo.com/",
+  "summary": "Cloud with managed Kubernetes, compute and databases. New accounts get $250 of free credit for their first month; a verified card is needed to create clusters or instances.",
+  "free_type": "trial",
+  "limits": [
+    {
+      "what": "Sign-up credit",
+      "value": "$250 for a full month",
+      "quote": "Sign up for a Civo account and you’ll get $250 in free credit to explore our platform for a full month.",
+      "source": "https://www.civo.com/",
+      "highlight": 1
+    },
+    {
+      "what": "Kubernetes control plane",
+      "value": "Always free",
+      "quote": "Your control plane is always free",
+      "source": "https://www.civo.com/kubernetes",
+      "highlight": 2
+    },
+    {
+      "what": "Cluster start time",
+      "value": "Under 90 seconds",
+      "quote": "Launch a fully managed Kubernetes cluster in 90 seconds.",
+      "source": "https://www.civo.com/kubernetes",
+      "kind": "limit"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://www.civo.com/",
+    "docs_url": "https://www.civo.com/docs"
+  },
+  "sources": [
+    {
+      "url": "https://www.civo.com/",
+      "title": "Civo"
+    },
+    {
+      "url": "https://www.civo.com/kubernetes",
+      "title": "Civo Kubernetes"
+    },
+    {
+      "url": "https://www.civo.com/docs/account/billing",
+      "title": "Civo billing docs"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "won't be able to create Kubernetes clusters or instances before your card is verified",
+      "source": "https://www.civo.com/docs/account/billing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

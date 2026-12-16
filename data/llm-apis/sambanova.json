@@ -1,0 +1,146 @@
+{
+  "id": "sambanova",
+  "name": "SambaNova Cloud",
+  "category": "llm-apis",
+  "url": "https://cloud.sambanova.ai/",
+  "summary": "Free tier when no payment method is linked: e.g. gpt-oss-120b at 20 requests/min, 20 requests/day, 200,000 tokens/day.",
+  "conflict": "the rate-limits docs describe a free tier without a payment method, but the plans page says to add one and buy credits before your first request.",
+  "free_type": "free-tier",
+  "models": [
+    "gpt-oss-120b",
+    "gemma-4-31B-it"
+  ],
+  "limits": [
+    {
+      "what": "Requests per minute (gpt-oss-120b, Free tier)",
+      "value": "20",
+      "quote": "gpt-oss-120b 20 20 200000",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "n": {
+        "amount": 20,
+        "unit": "requests",
+        "per": "minute"
+      },
+      "highlight": 2,
+      "quote_context": "Free Tier rate limits table. Columns: Developer (the model’s maker), Model ID, RPM, RPD, TPD"
+    },
+    {
+      "what": "Requests per day (gpt-oss-120b, Free tier)",
+      "value": "20",
+      "quote": "gpt-oss-120b 20 20 200000",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "n": {
+        "amount": 20,
+        "unit": "requests",
+        "per": "day"
+      },
+      "quote_context": "Free Tier rate limits table. Columns: Developer (the model’s maker), Model ID, RPM, RPD, TPD"
+    },
+    {
+      "what": "Tokens per day (gpt-oss-120b, Free tier)",
+      "value": "200000",
+      "quote": "gpt-oss-120b 20 20 200000",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "n": {
+        "amount": 200000,
+        "unit": "tokens",
+        "per": "day"
+      },
+      "highlight": 1,
+      "quote_context": "Free Tier rate limits table. Columns: Developer (the model’s maker), Model ID, RPM, RPD, TPD"
+    },
+    {
+      "what": "Production use",
+      "value": "Preview models, evaluation only",
+      "quote": "All SambaCloud models are Preview models: they are intended for evaluation purposes and developer experimentation only",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "highlight": 3
+    },
+    {
+      "what": "gemma-4-31B-it (Free tier)",
+      "value": "20 requests a minute, 20 a day, 200,000 tokens a day",
+      "quote": "Google gemma-4-31B-it 20 20 200000",
+      "quote_context": "Free Tier rate limits table. Columns: Developer (the model’s maker), Model ID, RPM, RPD, TPD",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Which limit triggers",
+      "value": "Whichever of RPM or RPD is reached first",
+      "quote": "You can hit either limit type (RPM or RPD) depending on which one you reach first",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "At the limit",
+      "value": "API returns an error message in the response",
+      "quote": "If you hit a rate limit, the API returns an error message in the response",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Developer tier",
+      "value": "Applied once a payment method is linked; up to 20M tokens a day across all models",
+      "quote": "Developer Tier accounts are limited to 20M tokens per day across all models.",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "kind": "paid"
+    },
+    {
+      "what": "Developer tier, gpt-oss-120b",
+      "value": "60 requests a minute, 12,000 a day",
+      "quote": "OpenAI gpt-oss-120b 60 12000",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "kind": "paid",
+      "quote_context": "Developer Tier rate limits table. Columns: Developer (the model’s maker), Model ID, Requests per minute (RPM), Requests per day (RPD)"
+    },
+    {
+      "what": "Extra credits",
+      "value": "Earn credits by taking part in the SambaNova Developer Community",
+      "quote": "Participate in the SambaNova Developer Community for the opportunity to earn credits!",
+      "source": "https://cloud.sambanova.ai/plans",
+      "kind": "eligibility"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Free Tier : Applied when there is no payment method linked with your account",
+      "source": "https://docs.sambanova.ai/docs/en/models/rate-limits"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "The plans page (cloud.sambanova.ai/plans) says to add a payment method and buy credits to run your first requests, which conflicts with the docs. Re-check."
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://cloud.sambanova.ai/apis",
+    "docs_url": "https://docs.sambanova.ai/docs/en/integrations/vllm",
+    "key_env": "SAMBANOVA_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.sambanova.ai/v1\",\n    api_key=os.environ[\"SAMBANOVA_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"gpt-oss-120b\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "https://api.sambanova.ai/v1",
+    "base_url_source": "https://docs.sambanova.ai/docs/en/integrations/vllm",
+    "label": "Python, OpenAI-compatible"
+  },
+  "sources": [
+    {
+      "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "title": "Rate limits"
+    },
+    {
+      "url": "https://cloud.sambanova.ai/plans",
+      "title": "SambaNova Cloud docs"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

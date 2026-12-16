@@ -1,0 +1,177 @@
+{
+  "id": "github-actions",
+  "name": "GitHub Actions",
+  "url": "https://github.com/features/actions",
+  "summary": "CI/CD in GitHub. Standard hosted runners are free in public repositories; private repos get included usage, expressed as a monetary amount.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Public repositories",
+      "value": "Standard hosted runners free",
+      "quote": "The use of standard GitHub-hosted runners is free",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+    },
+    {
+      "what": "Private repositories",
+      "value": "Included usage, as a monetary amount",
+      "quote": "The included compute usage is expressed as a monetary amount, not a fixed number of minutes",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+    },
+    {
+      "what": "Without a payment method",
+      "value": "Blocked once included usage is used up",
+      "quote": "If your account does not have a valid payment method on file, usage is blocked once you consume the included compute usage",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "highlight": 3
+    },
+    {
+      "what": "Included compute usage (GitHub Free, private repos)",
+      "value": "$12 a month",
+      "quote": "GitHub Free 500 MB $12 USD 10 GB",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "limit",
+      "n": {
+        "amount": 12,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1,
+      "quote_context": "Plan table. Columns: Plan, Artifact storage, Included compute usage (per month), Cache storage (per repository), Custom image storage"
+    },
+    {
+      "what": "Cache storage",
+      "value": "10 GB per repository",
+      "quote": "Actions cache storage is a separate allowance of 10 GB per repository.",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "gb_storage",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Concurrent jobs (Free, standard runners)",
+      "value": "20 jobs, up to 5 on macOS",
+      "quote": "Standard GitHub-hosted runner Free 20 5 Not applicable",
+      "source": "https://docs.github.com/en/actions/reference/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 20,
+        "unit": "jobs",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Job length (GitHub-hosted)",
+      "value": "Up to 6 hours",
+      "quote": "Each job in a workflow can run for up to 6 hours of execution time.",
+      "source": "https://docs.github.com/en/actions/reference/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Self-hosted runners",
+      "value": "Free",
+      "quote": "GitHub Actions usage is free for standard GitHub-hosted runners in public repositories, and for self-hosted runners.",
+      "source": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+      "kind": "limit"
+    },
+    {
+      "what": "Also free",
+      "value": "Pages and Dependabot on standard runners",
+      "quote": "The use of standard GitHub-hosted runners is free: In public repositories For GitHub Pages For Dependabot",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "limit"
+    },
+    {
+      "what": "Linux minute rate (2-core)",
+      "value": "$0.006 a minute, deducted from included usage",
+      "quote": "Linux 2-core (x64) actions_linux $0.006",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "limit"
+    },
+    {
+      "what": "macOS minute rate",
+      "value": "$0.062 a minute, deducted from included usage",
+      "quote": "macOS 3-core or 4-core (M1 or Intel) actions_macos $0.062",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "limit"
+    },
+    {
+      "what": "Reset",
+      "value": "Included usage resets each billing cycle",
+      "quote": "The included amount resets at the start of each billing cycle.",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "limit"
+    },
+    {
+      "what": "Over the included usage",
+      "value": "Extra usage is billed to your account",
+      "quote": "After the included amount is consumed, additional usage is billed to your account.",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Larger runners",
+      "value": "Billed even in public repositories; need a payment method",
+      "quote": "Larger runners are billed for public repositories.",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "watch"
+    },
+    {
+      "what": "Legacy plans",
+      "value": "Not available for private repos on legacy per-repository plans",
+      "quote": "GitHub Actions is not available for private repositories owned by accounts using legacy per-repository plans.",
+      "source": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+      "kind": "watch"
+    },
+    {
+      "what": "GitHub Pro",
+      "value": "$18 included compute, 1 GB artifacts (plan price not on page)",
+      "quote": "GitHub Pro 1 GB $18 USD 10 GB",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "paid",
+      "quote_context": "Plan table. Columns: Plan, Artifact storage, Included compute usage (per month), Cache storage (per repository), Custom image storage"
+    },
+    {
+      "what": "Extra shared storage",
+      "value": "$0.25 per GB a month",
+      "quote": "Shared storage (artifacts and GitHub Packages) $0.25 USD",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "title": "GitHub Actions billing"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/limits",
+      "title": "GitHub Actions docs"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+      "title": "GitHub Actions docs"
+    }
+  ],
+  "category": "ci-cd",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

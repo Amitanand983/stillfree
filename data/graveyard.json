@@ -1,0 +1,180 @@
+[
+  {
+    "id": "github-models",
+    "category": "llm-apis",
+    "name": "GitHub Models",
+    "provider_url": "https://github.com/marketplace/models",
+    "what_ended": "GitHub's free model playground, catalog and inference API were retired.",
+    "ended": "2026-07-30",
+    "noticed": "2026-12-08",
+    "quote": "As of July 30, 2026, GitHub Models has been fully retired.",
+    "source": "https://docs.github.com/en/github-models",
+    "alternatives": [
+      "google-gemini",
+      "groq",
+      "openrouter"
+    ],
+    "checked": "2026-12-08"
+  },
+  {
+    "id": "mistral-api-free",
+    "category": "llm-apis",
+    "name": "Mistral AI API (free plan)",
+    "provider_url": "https://mistral.ai/",
+    "what_ended": "Mistral's free plan no longer includes API usage; it now only covers trying Vibe and Studio.",
+    "noticed": "2026-12-08",
+    "quote": "Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.",
+    "source": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+    "still_offers": "A monthly allowance for trying Vibe and Studio",
+    "alternatives": [
+      "google-gemini",
+      "groq",
+      "cerebras"
+    ],
+    "checked": "2026-12-08"
+  },
+  {
+    "id": "huggingface-inference-credits",
+    "category": "llm-apis",
+    "name": "Hugging Face Inference Providers (free credits)",
+    "provider_url": "https://huggingface.co/docs/inference-providers",
+    "what_ended": "Free Hugging Face accounts no longer get monthly Inference Providers credits; you buy credits or upgrade to PRO.",
+    "noticed": "2026-12-08",
+    "quote": "Free users can use Inference Providers by purchasing credits, or by upgrading to PRO",
+    "source": "https://huggingface.co/docs/inference-providers/pricing",
+    "still_offers": "ZeroGPU Spaces stay free with a daily quota",
+    "alternatives": [
+      "huggingface-zerogpu",
+      "openrouter",
+      "cloudflare-workers-ai"
+    ],
+    "checked": "2026-12-08"
+  },
+  {
+    "id": "together-ai",
+    "category": "llm-apis",
+    "name": "Together AI",
+    "provider_url": "https://api.together.ai/",
+    "what_ended": "Together AI has no free trial: you must buy at least $15 of credits before you can create an API key.",
+    "noticed": "2026-12-08",
+    "quote": "To use the platform, you must purchase at least $15 of credits.",
+    "source": "https://docs.together.ai/docs/billing-credits",
+    "alternatives": [
+      "groq",
+      "sambanova",
+      "openrouter"
+    ],
+    "checked": "2026-12-08",
+    "was_entry": true
+  },
+  {
+    "id": "sagemaker-studio-lab",
+    "category": "gpus",
+    "name": "Amazon SageMaker Studio Lab",
+    "provider_url": "https://studiolab.sagemaker.aws/",
+    "what_ended": "Studio Lab, AWS's free notebook service with GPU, closed to new customers. Existing users can keep using it.",
+    "noticed": "2026-12-08",
+    "quote": "Amazon SageMaker Studio Lab is no longer open to new customers.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-lab.html",
+    "still_offers": "Existing customers can keep using it",
+    "alternatives": [
+      "google-colab",
+      "kaggle-notebooks",
+      "huggingface-zerogpu"
+    ],
+    "checked": "2026-12-08",
+    "was_entry": true
+  },
+  {
+    "id": "heroku-free-plans",
+    "category": "hosting",
+    "name": "Heroku free dynos, Postgres and Redis",
+    "provider_url": "https://www.heroku.com",
+    "what_ended": "Heroku stopped offering its free plans for dynos, Postgres and Redis, and deleted inactive accounts.",
+    "ended": "2022-11-28",
+    "noticed": "2026-12-10",
+    "quote": "we will be phasing out our free plan for Heroku Dynos , free plan for Heroku Postgres , and free plan for Heroku Data for Redis® , as well as deleting inactive accounts.",
+    "source": "https://blog.heroku.com/next-chapter",
+    "date_quote": "Starting November 28, 2022, we plan to stop offering free product plans and plan to start shutting down free dynos and data services.",
+    "date_source": "https://blog.heroku.com/next-chapter",
+    "still_offers": "Platform credits for GitHub Student Developer Pack members",
+    "alternatives": [
+      "render",
+      "railway",
+      "fly-io"
+    ],
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "planetscale-hobby",
+    "category": "databases",
+    "name": "PlanetScale Hobby plan",
+    "provider_url": "https://planetscale.com",
+    "what_ended": "PlanetScale retired its free Hobby plan for hosted MySQL.",
+    "ended": "2024-04-08",
+    "noticed": "2026-12-10",
+    "quote": "Our Hobby plan will be retired on April 8th, 2024.",
+    "source": "https://planetscale.com/blog/planetscale-forever",
+    "alternatives": [
+      "neon",
+      "supabase",
+      "turso"
+    ],
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "elephantsql",
+    "category": "databases",
+    "name": "ElephantSQL",
+    "provider_url": "https://www.elephantsql.com",
+    "what_ended": "ElephantSQL, a hosted Postgres service, stopped taking new users in May 2024 and shut down in January 2025.",
+    "ended": "2025-01-27",
+    "noticed": "2026-12-10",
+    "quote": "Existing customers will have complete access to the service until its discontinuation on January 27, 2025.",
+    "source": "https://www.elephantsql.com/blog/end-of-life-announcement.html",
+    "date_quote": "After May 1, 2024, we will cease to accept new users.",
+    "date_source": "https://www.elephantsql.com/blog/end-of-life-announcement.html",
+    "alternatives": [
+      "neon",
+      "supabase",
+      "render"
+    ],
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "glitch-hosting",
+    "category": "hosting",
+    "name": "Glitch project hosting",
+    "provider_url": "https://glitch.com",
+    "what_ended": "Glitch shut down project hosting and user profiles.",
+    "ended": "2025-07-08",
+    "noticed": "2026-12-10",
+    "quote": "On July 8, 2025 Glitch project hosting and user profiles will be shut down.",
+    "source": "https://blog.glitch.com/post/changes-are-coming-to-glitch",
+    "alternatives": [
+      "render",
+      "deno-deploy",
+      "cloudflare-workers"
+    ],
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "asari",
+    "category": "llm-apis",
+    "offer": "promotion",
+    "name": "Asari AI",
+    "provider_url": "https://asari.ai/",
+    "what_ended": "The $20 in free inference credits for new sign-ups has all been claimed.",
+    "noticed": "2026-12-13",
+    "quote": "Due to high demand, our initial promotional credits have all been claimed.",
+    "source": "https://docs.google.com/forms/d/e/1FAIpQLSfYzaGx6A_4GLOxIr95TMdwt9FVRbwLWSMQWWebvIvvRNcRsg/viewform",
+    "still_offers": "Asari says it “may be able to offer free and/or discounted credits on a case-by-case basis” for interesting projects",
+    "alternatives": [
+      "groq",
+      "google-gemini",
+      "openrouter"
+    ],
+    "checked": "2026-12-13",
+    "was_entry": true
+  }
+]

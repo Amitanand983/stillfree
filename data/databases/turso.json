@@ -1,0 +1,117 @@
+{
+  "id": "turso",
+  "name": "Turso",
+  "url": "https://turso.tech/",
+  "summary": "SQLite-compatible databases. Free plan: 100 databases, 5 GB storage, 500 million rows read a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Databases (Free)",
+      "value": "100",
+      "quote": "Databases 100",
+      "source": "https://turso.tech/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "databases",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "5 GB",
+      "quote": "Storage 5GB",
+      "source": "https://turso.tech/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Rows read (Free)",
+      "value": "500 million a month",
+      "quote": "Monthly Rows Read 500 Million",
+      "source": "https://turso.tech/pricing",
+      "n": {
+        "amount": 500000000,
+        "unit": "rows_read",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "At the limit (Free)",
+      "value": "Databases are blocked once any one metric (storage, rows read, rows written, syncs) is over the limit on Free; upgrade to continue",
+      "quote": "Once you exceed the limit on any single metric (storage, rows read, rows written, or syncs), your databases are blocked, even if the other metrics are still well under quota.",
+      "source": "https://turso.tech/pricing.md",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Developer plan",
+      "value": "$5.99 a month, or $4.99 a month billed yearly",
+      "quote": "Developer — $5.99/month ($4.99/month billed yearly)",
+      "source": "https://turso.tech/pricing.md",
+      "kind": "paid",
+      "price": {
+        "amount": 5.99,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "$4.99 a month billed yearly"
+      }
+    },
+    {
+      "what": "No restore of deleted databases (Free)",
+      "value": "Restoring a deleted database is not guaranteed if it was deleted on Free",
+      "quote": "It is not guaranteed. Only databases that were deleted while you were on a paid plan are guaranteed to be restorable.",
+      "source": "https://turso.tech/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Dashboard tools count as usage",
+      "value": "Drizzle Studio reads count as rows read and writes as rows written",
+      "quote": "Drizzle Studio needs to read your data to present it to you, and that counts as rows read.",
+      "source": "https://turso.tech/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Branches and restores use up databases",
+      "value": "Each branch uses one of your databases and your storage quota",
+      "quote": "Each Branch you create uses one of your available databases, and consumes your storage quota.",
+      "source": "https://turso.tech/pricing.md",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start free, no credit card required",
+      "source": "https://turso.tech/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "next_plan": "Developer plan",
+  "sources": [
+    {
+      "url": "https://turso.tech/pricing",
+      "title": "Turso pricing"
+    },
+    {
+      "url": "https://turso.tech/pricing.md",
+      "title": "Turso pricing"
+    }
+  ],
+  "category": "databases",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "inngest",
+  "name": "Inngest",
+  "category": "cron-jobs",
+  "url": "https://www.inngest.com/pricing",
+  "summary": "Durable functions with cron scheduling. Free plan: 50k executions a month, 5 concurrent steps, 500k events, no credit card required. Execution pauses at the quota.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Executions per month (Free)",
+      "value": "50k a month included",
+      "quote": "Executions A single durable function run or step execution 50k /mo included",
+      "n": { "amount": 50000, "unit": "jobs", "per": "month" },
+      "source": "https://www.inngest.com/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Concurrent steps and workers (Free)",
+      "value": "5 concurrent steps, 3 workers",
+      "quote": "50k executions 5 concurrent steps 3 workers",
+      "source": "https://www.inngest.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Events ingested (Free)",
+      "value": "500k events",
+      "quote": "500k events ingested",
+      "source": "https://www.inngest.com/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Maximum run length (Free)",
+      "value": "30 days",
+      "quote": "Maximum run length Total lifetime of a function run, including sleeps and waits 30 days",
+      "source": "https://www.inngest.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Trace history (Free)",
+      "value": "24 hours",
+      "quote": "24 hour trace history",
+      "source": "https://www.inngest.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Over the free executions",
+      "value": "Execution pauses until you upgrade",
+      "quote": "On Free, there's no metered overage — execution pauses once you hit the free quota, and you'll need to upgrade to resume.",
+      "source": "https://www.inngest.com/pricing",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Pro plan",
+      "value": "From $99 a month",
+      "quote": "Starting at $ 99 / mo",
+      "source": "https://www.inngest.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://www.inngest.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.inngest.com/pricing",
+      "title": "Inngest pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

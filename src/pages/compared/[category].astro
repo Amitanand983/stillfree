@@ -1,0 +1,12 @@
+---
+import { SEO_PAGES, type SeoPage } from '../../lib/seo-pages';
+import SeoComparison from '../../components/SeoComparison.astro';
+
+export function getStaticPaths() {
+  return SEO_PAGES.filter((page) => page.kind === 'compared').map((page) => ({
+    params: { category: page.slug.slice('compared/'.length) }, props: { page },
+  }));
+}
+const { page } = Astro.props as { page: SeoPage };
+---
+<SeoComparison page={page} />

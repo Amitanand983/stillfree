@@ -1,0 +1,57 @@
+{
+  "id": "zitadel",
+  "name": "ZITADEL",
+  "url": "https://zitadel.com/",
+  "summary": "Free cloud plan with unlimited users and organizations and 100 daily active users.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Daily active users (Free)",
+      "value": "100",
+      "quote": "Store unlimited Users Unlimited Organizations 100 Daily Active Users",
+      "source": "https://zitadel.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "users",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Users and organizations (Free)",
+      "value": "Unlimited users and organizations",
+      "quote": "Store unlimited Users Unlimited Organizations",
+      "source": "https://zitadel.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Identity providers (Free)",
+      "value": "3",
+      "quote": "3 identity providers Custom workflows",
+      "source": "https://zitadel.com/pricing",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://zitadel.com/pricing",
+      "title": "ZITADEL pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

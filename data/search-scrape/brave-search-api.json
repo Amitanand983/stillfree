@@ -1,0 +1,120 @@
+{
+  "id": "brave-search-api",
+  "name": "Brave Search API",
+  "url": "https://brave.com/search/api/",
+  "summary": "Independent web index. The Search plan includes $5 of free credits every month; a card is asked for to prevent abuse.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly credits (Search plan)",
+      "value": "$5 a month",
+      "quote": "Includes $5 in free credits every month",
+      "source": "https://brave.com/search/api/",
+      "n": {
+        "amount": 5,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Price after credits",
+      "value": "$5 per 1,000 requests",
+      "quote": "$5 per 1,000 requests",
+      "source": "https://brave.com/search/api/",
+      "highlight": 3
+    },
+    {
+      "what": "Capacity (Search plan)",
+      "value": "50 queries per second",
+      "quote": "50 queries per second",
+      "source": "https://brave.com/search/api/",
+      "n": {
+        "amount": 50,
+        "unit": "searches",
+        "per": "second"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "At the rate limit",
+      "value": "Request fails with a 429 status code",
+      "quote": "When you exceed your rate limit, the API will return a 429 status code and your request will fail.",
+      "source": "https://api-dashboard.search.brave.com/documentation/guides/rate-limiting",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Answers plan capacity",
+      "value": "2 requests per second",
+      "quote": "Capacity: 2 requests per second",
+      "source": "https://api-dashboard.search.brave.com/documentation/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 2,
+        "unit": "requests",
+        "per": "second"
+      }
+    },
+    {
+      "what": "Free credits on every plan",
+      "value": "Search, Answers, Autosuggest and Spellcheck each include free monthly credits",
+      "quote": "with free monthly credits on every plan",
+      "source": "https://api-dashboard.search.brave.com/documentation/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Storing and training",
+      "value": "Storing results or using them to train models needs a custom plan",
+      "quote": "Can I store results or use them to train models? Yes, with a custom plan.",
+      "source": "https://brave.com/search/api/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "Why do you ask for a credit card?",
+      "source": "https://brave.com/search/api/"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Brave's FAQ says a card is asked for to prevent abuse; you are only charged for credits you buy."
+  },
+  "quickstart": {
+    "signup_url": "https://api-dashboard.search.brave.com/register",
+    "docs_url": "https://api-dashboard.search.brave.com/documentation/services/web-search",
+    "key_env": "BRAVE_SEARCH_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl \"https://api.search.brave.com/res/v1/web/search?q=free+llm+api\" \\\n  -H \"X-Subscription-Token: $BRAVE_SEARCH_API_KEY\"",
+    "base_url_quote": "https://api.search.brave.com/res/v1/web/search",
+    "base_url_source": "https://api-dashboard.search.brave.com/documentation/services/web-search"
+  },
+  "sources": [
+    {
+      "url": "https://brave.com/search/api/",
+      "title": "Brave Search API"
+    },
+    {
+      "url": "https://api-dashboard.search.brave.com/documentation/guides/rate-limiting",
+      "title": "Brave Search API docs"
+    },
+    {
+      "url": "https://api-dashboard.search.brave.com/documentation/pricing",
+      "title": "Brave Search API pricing"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "kaggle-notebooks",
+  "name": "Kaggle Notebooks",
+  "url": "https://www.kaggle.com/code",
+  "summary": "Free NVIDIA P100 GPUs in Kaggle notebooks, with a weekly GPU quota of 30 hours (sometimes more).",
+  "free_type": "free-tier",
+  "models": [
+    "NVIDIA Tesla P100"
+  ],
+  "limits": [
+    {
+      "what": "GPU type",
+      "value": "NVIDIA Tesla P100",
+      "quote": "Kaggle provides free access to NVIDIA TESLA P100 GPUs.",
+      "source": "https://www.kaggle.com/docs/efficient-gpu-usage"
+    },
+    {
+      "what": "GPU quota",
+      "value": "30 hours a week (resets weekly)",
+      "quote": "The quota resets weekly and is 30 hours or sometimes higher depending on demand and resources",
+      "source": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "n": {
+        "amount": 30,
+        "unit": "gpu_hours",
+        "per": "week"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Session length (CPU and GPU)",
+      "value": "12 hours of execution time per session (9 hours for TPU)",
+      "quote": "12 hours execution time for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Saved disk space",
+      "value": "20 GB auto-saved in /kaggle/working",
+      "quote": "20 Gigabytes of auto-saved disk space (/kaggle/working)",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "limit",
+      "n": {
+        "amount": 20,
+        "unit": "gb_storage",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Output saved from a notebook",
+      "value": "Up to 20 GB",
+      "quote": "Up to 20 GBs of output from a Notebook may be saved to disk in /kaggle/working.",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "limit"
+    },
+    {
+      "what": "P100 session hardware",
+      "value": "1 Tesla P100, 4 CPU cores, 29 GB RAM",
+      "quote": "1 Nvidia Tesla P100 GPU 4 CPU cores 29 Gigabytes of RAM",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "limit"
+    },
+    {
+      "what": "T4 x2 session hardware",
+      "value": "2 Tesla T4 GPUs, 4 CPU cores, 29 GB RAM",
+      "quote": "2 Nvidia Tesla T4 GPUs 4 CPU cores 29 Gigabytes of RAM",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "limit"
+    },
+    {
+      "what": "Free TPU",
+      "value": "One TPU v3-8, free (9-hour sessions)",
+      "quote": "You can add a TPU v3-8 to your Notebook for free.",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "limit"
+    },
+    {
+      "what": "GPU queue",
+      "value": "Free GPU availability is limited; in busy times you may wait in a queue",
+      "quote": "Free GPU availability is limited: in busy times, you might be placed in a queue.",
+      "source": "https://www.kaggle.com/docs/notebooks",
+      "kind": "watch"
+    },
+    {
+      "what": "GPUs do not speed up everything",
+      "value": "Libraries like pandas and scikit-learn do not benefit from the GPU, but still use your quota if the GPU is on",
+      "quote": "they do not accelerate most other workflows (i.e. libraries like pandas and scikit-learn do not benefit from access to GPUs)",
+      "source": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "kind": "watch"
+    },
+    {
+      "what": "Idle sessions use quota",
+      "value": "An interactive session stays active until its idle timeout; stopping it before you close the window saves quota",
+      "quote": "If you stop the session prior to closing your window it can save you up to 60 minutes of compute.",
+      "source": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Kaggle's docs page renders with JavaScript; checked in a browser."
+  },
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "title": "Efficient GPU usage tips"
+    },
+    {
+      "url": "https://www.kaggle.com/docs/notebooks",
+      "title": "Kaggle Notebooks docs"
+    }
+  ],
+  "verified_by": "manual",
+  "category": "gpus",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "last_verified": "2026-12-16"
+}

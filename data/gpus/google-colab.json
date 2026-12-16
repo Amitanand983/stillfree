@@ -1,0 +1,122 @@
+{
+  "id": "google-colab",
+  "name": "Google Colab",
+  "url": "https://colab.research.google.com/",
+  "summary": "Free Jupyter notebooks with occasional GPU access. GPUs are heavily restricted and not guaranteed; sessions run up to 12 hours.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "GPU access on the free version",
+      "value": "Heavily restricted, not guaranteed",
+      "quote": "In the version of Colab that is free of charge, access to expensive resources like GPUs is heavily restricted.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "highlight": 2
+    },
+    {
+      "what": "Maximum notebook runtime",
+      "value": "Up to 12 hours",
+      "quote": "In the version of Colab that is free of charge notebooks can run for at most 12 hours, depending on availability and your usage patterns.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "highlight": 1
+    },
+    {
+      "what": "Usage limits",
+      "value": "Not published; they change",
+      "quote": "Colab resources are not guaranteed and not unlimited, and usage limits sometimes fluctuate.",
+      "source": "https://research.google.com/colaboratory/faq.html"
+    },
+    {
+      "what": "Idle timeout",
+      "value": "Runtimes time out if you are idle",
+      "quote": "Colab prioritizes interactive compute. Runtimes will time out if you are idle.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "VMs are deleted",
+      "value": "Virtual machines are deleted when idle and have a maximum lifetime",
+      "quote": "Virtual machines are deleted when idle for a while, and have a maximum lifetime enforced by the Colab service.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "GPU types (Free)",
+      "value": "Which GPUs you get varies over time",
+      "quote": "The types of GPUs and TPUs that are available in Colab vary over time.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "limit"
+    },
+    {
+      "what": "System memory (Free)",
+      "value": "Standard memory profile (no high-memory option)",
+      "quote": "In the version of Colab that is free of charge you are able to access VMs with a standard system memory profile.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "limit"
+    },
+    {
+      "what": "Some uses end your free runtime",
+      "value": "Uses such as SSH or remote desktop can be terminated without warning on free runtimes",
+      "quote": "The following are disallowed from managed Colab runtimes running free of charge, without a positive Colab compute unit balance, and may be terminated at any time without warning:",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "Web UIs for content generation",
+      "value": "Running a web UI (for example image generation) on a free runtime commonly gets it terminated",
+      "quote": "Users in our free of charge tier commonly experience runtime terminations when attempting to bypass the notebook UI and using a web UI on a Colab managed runtime for content generation.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "No multiple accounts",
+      "value": "Using several accounts to get around limits is disallowed",
+      "quote": "using multiple accounts to work around access or resource usage restrictions",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "AI features need age 18+",
+      "value": "Colab's AI features require a Google account aged 18 or over",
+      "quote": "Access to Colab's AI features requires your Google account's age to be 18+.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "AI prompts are collected",
+      "value": "Prompts, code and output from generative AI features are collected and used to improve Google products",
+      "quote": "When you use generative AI features in Colab, Google collects prompts, related code, generated output, related feature usage information, and your feedback.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro and Pro+ run longer",
+      "value": "Colab Pro+ can run code for up to 24 hours with enough compute units (paid; price is on the sign-up page, not saved)",
+      "quote": "Colab Pro+ supports continuous code execution for up to 24 hours if you have sufficient compute units.",
+      "source": "https://research.google.com/colaboratory/faq.html",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "title": "Colab FAQ"
+    }
+  ],
+  "category": "gpus",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

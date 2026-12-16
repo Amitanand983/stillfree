@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "include": [
+    "/api/search",
+    "/api/visits"
+  ],
+  "exclude": []
+}

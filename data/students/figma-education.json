@@ -1,0 +1,76 @@
+{
+  "id": "figma-education",
+  "name": "Figma Education",
+  "url": "https://www.figma.com/education/",
+  "summary": "Figma and FigJam free for verified students and educators on the Education plan. Students over 13 can sign up and verify on their own.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Figma and FigJam free",
+      "quote": "Figma & FigJam are 100% free for students, educators and schools.",
+      "source": "https://www.figma.com/education/",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Students and teachers over 13, after verifying",
+      "quote": "Teachers and students over 13 years old can get started on their own by signing up for our free Education Plan",
+      "source": "https://www.figma.com/education/",
+      "highlight": 3
+    },
+    {
+      "what": "Plan for students and teachers over 13",
+      "value": "Free access to the Figma Professional tier",
+      "quote": "This will give you free access to the Figma Professional tier",
+      "source": "https://www.figma.com/education/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Education status length",
+      "value": "Valid two years for K-12 and higher ed, 6 months for bootcamps",
+      "quote": "Education accounts are valid for two years for K-12 and Higher education, and 6 months for bootcamps",
+      "source": "https://figma.com/pricing-faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Under-13 students",
+      "value": "A school must sign Figma's terms for schools",
+      "quote": "your school must reach out to us and sign our terms for schools",
+      "source": "https://www.figma.com/education/",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.figma.com/education/",
+      "title": "Figma for Education"
+    },
+    {
+      "url": "https://figma.com/pricing-faq",
+      "title": "Figma Education pricing"
+    },
+    {
+      "url": "https://www.figma.com/pricing/",
+      "title": "Figma Education pricing"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

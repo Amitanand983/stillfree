@@ -1,0 +1,146 @@
+{
+  "id": "clerk",
+  "name": "Clerk",
+  "url": "https://clerk.com/",
+  "summary": "Sign-in and user management. Free plan includes 50,000 monthly retained users per app, no card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Users (Free)",
+      "value": "50,000 MRU per app",
+      "quote": "50,000 MRU limit per app",
+      "source": "https://clerk.com/pricing",
+      "n": {
+        "amount": 50000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Dashboard seats (Free)",
+      "value": "Up to 3",
+      "quote": "Dashboard seats Invite team members to collaborate in the Clerk dashboard. Up to 3 Up to 3 10 included",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 3,
+        "unit": "seats",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Monthly retained organizations (Free)",
+      "value": "100 included per app",
+      "quote": "Monthly retained organizations (MROs) An organization is retained when it has at least 2 members and at least one of those members is a monthly retained user for that month. 100 included per app",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Social connections (Free)",
+      "value": "Up to 3",
+      "quote": "Social connections Let users sign in with social providers like Google, GitHub, or Facebook. Up to 3 Unlimited",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Members per organization (Free)",
+      "value": "20",
+      "quote": "Organization membership limit Users who have access to a given organization. 20 members",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "API key creations and verifications (Free)",
+      "value": "1,000 creations and 100,000 verifications a month",
+      "quote": "1,000 creations & 100,000 verifications limit per month",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "M2M token creations and verifications (Free)",
+      "value": "2,500 creations and 100,000 verifications a month",
+      "quote": "2,500 creations & 100,000 verifications limit per month",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "Application logs kept 1 day",
+      "quote": "Application Logs An events stream of Clerk-driven activity across your applications — sign-ins, sign-ups, user updates, organization changes, billing events, and more. 1 day retention",
+      "source": "https://clerk.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Past 50,000 users (Pro plan)",
+      "value": "Pro adds $0.02 a month for each user from 50,001 to 100,000",
+      "quote": "50,001 - 100,000$0.02/mo each",
+      "source": "https://clerk.com/pricing",
+      "kind": "overage",
+      "outcome": "charged",
+      "quote_context": "Pro plan price per extra monthly retained user (MRU), by tier: user range, then price"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$25 a month, or $20 a month billed annually",
+      "quote": "Base price $0 $25/mo, $20/mo billed annually",
+      "source": "https://clerk.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 25,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "$20 a month billed yearly"
+      }
+    },
+    {
+      "what": "No MFA or passkeys (Free)",
+      "value": "Multifactor authentication and passkeys are not included on Hobby",
+      "quote": "Multifactor authentication (MFA) Allow users to enable multifactor authentication with authenticator applications, SMS codes, and backup codes. Not included",
+      "source": "https://clerk.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Fixed session length (Free)",
+      "value": "Session lifetime fixed to 7 days",
+      "quote": "Custom session duration Set a maximum session duration, from 5 minutes to 10 years. Fixed to 7 days",
+      "source": "https://clerk.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "What counts as a user (Free)",
+      "value": "A user is retained when they return at least 24 hours after signing up",
+      "quote": "A user counts as retained when they return at least 24 hours after signing up.",
+      "source": "https://clerk.com/pricing",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://clerk.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://clerk.com/pricing",
+      "title": "Clerk pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

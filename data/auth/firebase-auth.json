@@ -1,0 +1,105 @@
+{
+  "id": "firebase-auth",
+  "name": "Firebase Authentication (incl. Sign in with Google)",
+  "category": "auth",
+  "url": "https://firebase.google.com/products/auth",
+  "summary": "Email, Google and other social sign-in, and anonymous sign-in are free up to 50,000 monthly active users. Phone sign-in is billed per SMS after the first ten a day.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly active users, Tier 1 providers",
+      "value": "0 to 50,000 MAU at $0.00 (Free); Tier 1 providers are Email, Phone, Anonymous, Social",
+      "quote": "0 count to 50,000 count $0.00 (Free)",
+      "source": "https://cloud.google.com/identity-platform/pricing",
+      "kind": "limit",
+      "highlight": 1,
+      "quote_context": "Tier 1 providers (Email, Phone, Anonymous, Social), Price per MAU table"
+    },
+    {
+      "what": "SAML/OIDC monthly active users",
+      "value": "No-cost up to 50 MAUs",
+      "quote": "No-cost up to 50 MAUs Then Google Cloud pricing",
+      "source": "https://firebase.google.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Phone authentication",
+      "value": "Billed per SMS sent; listed as Not applicable on the no-cost Spark plan",
+      "quote": "Phone Auth - All regions Not applicable Billed per SMS sent",
+      "source": "https://firebase.google.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Free SMS per day",
+      "value": "The first ten SMS sent per day are not billed",
+      "quote": "The first ten SMS that you send per day are not billed.",
+      "source": "https://cloud.google.com/identity-platform/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "What counts as an active user",
+      "value": "Any account that signed in during the month; inactive users are stored at no cost",
+      "quote": "Any account that has signed in within a given month is considered an active user. Inactive users are stored at no cost.",
+      "source": "https://cloud.google.com/identity-platform/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Anonymous users",
+      "value": "Not counted as active users when automatic clean-up is enabled",
+      "quote": "Anonymous users are not included in the count of monthly active users if you've enabled automatic clean-up.",
+      "source": "https://cloud.google.com/identity-platform/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Above 50,000 MAU",
+      "value": "Billed at $0.0055 per MAU from 50,000 to 100,000",
+      "quote": "50,000 count to 100,000 count $0.0055 / 1 count, per 1 month / account",
+      "source": "https://cloud.google.com/identity-platform/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "SAML/OIDC above 50 MAU",
+      "value": "$0.015 per MAU from 50 upward",
+      "quote": "50 count and above $0.015 / 1 count, per 1 month / project",
+      "source": "https://cloud.google.com/identity-platform/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Spark plan payment method",
+      "value": "The no-cost Spark plan needs no payment method",
+      "quote": "No payment method needed",
+      "source": "https://firebase.google.com/pricing",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://firebase.google.com/pricing",
+      "title": "Firebase pricing"
+    },
+    {
+      "url": "https://cloud.google.com/identity-platform/pricing",
+      "title": "Identity Platform pricing (Google Cloud)"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No payment method needed",
+      "source": "https://firebase.google.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

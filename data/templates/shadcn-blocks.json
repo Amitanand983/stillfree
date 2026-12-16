@@ -1,0 +1,50 @@
+{
+  "id": "shadcn-blocks",
+  "name": "shadcn/ui blocks",
+  "url": "https://ui.shadcn.com/blocks",
+  "summary": "Copy-and-paste building blocks for React apps (dashboards, sign-in, sidebars). Open source, MIT.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Price",
+      "value": "Free forever",
+      "quote": "Open Source. Free forever",
+      "source": "https://ui.shadcn.com/blocks",
+      "highlight": 1
+    },
+    {
+      "what": "Licence",
+      "value": "MIT",
+      "quote": "MIT License",
+      "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md",
+      "highlight": 2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://ui.shadcn.com/blocks",
+      "title": "shadcn/ui blocks"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md",
+      "title": "shadcn/ui licence"
+    }
+  ],
+  "category": "templates",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

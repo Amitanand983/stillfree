@@ -1,0 +1,213 @@
+{
+  "id": "deno-deploy",
+  "name": "Deno Deploy",
+  "url": "https://deno.com/deploy",
+  "summary": "Serverless JavaScript and TypeScript hosting. Free plan for personal use and smaller projects: 1M requests and 20 GiB egress a month. Deno Deploy will be sunset in April 2027.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Deno Deploy is shutting down",
+      "value": "Deno says Deno Deploy will be sunset in April 2027; existing apps keep running until then",
+      "quote": "Deno Deploy will be sunset in April 2027",
+      "source": "https://docs.deno.com/deploy/reference/cron/",
+      "kind": "watch"
+    },
+    {
+      "what": "Requests (Free)",
+      "value": "1M a month",
+      "quote": "Allowed inbound HTTP requests to your deployments per month 1M",
+      "source": "https://deno.com/deploy/pricing",
+      "n": {
+        "amount": 1000000,
+        "unit": "requests",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Egress (Free)",
+      "value": "20 GiB a month",
+      "quote": "Inbound request data does not count against this number. 20GiB",
+      "source": "https://deno.com/deploy/pricing",
+      "n": {
+        "amount": 20,
+        "unit": "gb_transfer",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Intended use",
+      "value": "Personal use and smaller projects",
+      "quote": "For personal use and smaller projects",
+      "source": "https://deno.com/deploy/pricing"
+    },
+    {
+      "what": "Active CPU (Free)",
+      "value": "10 hours a month",
+      "quote": "Active CPU You're only billed for CPU while your app is actively running code. CPU isn't consumed while your app is waiting for incoming requests or blocked on network I/O. 10 hr 50 hr",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "compute_hours",
+        "per": "month"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Memory time (Free)",
+      "value": "150 GiB-hours a month",
+      "quote": "so you're not billed for memory while scaled to zero. 150 GiB-hr 750 GiB-hr",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Custom domains (Free)",
+      "value": "5",
+      "quote": "Total number of domains that can be assigned to active deployments 5 100",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Apps (Free)",
+      "value": "10 active deployments per organization",
+      "quote": "Total number of deployments that can be active at any given time in your organization 10 50",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Revision storage (Free)",
+      "value": "10 GiB",
+      "quote": "Storage used by your app's deployment revisions - each revision's built image and its assets. Older revisions are automatically removed according to your retention settings. 10 GiB 50 GiB",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "gb_storage",
+        "per": "cap",
+        "scope": "revisions"
+      }
+    },
+    {
+      "what": "Concurrent builds (Free)",
+      "value": "1",
+      "quote": "Number of builds that can run at the same time within your organization 1 3",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Builds per hour (Free)",
+      "value": "15",
+      "quote": "Builds per hour 15 60",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 15,
+        "unit": "builds",
+        "per": "hour"
+      },
+      "quote_context": "Plan comparison, row ‘Builds per hour’. Columns: Free, Pro, Builder, Enterprise (Free is first)"
+    },
+    {
+      "what": "Deno KV storage (Free)",
+      "value": "1 GiB",
+      "quote": "KV storage 1 GiB 5 GiB",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap",
+        "scope": "kv"
+      },
+      "quote_context": "Plan comparison, row ‘KV storage’. Columns: Free, Pro, Builder, Enterprise (Free is first)"
+    },
+    {
+      "what": "Deno KV reads (Free)",
+      "value": "1,000,000 read units a month",
+      "quote": "A \"read unit\" is an invocation of a Deno KV command which fetches data, like \"get\" 1,000,000",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Deno KV writes (Free)",
+      "value": "500,000 write units a month",
+      "quote": "A \"write unit\" is an invocation of a Deno KV command which updates data, like \"set\" 500,000",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Team members (Free)",
+      "value": "3",
+      "quote": "Number of authenticated Deno Deploy users who can manage resources within an organization 3 10",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 3,
+        "unit": "users",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Log and trace retention (Free)",
+      "value": "1 day",
+      "quote": "Logs & traces retention How far back you can query your apps' runtime logs and traces. 1 Day 1 Week",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$20 a month",
+      "quote": "Pro $20/month For team collaboration with advanced features",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 20,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Idle apps",
+      "value": "Idle apps shut down after about 20 to 30 seconds and are not billed for memory while scaled to zero",
+      "quote": "Idle apps automatically shut down after ~20-30 seconds, so you're not billed for memory while scaled to zero.",
+      "source": "https://deno.com/deploy/pricing",
+      "kind": "watch"
+    }
+  ],
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://deno.com/deploy/pricing",
+      "title": "Deno Deploy pricing"
+    },
+    {
+      "url": "https://docs.deno.com/deploy/reference/cron/",
+      "title": "Deno Deploy docs (sunset notice)"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

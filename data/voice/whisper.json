@@ -1,0 +1,99 @@
+{
+  "id": "whisper",
+  "name": "OpenAI Whisper",
+  "url": "https://github.com/openai/whisper",
+  "summary": "Open speech-to-text models you run yourself, from tiny to large and turbo. MIT licensed.",
+  "free_type": "open-weights",
+  "models": [
+    "tiny",
+    "base",
+    "small",
+    "medium",
+    "large",
+    "turbo"
+  ],
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "MIT (code and weights)",
+      "quote": "Whisper's code and model weights are released under the MIT License",
+      "source": "https://raw.githubusercontent.com/openai/whisper/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "GPU memory",
+      "value": "About 1 GB (tiny) to about 10 GB (large)",
+      "quote": "| large | 1550 M | N/A | `large` | ~10 GB | 1x |",
+      "source": "https://raw.githubusercontent.com/openai/whisper/main/README.md",
+      "highlight": 2,
+      "quote_context": "Model sizes table. Columns: Size, Parameters, English-only model, Multilingual model, Required VRAM, Relative speed"
+    },
+    {
+      "what": "Model sizes",
+      "value": "Six sizes, four with English-only versions",
+      "quote": "There are six model sizes, four with English-only versions",
+      "source": "https://github.com/openai/whisper",
+      "kind": "limit"
+    },
+    {
+      "what": "GPU memory (turbo)",
+      "value": "About 6 GB",
+      "quote": "turbo 809 M N/A turbo ~6 GB ~8x",
+      "source": "https://github.com/openai/whisper",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Model sizes table. Columns: Size, Parameters, English-only model, Multilingual model, Required VRAM, Relative speed"
+    },
+    {
+      "what": "Audio window",
+      "value": "Processes audio in 30-second windows",
+      "quote": "processes the audio with a sliding 30-second window",
+      "source": "https://github.com/openai/whisper",
+      "kind": "limit"
+    },
+    {
+      "what": "Watch out: needs ffmpeg",
+      "value": "ffmpeg must be installed",
+      "quote": "It also requires the command-line tool ffmpeg to be installed on your system",
+      "source": "https://github.com/openai/whisper",
+      "kind": "limit"
+    },
+    {
+      "what": "Turbo does not translate",
+      "value": "Use medium or large for translation to English",
+      "quote": "the turbo model is not trained for translation tasks",
+      "source": "https://github.com/openai/whisper",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/whisper/main/README.md",
+      "title": "Whisper README"
+    },
+    {
+      "url": "https://github.com/openai/whisper",
+      "title": "OpenAI Whisper docs"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "docs_url": "https://github.com/openai/whisper"
+  }
+}

@@ -1,0 +1,14 @@
+---
+// Sign-off: the globe, with provider logos as markers.
+import Globe from './Globe.astro';
+import SiteFooter from './SiteFooter.astro';
+import { LATEST, formatDate, logoFaces } from '../lib/data';
+---
+<div class="glass-foot -mt-10">
+  <div class="mx-auto max-w-3xl px-5 pt-32 text-center">
+    <h2 class="text-[clamp(1.9rem,4.5vw,3rem)] leading-tight font-semibold tracking-[-0.03em]">Still free, until the page says otherwise</h2>
+    <p class="mx-auto mt-3 max-w-[46ch] text-muted">Each marker is a provider we checked, last on {formatDate(LATEST)}. Drag the globe, or pick one. Follow <a href="https://x.com/stillfreedev" class="tap-zone underline underline-offset-4 hover:text-ink">@stillfreedev</a> for what changed.</p>
+  </div>
+  <Globe entries={logoFaces(28)} class="mt-6 h-[clamp(14rem,58vw,17rem)] sm:h-[clamp(22rem,41vw,40rem)]" />
+  <SiteFooter inline visits />
+</div>

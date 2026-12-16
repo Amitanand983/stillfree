@@ -1,0 +1,130 @@
+{
+  "id": "github-pages",
+  "name": "GitHub Pages",
+  "url": "https://pages.github.com/",
+  "summary": "Free static hosting from a GitHub repo: sites up to 1 GB, soft limit of 100 GB bandwidth a month. Not for running an online business.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Site size",
+      "value": "Up to 1 GB",
+      "quote": "Published GitHub Pages sites may be no larger than 1 GB",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Bandwidth",
+      "value": "100 GB a month (soft limit)",
+      "quote": "GitHub Pages sites have a soft bandwidth limit of 100 GB per month",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "n": {
+        "amount": 100,
+        "unit": "gb_transfer",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Commercial and non-commercial use",
+      "value": "Not for running an online business",
+      "quote": "GitHub Pages is not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions or providing commercial software as a service (SaaS).",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Builds per hour",
+      "value": "Soft limit of 10 builds an hour (not for custom GitHub Actions workflows)",
+      "quote": "GitHub Pages sites have a soft limit of 10 builds per hour. This limit does not apply if you build and publish your site with a custom GitHub Actions workflow.",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "builds",
+        "per": "hour"
+      }
+    },
+    {
+      "what": "Sites per account",
+      "value": "One user or organization site per account",
+      "quote": "You can only create one user or organization site for each account on GitHub.",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "sites",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Source repository size",
+      "value": "Recommended limit of 1 GB",
+      "quote": "GitHub Pages source repositories have a recommended limit of 1 GB.",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap",
+        "scope": "repository"
+      }
+    },
+    {
+      "what": "Deployment time",
+      "value": "Deployments time out after 10 minutes",
+      "quote": "GitHub Pages deployments will timeout if they take longer than 10 minutes.",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Free plan repositories",
+      "value": "Public repositories only on GitHub Free",
+      "quote": "GitHub Pages is available in public repositories with GitHub Free and GitHub Free for organizations",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Over the usage limits",
+      "value": "GitHub may stop serving the site or email you",
+      "quote": "If your site exceeds these usage quotas, we may not be able to serve your site, or you may receive a polite email from GitHub Support",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Sensitive transactions",
+      "value": "Not for sending passwords or card numbers",
+      "quote": "GitHub Pages sites shouldn't be used for sensitive transactions like sending passwords or credit card numbers.",
+      "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "title": "GitHub Pages limits"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

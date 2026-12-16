@@ -1,0 +1,203 @@
+---
+// One small line drawing per category, in the site palette (ink lines, green accent). Drawn in-house.
+interface Props { id: string; class?: string }
+const { id, class: cls = '' } = Astro.props;
+---
+<svg viewBox="0 0 160 100" class:list={['ill', cls]} aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ground shadow and a soft halo give each drawing some depth. -->
+  <ellipse cx="80" cy="93" rx="54" ry="4.5" class="ground" />
+  <circle cx="80" cy="50" r="40" class="halo" />
+  {id === 'llm-apis' && (
+    <g>
+      <rect x="22" y="18" width="78" height="40" rx="12" class="s" />
+      <path d="M38 58 l-6 12 l16 -12" class="s" />
+      <circle cx="46" cy="38" r="3.2" class="fi" /><circle cx="61" cy="38" r="3.2" class="fi" /><circle cx="76" cy="38" r="3.2" class="fi" />
+      <rect x="74" y="50" width="64" height="32" rx="10" class="g" />
+      <path d="M86 62 h40 M86 70 h26" class="w" />
+    </g>
+  )}
+  {id === 'gpus' && (
+    <g>
+      <rect x="44" y="20" width="72" height="60" rx="8" class="s" />
+      <rect x="60" y="34" width="40" height="32" rx="4" class="g" />
+      <path d="M58 20 v-8 M70 20 v-8 M82 20 v-8 M94 20 v-8 M106 20 v-8 M58 80 v8 M70 80 v8 M82 80 v8 M94 80 v8 M106 80 v8 M44 36 h-8 M44 50 h-8 M44 64 h-8 M116 36 h8 M116 50 h8 M116 64 h8" class="s" />
+      <path d="M70 50 h20" class="w" />
+    </g>
+  )}
+  {id === 'voice' && (
+    <g>
+      {[14, 26, 20, 40, 56, 70, 56, 40, 24, 32, 18, 12].map((h, i) => (
+        <rect x={22 + i * 10} y={50 - h / 2} width="5" height={h} rx="2.5" class={i >= 4 && i <= 7 ? 'gf' : 'fi'} />
+      ))}
+    </g>
+  )}
+  {id === 'search-scrape' && (
+    <g>
+      <rect x="28" y="14" width="66" height="74" rx="8" class="s" />
+      <path d="M40 30 h42 M40 42 h34 M40 54 h40 M40 66 h22" class="s" />
+      <circle cx="104" cy="58" r="18" class="g" />
+      <path d="M117 71 l16 16" class="sg" />
+    </g>
+  )}
+  {id === 'hosting' && (
+    <g>
+      {[18, 42, 66].map((y, i) => (
+        <g>
+          <rect x="34" y={y} width="92" height="18" rx="5" class={i === 1 ? 'g' : 's'} />
+          <circle cx="48" cy={y + 9} r="3" class={i === 1 ? 'wf' : 'gf'} />
+          <path d={`M60 ${y + 9} h30`} class={i === 1 ? 'w' : 's'} />
+        </g>
+      ))}
+    </g>
+  )}
+  {id === 'databases' && (
+    <g>
+      <ellipse cx="66" cy="24" rx="32" ry="10" class="s" />
+      <path d="M34 24 v52 c0 6 14 10 32 10 s32 -4 32 -10 v-52" class="s" />
+      <path d="M34 42 c0 6 14 10 32 10 s32 -4 32 -10 M34 59 c0 6 14 10 32 10 s32 -4 32 -10" class="s" />
+      <circle cx="116" cy="58" r="10" class="g" />
+      <path d="M124 64 l14 14 M132 72 l-5 5 M136 76 l-4 4" class="sg" />
+    </g>
+  )}
+  {id === 'auth' && (
+    <g>
+      <rect x="44" y="44" width="72" height="44" rx="8" class="s" />
+      <path d="M58 44 v-12 a22 22 0 0 1 44 0 v12" class="s" />
+      <circle cx="80" cy="62" r="6" class="g" />
+      <path d="M80 68 v10" class="sg" />
+    </g>
+  )}
+  {id === 'ai-coding' && (
+    <g>
+      <rect x="22" y="18" width="116" height="68" rx="8" class="s" />
+      <path d="M22 32 h116" class="s" />
+      <path d="M50 52 l-12 10 l12 10 M110 52 l12 10 l-12 10" class="s" />
+      <path d="M92 48 l-24 28" class="sg" />
+    </g>
+  )}
+  {id === 'oss-alternatives' && (
+    <g>
+      <circle cx="44" cy="22" r="8" class="s" /><circle cx="44" cy="80" r="8" class="s" /><circle cx="112" cy="42" r="8" class="g" />
+      <path d="M44 30 v42 M44 60 c0 -14 22 -18 46 -18 h14" class="s" />
+      <path d="M104 42 h0" class="sg" />
+    </g>
+  )}
+  {id === 'templates' && (
+    <g>
+      <rect x="20" y="14" width="120" height="74" rx="8" class="s" />
+      <path d="M20 28 h120" class="s" />
+      <circle cx="30" cy="21" r="2" class="fi" /><circle cx="38" cy="21" r="2" class="fi" /><circle cx="46" cy="21" r="2" class="fi" />
+      <rect x="30" y="36" width="56" height="24" rx="4" class="g" />
+      <rect x="94" y="36" width="36" height="42" rx="4" class="s" />
+      <path d="M30 68 h56 M30 76 h36" class="s" />
+    </g>
+  )}
+  {id === 'vector-databases' && (
+    <g>
+      <path d="M30 84 L30 16 M30 84 L136 84" class="s" />
+      <path d="M30 84 L92 34" class="sg" /><path d="M30 84 L118 58" class="sg" />
+      <circle cx="92" cy="34" r="5" class="gf" /><circle cx="118" cy="58" r="5" class="gf" />
+      <circle cx="56" cy="30" r="3" class="fi" /><circle cx="70" cy="62" r="3" class="fi" /><circle cx="104" cy="22" r="3" class="fi" />
+      <circle cx="126" cy="36" r="3" class="fi" /><circle cx="50" cy="52" r="3" class="fi" /><circle cx="84" cy="72" r="3" class="fi" />
+      <path d="M80 22 a20 20 0 0 1 24 30" class="s" stroke-dasharray="3 4" />
+    </g>
+  )}
+  {id === 'cron-jobs' && (
+    <g>
+      <circle cx="62" cy="50" r="30" class="s" />
+      <path d="M62 30 v20 l14 9" class="s" />
+      <rect x="96" y="46" width="44" height="32" rx="7" class="g" />
+      <path d="M106 62 h8 M118 62 h8 M110 56 v12" class="w" />
+    </g>
+  )}
+  {id === 'networking' && (
+    <g>
+      <rect x="20" y="30" width="38" height="28" rx="6" class="s" />
+      <rect x="102" y="30" width="38" height="28" rx="6" class="g" />
+      <path d="M58 44 h44" class="s" stroke-dasharray="4 4" />
+      <circle cx="80" cy="44" r="4" class="fi" />
+      <path d="M30 68 h18 M112 68 h18" class="s" />
+    </g>
+  )}
+  {id === 'forms-cms' && (
+    <g>
+      <rect x="30" y="16" width="70" height="66" rx="8" class="s" />
+      <path d="M42 32 h46 M42 46 h46 M42 60 h26" class="s" />
+      <rect x="92" y="52" width="48" height="28" rx="7" class="g" />
+      <path d="M104 66 l6 6 l14 -12" class="w" />
+    </g>
+  )}
+  {id === 'email-apis' && (
+    <g>
+      <rect x="28" y="22" width="84" height="58" rx="8" class="s" />
+      <path d="M30 26 L70 56 L110 26" class="s" />
+      <rect x="96" y="50" width="44" height="30" rx="7" class="g" />
+      <path d="M106 65 h18 M118 59 l6 6 l-6 6" class="w" />
+    </g>
+  )}
+  {id === 'ai-image-video' && (
+    <g>
+      <rect x="22" y="18" width="78" height="60" rx="8" class="s" />
+      <path d="M30 70 L52 46 L66 60 L76 50 L92 70 Z" class="g" />
+      <circle cx="82" cy="34" r="6" class="fi" />
+      <rect x="84" y="44" width="56" height="40" rx="8" class="s" />
+      <path d="M106 54 L124 64 L106 74 Z" class="gf" />
+    </g>
+  )}
+  {id === 'ci-cd' && (
+    <g>
+      <circle cx="34" cy="50" r="12" class="s" /><circle cx="80" cy="50" r="12" class="g" /><circle cx="126" cy="50" r="12" class="s" />
+      <path d="M46 50 h22 M92 50 h22" class="s" />
+      <path d="M74 50 l4 4 l8 -8" class="w" />
+      <path d="M120 50 l6 6 M126 50 l0 0" class="s" />
+      <path d="M28 22 a54 30 0 0 1 104 0" class="s" stroke-dasharray="3 4" />
+    </g>
+  )}
+  {id === 'monitoring' && (
+    <g>
+      <rect x="20" y="18" width="120" height="66" rx="8" class="s" />
+      <path d="M28 60 L48 60 L56 40 L66 72 L76 30 L86 60 L132 60" class="w" />
+      <circle cx="122" cy="30" r="5" class="gf" />
+    </g>
+  )}
+  {id === 'public-apis' && (
+    <g>
+      <path d="M44 28 q-12 0 -12 12 v6 q0 6 -6 6 q6 0 6 6 v6 q0 12 12 12" class="s" />
+      <path d="M116 28 q12 0 12 12 v6 q0 6 6 6 q-6 0 -6 6 v6 q0 12 -12 12" class="s" />
+      <rect x="56" y="38" width="48" height="10" rx="5" class="g" />
+      <rect x="56" y="56" width="32" height="10" rx="5" class="fi" />
+    </g>
+  )}
+  {id === 'students' && (
+    <g>
+      <path d="M80 22 l44 18 l-44 18 l-44 -18 Z" class="s" />
+      <path d="M56 50 v16 q24 14 48 0 v-16" class="g" />
+      <path d="M124 40 v22" class="w" /><circle cx="124" cy="66" r="3" class="gf" />
+      <rect x="60" y="74" width="40" height="8" rx="4" class="fi" />
+      <circle cx="34" cy="28" r="3" class="fi" /><circle cx="132" cy="24" r="3" class="fi" />
+    </g>
+  )}
+  {id === 'startup-credits' && (
+    <g>
+      <path d="M80 16 q18 16 14 46 h-28 q-4 -30 14 -46 Z" class="s" />
+      <circle cx="80" cy="38" r="6" class="g" />
+      <path d="M66 62 l-10 14 h12 M94 62 l10 14 h-12" class="s" />
+      <path d="M74 70 q6 14 6 14 q0 0 6 -14" class="w" />
+      <circle cx="40" cy="30" r="3" class="fi" /><circle cx="120" cy="40" r="3" class="fi" /><circle cx="128" cy="70" r="3" class="gf" />
+    </g>
+  )}
+</svg>
+<style>
+  .ill .s { stroke: var(--color-ink); stroke-opacity: 0.7; stroke-width: 1.6; }
+  /* Closed shapes become solid paper cards, so the drawing sits above the halo. */
+  .ill rect.s, .ill circle.s, .ill ellipse.s { fill: var(--color-sheet); }
+  .ill .ground { fill: var(--color-ink); fill-opacity: 0.08; }
+  .ill .halo { fill: var(--color-sheet); fill-opacity: 0.55; }
+  .ill > g { filter: drop-shadow(0 6px 8px rgb(35 33 29 / 0.10)); }
+  .ill .sg { stroke: var(--color-free); stroke-width: 2.4; }
+  .ill .g { fill: var(--color-free-soft); stroke: var(--color-free); stroke-width: 1.6; }
+  .ill .w { stroke: var(--color-free); stroke-width: 2.4; }
+  .ill .fi { fill: var(--color-ink); fill-opacity: 0.55; }
+  .ill .gf { fill: var(--color-free); }
+  .ill .wf { fill: var(--color-free); }
+</style>

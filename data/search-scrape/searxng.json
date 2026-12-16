@@ -1,0 +1,60 @@
+{
+  "id": "searxng",
+  "name": "SearXNG",
+  "url": "https://github.com/searxng/searxng",
+  "summary": "Self-hosted metasearch engine that combines results from many search services. AGPL-3.0.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "AGPL-3.0",
+      "quote": "This project is licensed under the GNU Affero General Public License (AGPL-3.0)",
+      "source": "https://raw.githubusercontent.com/searxng/searxng/master/README.rst",
+      "highlight": 1
+    },
+    {
+      "what": "What it is",
+      "value": "Free metasearch engine that aggregates results from many search services and databases",
+      "quote": "SearXNG is a free internet metasearch engine which aggregates results from various search services and databases.",
+      "source": "https://github.com/searxng/searxng",
+      "kind": "limit"
+    },
+    {
+      "what": "Privacy",
+      "value": "Users are not tracked or profiled",
+      "quote": "Users are neither tracked nor profiled.",
+      "source": "https://github.com/searxng/searxng",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/searxng/searxng/master/README.rst",
+      "title": "SearXNG README"
+    },
+    {
+      "url": "https://github.com/searxng/searxng",
+      "title": "SearXNG docs"
+    }
+  ],
+  "category": "search-scrape",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "docs_url": "https://docs.searxng.org/admin/installation.html"
+  }
+}

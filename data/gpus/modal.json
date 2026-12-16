@@ -1,0 +1,155 @@
+{
+  "id": "modal",
+  "name": "Modal",
+  "url": "https://modal.com/",
+  "summary": "Starter plan is $0 a month plus usage, with $30 of free credits every month that can pay for GPU time.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Monthly free credit (Starter)",
+      "value": "$30 a month",
+      "quote": "$30 / month free credits",
+      "source": "https://modal.com/pricing",
+      "n": {
+        "amount": 30,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "GPU concurrency (Starter)",
+      "value": "10 GPUs",
+      "quote": "250 containers + 10 GPU concurrency",
+      "source": "https://modal.com/pricing",
+      "highlight": 2
+    },
+    {
+      "what": "Workspace seats (Starter)",
+      "value": "3 seats",
+      "quote": "3 workspace seats included",
+      "source": "https://modal.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 3,
+        "unit": "seats",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Deployed apps (Starter)",
+      "value": "200",
+      "quote": "Deployed apps 200 1000 1000",
+      "source": "https://modal.com/pricing",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Deployed apps’. Columns: Starter, Team, Enterprise (Starter is the free plan)"
+    },
+    {
+      "what": "Cron jobs (Starter)",
+      "value": "5 deployed crons",
+      "quote": "Cron jobs 5 deployed crons Unlimited Unlimited",
+      "source": "https://modal.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Log retention (Starter)",
+      "value": "1 day",
+      "quote": "Log retention 1 day 30 days Custom",
+      "source": "https://modal.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Network egress (Starter)",
+      "value": "1 TiB a month free",
+      "quote": "1 TiB / month free network egress",
+      "source": "https://modal.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1024,
+        "unit": "gb_transfer",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Volumes",
+      "value": "Includes up to 1 TiB free",
+      "quote": "Volumes include up to 1 TiB free.",
+      "source": "https://modal.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Past the $30 credit",
+      "value": "You are billed for usage over the included compute",
+      "quote": "You're billed when you exceed that, or when you use something the included compute doesn't cover.",
+      "source": "https://modal.com/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Model APIs are not free",
+      "value": "Model API tokens are billed from the first request, even within the $30 credit (since 1 Sep 2026)",
+      "quote": "Free usage of Model APIs is not part of the Starter plan. Tokens are billed from your first request, so they will appear on your invoice even if you haven't used your full $30 of included compute.",
+      "source": "https://modal.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Idle containers are billed",
+      "value": "Containers stay alive 60 seconds after the last input by default, and that time is billed",
+      "quote": "By default, we keep containers alive for 60 seconds after the last inputs before we shut them down, which we also bill for.",
+      "source": "https://modal.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Team plan",
+      "value": "$250 a month plus compute; includes $100 a month credit and 50 GPU concurrency",
+      "quote": "Built for startups and larger organizations looking to scale quickly. $250 + compute / month",
+      "source": "https://modal.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 250,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "plus compute"
+      }
+    },
+    {
+      "what": "Startup credits",
+      "value": "Early-stage startups can apply for free compute credits",
+      "quote": "Early-stage startups can get free compute credits on Modal.",
+      "source": "https://modal.com/pricing",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Academic credits",
+      "value": "Graduate students, labs and researchers can apply for up to $10k of compute credits",
+      "quote": "Graduate students, labs, and researchers can get up to $10k free compute credits on Modal",
+      "source": "https://modal.com/pricing",
+      "kind": "eligibility"
+    }
+  ],
+  "next_plan": "Team plan",
+  "sources": [
+    {
+      "url": "https://modal.com/pricing",
+      "title": "Modal pricing"
+    }
+  ],
+  "category": "gpus",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

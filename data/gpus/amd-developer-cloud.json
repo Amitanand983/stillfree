@@ -1,0 +1,120 @@
+{
+  "id": "amd-developer-cloud",
+  "name": "AMD Developer Cloud",
+  "url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+  "summary": "AMD AI Developer Program members get $100 in AMD Developer Cloud credits for AMD Instinct GPUs. Terms apply.",
+  "free_type": "free-credits",
+  "models": [
+    "AMD Instinct"
+  ],
+  "limits": [
+    {
+      "what": "Free credit",
+      "value": "$100 for AMD AI Developer Program members",
+      "quote": "AMD AI Developer Program members receive a complimentary $100 in AMD Developer Cloud credits to accelerate development and prototyping.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "n": {
+        "amount": 100,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Credits expire",
+      "value": "Credit hours expire 30 days after deposit unless your confirmation email says otherwise",
+      "quote": "Complimentary credit hours expire thirty (30) days from the date of deposit in your developer cloud account unless stated otherwise in your credit confirmation email.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "watch"
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Qualified developers who apply and join the AMD AI Developer Program",
+      "quote": "AMD is offering an initial $100 complimentary cloud credit to qualified developers who apply and join AMD AI Developer Program.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Who it is for",
+      "value": "Independent developers and open-source contributors working on ML, low-level programming and AI apps",
+      "quote": "The AMD Developer Cloud is intended for independent developers and open-source project contributors involved with ML, low-level programming, and AI applications development.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "eligibility"
+    },
+    {
+      "what": "How credit is awarded",
+      "value": "AMD decides, based on your intended use and a written description of your plan",
+      "quote": "Cloud credit allocation on the AMD Developer Cloud is determined by AMD in its sole discretion, based on the intended use case (e.g., inference, training, finetuning), and a detailed description of how you plan to use the GPU credit.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Credit works on MI300X only",
+      "value": "Complimentary credit applies only to AMD Instinct MI300X GPUs",
+      "quote": "Complimentary AMD cloud credit applies only to use on AMD Instinct MI300X GPUs.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "When credit arrives",
+      "value": "Within 3 business days of approval",
+      "quote": "Upon application approval, complimentary credits will be deposited in your third-party AMD Developer Cloud account within three (3) business days.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "limit"
+    },
+    {
+      "what": "When the credit runs out",
+      "value": "You lose access to the GPU, all data and the AMD Developer Cloud",
+      "quote": "if complimentary credit hours are exhausted, you will lose access to the GPU, any and all data, and the AMD Developer Cloud.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "If you add a payment method",
+      "value": "It is charged automatically once the credit is used up",
+      "quote": "If payment method is added, it will automatically charge your payment method once credit is exhausted.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "overage"
+    },
+    {
+      "what": "Powered-off VMs still cost credit",
+      "value": "A powered-off GPU instance still uses credit; charges stop only when you destroy it",
+      "quote": "If a GPU Instance is powered off, you are still billed and/or credit hours will apply.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "watch"
+    },
+    {
+      "what": "No credit for storage",
+      "value": "Credit does not cover attached volumes, object storage or backups",
+      "quote": "Complimentary credit hours for attached volumes, object storage, or backups, if any, on the AMD Developer Cloud will not be offered.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Requires joining the AMD AI Developer Program; AMD says terms and conditions apply."
+  },
+  "sources": [
+    {
+      "url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "title": "AMD Developer Cloud"
+    }
+  ],
+  "category": "gpus",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

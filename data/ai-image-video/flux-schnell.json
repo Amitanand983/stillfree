@@ -1,0 +1,77 @@
+{
+  "id": "flux-schnell",
+  "name": "FLUX.1 [schnell]",
+  "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+  "summary": "Fast open-weight text-to-image model from Black Forest Labs, Apache 2.0: personal, scientific and commercial use. Download needs a Hugging Face sign-in.",
+  "free_type": "open-weights",
+  "models": [
+    "FLUX.1-schnell"
+  ],
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Apache 2.0, commercial use allowed",
+      "quote": "Released under the apache-2.0 licence, the model can be used for personal, scientific, and commercial purposes",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "highlight": 1
+    },
+    {
+      "what": "Access",
+      "value": "Share your Hugging Face info to download",
+      "quote": "You need to agree to share your Hugging Face information to access this model",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+    },
+    {
+      "what": "Model size",
+      "value": "12 billion parameters, 1 to 4 steps per image",
+      "quote": "is a 12 billion parameter rectified flow transformer capable of generating images from text descriptions.",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Black Forest Labs may email you",
+      "value": "Sharing your HF info lets the company email you about products and commercial licensing",
+      "quote": "If you are affiliated with a company, we may email you about our models, products and commercial licensing.",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "kind": "watch"
+    },
+    {
+      "what": "Banned uses",
+      "value": "Illegal use, harming minors, false information, harassment and similar uses are out of scope",
+      "quote": "The model and its derivatives may not be used",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "kind": "watch"
+    },
+    {
+      "what": "Hosted API",
+      "value": "The FLUX.1 models are also offered as paid APIs by third parties (replicate.com, fal.ai, mystic.ai)",
+      "quote": "The FLUX.1 models are also available via API from the following sources",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "title": "FLUX.1 schnell on Hugging Face"
+    }
+  ],
+  "category": "ai-image-video",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

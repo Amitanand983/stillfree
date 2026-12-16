@@ -1,0 +1,170 @@
+{
+  "id": "alibaba-model-studio",
+  "name": "Alibaba Cloud Model Studio",
+  "category": "llm-apis",
+  "url": "https://www.alibabacloud.com/en/product/modelstudio",
+  "summary": "New users get a free quota per model (typically 1M tokens each), valid 90 days, Singapore region only.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Free quota per model",
+      "value": "Typically 1,000,000 tokens",
+      "quote": "Each model has its own independent free quota (typically 1,000,000 tokens)",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "n": {
+        "amount": 1000000,
+        "unit": "tokens",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Validity",
+      "value": "90 days",
+      "quote": "The free quota is valid for 90 days",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "highlight": 3
+    },
+    {
+      "what": "Who gets it",
+      "value": "New users only, issued when you first activate Model Studio",
+      "quote": "The free quota is a new-user-exclusive benefit automatically issued by the system when you first activate Alibaba Cloud Model Studio.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "eligibility"
+    },
+    {
+      "what": "What it covers",
+      "value": "Real-time inference (invocations) only",
+      "quote": "The free quota only covers charges for real-time inference (invocations).",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "limit"
+    },
+    {
+      "what": "Shared across the account",
+      "value": "The account and its RAM users share one quota",
+      "quote": "An Alibaba Cloud account and its RAM users share a single free quota.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "limit"
+    },
+    {
+      "what": "Quotas are per model",
+      "value": "Each model, and each snapshot version, has its own quota; not interchangeable",
+      "quote": "Free quotas of different models (including different snapshot versions of the same model) are independent of each other; they are not interchangeable or shared.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "limit"
+    },
+    {
+      "what": "OAuth sign-in quota",
+      "value": "Separate free quota of 2,000 calls a day",
+      "quote": "OAuth authentication provides an independent free quota (2,000 calls per day)",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "limit",
+      "n": {
+        "amount": 2000,
+        "unit": "requests",
+        "per": "day"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Quota delay",
+      "value": "Can take up to two hours to appear after activation",
+      "quote": "it may take some time for your free quota to take effect — typically up to two hours.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "limit"
+    },
+    {
+      "what": "When the quota runs out",
+      "value": "Billing switches to pay-as-you-go automatically",
+      "quote": "After the free quota is used up, billing automatically switches to pay-as-you-go.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Free Quota Only on",
+      "value": "Service stops and returns HTTP 403 (AllocationQuota.FreeTierOnly) when the quota is gone",
+      "quote": "the service stops responding and returns an HTTP 403 error with the error code",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "overage"
+    },
+    {
+      "what": "Auto charges by default",
+      "value": "Free Quota Only is off by default, so usage past the quota is billed",
+      "quote": "This feature is disabled by default. To automatically stop the service when the free quota is exhausted and avoid unexpected charges, you can enable it yourself in the console.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "watch"
+    },
+    {
+      "what": "Quota expires unused",
+      "value": "Expires after 90 days even if unused; never reissued",
+      "quote": "Once the free quota expires, it automatically becomes invalid regardless of whether it has been fully used.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "watch"
+    },
+    {
+      "what": "One quota per person",
+      "value": "A new account does not grant another quota",
+      "quote": "Re-registering a new account does not grant an additional new user free quota.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "watch"
+    },
+    {
+      "what": "Not covered",
+      "value": "Batch, fine-tuning, deployment, custom models, PAI-DSW, OSS fees",
+      "quote": "The free quota does not cover batch invocation, model fine-tuning, model deployment, custom models (fine-tuned or deployed models), PAI-DSW, or OSS storage and request fees.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "watch"
+    },
+    {
+      "what": "Quotas removed for many models",
+      "value": "New users no longer get a free quota for removed models; existing grants stay until they expire",
+      "quote": "After removal, new users no longer receive the free quota for these models",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "watch"
+    },
+    {
+      "what": "Account info required",
+      "value": "Must complete account information before activating Model Studio",
+      "quote": "Starting September 15, you must complete your account information before activating Model Studio.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": true,
+      "quote": "Only models in the Singapore region are entitled to free quotas; other regions have no free quota.",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota"
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://modelstudio.console.alibabacloud.com/",
+    "docs_url": "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope",
+    "key_env": "DASHSCOPE_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1\",\n    api_key=os.environ[\"DASHSCOPE_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"<model-id>\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+    "base_url_source": "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope",
+    "label": "Python, OpenAI-compatible"
+  },
+  "sources": [
+    {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+      "title": "New user free quota"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

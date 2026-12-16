@@ -1,0 +1,75 @@
+{
+  "id": "wan-2-1",
+  "name": "Wan 2.1",
+  "url": "https://github.com/Wan-Video/Wan2.1",
+  "summary": "Open-weight video generation models (text-to-video and image-to-video), Apache 2.0.",
+  "free_type": "open-weights",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Apache 2.0",
+      "quote": "The models in this repository are licensed under the Apache 2.0 License",
+      "source": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Small model VRAM",
+      "value": "T2V-1.3B needs 8.19 GB of VRAM (480P)",
+      "quote": "The T2V-1.3B model requires only 8.19 GB VRAM, making it compatible with almost all consumer-grade GPUs.",
+      "source": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Speed on one RTX 4090",
+      "value": "About 4 minutes for a 5-second 480P video with the 1.3B model",
+      "quote": "It can generate a 5-second 480P video on an RTX 4090 in about 4 minutes",
+      "source": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Output ownership",
+      "value": "Authors claim no rights over what you generate",
+      "quote": "We claim no rights over the your generated contents",
+      "source": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "kind": "limit"
+    },
+    {
+      "what": "You are accountable for content",
+      "value": "Content must not break laws, harm people, spread misinformation or target vulnerable groups",
+      "quote": "You are fully accountable for your use of the models",
+      "source": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "1.3B at 720P",
+      "value": "1.3B model works at 720P but is less stable; 480P recommended",
+      "quote": "For optimal performance, we recommend using 480P resolution.",
+      "source": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/README.md",
+      "title": "Wan 2.1 README"
+    }
+  ],
+  "category": "ai-image-video",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

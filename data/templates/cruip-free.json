@@ -1,0 +1,78 @@
+{
+  "id": "cruip-free",
+  "name": "Cruip free templates",
+  "url": "https://cruip.com/free-templates/",
+  "summary": "Free Tailwind CSS templates: Simple Light landing page (Next.js, GPL) and Mosaic Lite dashboards (React, Vue, Laravel).",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Landing page",
+      "value": "Simple Light (Next.js)",
+      "quote": "A free landing page template built with Tailwind CSS and coded in Next.js",
+      "source": "https://cruip.com/free-templates/",
+      "highlight": 2
+    },
+    {
+      "what": "Dashboard",
+      "value": "Mosaic Lite (React)",
+      "quote": "A free React admin dashboard template built with Tailwind CSS",
+      "source": "https://cruip.com/free-templates/",
+      "highlight": 3
+    },
+    {
+      "what": "Licence (Simple Light)",
+      "value": "GPL-3.0",
+      "quote": "Released under the [GPL](https://www.gnu.org/licenses/gpl-3.0.html)",
+      "source": "https://raw.githubusercontent.com/cruip/tailwind-landing-page-template/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Also free: Origin UI",
+      "value": "Copy-and-paste Tailwind components (React, Next.js)",
+      "quote": "A free collection of copy and paste components built with Tailwind CSS.",
+      "source": "https://cruip.com/free-templates/",
+      "kind": "limit"
+    },
+    {
+      "what": "Also free: Open landing page",
+      "value": "Dark landing page for open-source projects and SaaS (Next.js)",
+      "quote": "A dark landing page for showcasing open-source projects, SaaS, and more.",
+      "source": "https://cruip.com/free-templates/",
+      "kind": "limit"
+    },
+    {
+      "what": "Attribution (Simple Light)",
+      "value": "Not required; appreciated",
+      "quote": "Attribution is not required, although it is really appreciated.",
+      "source": "https://raw.githubusercontent.com/cruip/tailwind-landing-page-template/main/README.md",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cruip.com/free-templates/",
+      "title": "Cruip free templates"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cruip/tailwind-landing-page-template/main/README.md",
+      "title": "Simple Light README"
+    }
+  ],
+  "category": "templates",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

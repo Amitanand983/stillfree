@@ -1,0 +1,66 @@
+---
+const primary = [['/stacks', 'Free stacks'], ['/my-stack', 'My Free Stack'], ['/fit', 'Will it fit?'], ['/compare', 'Compare']];
+const secondary = [['/#categories', 'Categories'], ['/how-we-check', 'How we check'], ['/changes/', 'What changed'], ['/contribute', 'Contribute']];
+const links = [...primary, ...secondary];
+---
+<div class="site-nav sticky top-0 z-30" data-site-nav>
+<header class="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
+  <a href="/" class="tap flex items-center text-lg font-semibold tracking-tight">stillfree<span class="text-muted">.dev</span></a>
+  <nav class="flex items-center gap-1 text-sm sm:gap-2">
+    {primary.map(([href, label]) => (
+      <a href={href} class="hidden rounded-full px-3 py-2 text-muted hover:text-ink lg:inline">{label}</a>
+    ))}
+    <details class="nav-menu relative hidden lg:block">
+      <summary class="tap cursor-pointer list-none rounded-full px-3 py-2 text-muted hover:text-ink">Explore</summary>
+      <div class="absolute right-0 top-[calc(100%+0.5rem)] w-56 rounded-2xl border border-line bg-sheet p-1.5 shadow-[0_24px_60px_-24px_rgba(35,33,29,0.45)]">
+        {secondary.map(([href, label]) => <a href={href} class="tap flex rounded-lg px-3.5 py-2.5 text-ink hover:bg-paper">{label}</a>)}
+      </div>
+    </details>
+    <button type="button" data-open-search class="tap flex items-center gap-2 rounded-full border border-line bg-sheet px-3 py-1.5 text-muted hover:text-ink">
+      Search <kbd class="hidden rounded border border-line px-1.5 text-xs sm:inline">⌘K</kbd>
+    </button>
+    <details class="nav-menu relative lg:hidden">
+      <summary class="tap flex cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-sheet px-3 py-1.5 text-muted hover:text-ink">
+        <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+        Menu
+      </summary>
+      <div class="absolute right-0 top-[calc(100%+0.5rem)] w-56 rounded-2xl border border-line bg-sheet p-1.5 shadow-[0_24px_60px_-24px_rgba(35,33,29,0.45)]">
+        {links.map(([href, label]) => (
+          <a href={href} class="tap flex items-center rounded-lg px-3.5 py-2.5 text-ink hover:bg-paper">{label}</a>
+        ))}
+      </div>
+    </details>
+  </nav>
+</header>
+</div>
+
+<style>
+  /* Frosted bar: invisible at the top of the page, fades to glass once you scroll. */
+  .site-nav::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    background: color-mix(in srgb, var(--color-paper) 68%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-sheet) 60%, transparent) inset, 0 12px 32px -20px rgb(35 33 29 / 0.35); }
+  .site-nav[data-scrolled]::before { opacity: 1; }
+  .site-nav button[data-open-search], .site-nav .nav-menu > summary:not(:only-child) { transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
+  .site-nav button[data-open-search], .site-nav details.lg\:hidden > summary { background: color-mix(in srgb, var(--color-sheet) 55%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .site-nav button[data-open-search]:hover { border-color: var(--color-muted); }
+  .site-nav button[data-open-search]:active { transform: scale(0.97); }
+  .site-nav .nav-menu > div { background: color-mix(in srgb, var(--color-sheet) 82%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); transform-origin: top right; animation: nav-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes nav-pop { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+  @media (prefers-reduced-motion: reduce) { .site-nav::before, .site-nav .nav-menu > div { transition: none; animation: none; } }
+  @media (prefers-reduced-transparency: reduce) { .site-nav::before, .site-nav button[data-open-search], .site-nav details > summary, .site-nav .nav-menu > div { -webkit-backdrop-filter: none; backdrop-filter: none; } .site-nav::before { background: var(--color-paper); } .site-nav .nav-menu > div { background: var(--color-sheet); } }
+  .nav-menu summary::-webkit-details-marker { display: none; }
+  .nav-menu[open] summary { color: var(--color-ink); border-color: var(--color-ink); }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-site-nav]');
+  const onScroll = () => { if (bar) bar.toggleAttribute('data-scrolled', window.scrollY > 8); };
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  // Close the menu after picking a link (same-page anchors don't reload) or tapping outside.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('.nav-menu')];
+  menus.forEach((menu) => menu.addEventListener('click', (ev) => { if ((ev.target as HTMLElement).closest('a')) menu.open = false; }));
+  document.addEventListener('pointerdown', (ev) => { menus.forEach((menu) => { if (menu.open && !menu.contains(ev.target as Node)) menu.open = false; }); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') menus.forEach((menu) => { if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } }); });
+</script>

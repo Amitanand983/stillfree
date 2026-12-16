@@ -1,0 +1,80 @@
+{
+  "id": "plausible",
+  "name": "Plausible CE",
+  "url": "https://github.com/plausible/analytics",
+  "summary": "Privacy-first web analytics, an alternative to Google Analytics. The self-hosted Community Edition is free under AGPLv3.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Alternative to",
+      "value": "Google Analytics",
+      "quote": "alternative to Google Analytics",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md"
+    },
+    {
+      "what": "Licence",
+      "value": "AGPLv3",
+      "quote": "Plausible CE is open source under the GNU Affero General Public License Version 3 (AGPLv3)",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Community Edition: premium features",
+      "value": "Not included: marketing funnels, ecommerce revenue goals, SSO, sites API",
+      "quote": "Premium features (marketing funnels, ecommerce revenue goals, SSO and sites API) are not available",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Community Edition: support",
+      "value": "Community support only",
+      "quote": "Premium support is not included. CE is community supported only.",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Community Edition: release schedule",
+      "value": "Releases twice a year",
+      "quote": "published twice per year so latest features and improvements won't be immediately available.",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Community Edition: Data Studio connector",
+      "value": "Not available",
+      "quote": "The Data Studio Connector is not available.",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Managed cloud",
+      "value": "Paid subscription, not free",
+      "quote": "We charge a subscription to sustainably develop, maintain and improve the product over the long term.",
+      "source": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/plausible/analytics/master/README.md",
+      "title": "Plausible README"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

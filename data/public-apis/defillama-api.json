@@ -1,0 +1,92 @@
+{
+  "id": "defillama-api",
+  "name": "DefiLlama API",
+  "url": "https://api-docs.defillama.com/",
+  "summary": "DeFi data: TVL for protocols and chains, token prices, stablecoins, fees and volumes. The free API needs no key and no sign-up. The free rate limit is not published.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free API",
+      "value": "No key, no sign-up",
+      "quote": "The free API needs no key.",
+      "source": "https://api-docs.defillama.com/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Free hosts",
+      "value": "api.llama.fi, coins.llama.fi, stablecoins.llama.fi, yields.llama.fi",
+      "quote": "The free hosts (api.llama.fi, coins.llama.fi, stablecoins.llama.fi, yields.llama.fi) never read a key",
+      "source": "https://api-docs.defillama.com/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "At the free rate limit",
+      "value": "Returns 429. The limit itself is not published",
+      "quote": "429\tFree rate limit, even for paying users.",
+      "source": "https://api-docs.defillama.com/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Free yield endpoints",
+      "value": "/pools and /chart/{pool} are deprecated and will shut down; the data moves to the paid API plan",
+      "quote": "The free yield endpoints /pools and /chart/{pool} are deprecated and will shut down soon.",
+      "source": "https://api-docs.defillama.com/",
+      "kind": "watch"
+    },
+    {
+      "what": "Endpoints that need the API plan",
+      "value": "A free host returns 402 for premium endpoints",
+      "quote": "402\tThe endpoint needs pro-api.llama.fi.",
+      "source": "https://api-docs.defillama.com/",
+      "kind": "limit"
+    },
+    {
+      "what": "API plan",
+      "value": "$300 a month: 1,000 requests a minute, 1M calls a month, premium endpoints and the MCP server",
+      "quote": "We offer a premium plan for 300$/mo.",
+      "source": "https://api-docs.defillama.com/",
+      "kind": "paid"
+    },
+    {
+      "what": "Beyond 1M calls (API plan)",
+      "value": "$0.60 per 1,000 calls",
+      "quote": "$0.60 per 1,000 calls beyond the 1M limit",
+      "source": "https://defillama.com/subscription",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://api-docs.defillama.com/",
+      "title": "DefiLlama API docs"
+    },
+    {
+      "url": "https://defillama.com/subscription",
+      "title": "DefiLlama plans"
+    }
+  ],
+  "category": "public-apis",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "The free API needs no key.",
+      "source": "https://api-docs.defillama.com/"
+    },
+    "phone_required": {
+      "value": false,
+      "quote": "The free API needs no key.",
+      "source": "https://api-docs.defillama.com/"
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-09"
+}

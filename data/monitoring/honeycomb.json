@@ -1,0 +1,99 @@
+{
+  "id": "honeycomb",
+  "name": "Honeycomb",
+  "url": "https://www.honeycomb.io/",
+  "summary": "Observability for traces and events. Free: up to 20M events and 100M metric data points a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "Up to 20M events and 100M data points a month",
+      "quote": "Free: Up to 20M events and 100M time series data points",
+      "source": "https://www.honeycomb.io/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Metrics data points (Free)",
+      "value": "Up to 100M a month",
+      "quote": "Metrics Data Points: Up to 100M per month",
+      "source": "https://www.honeycomb.io/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Event retention",
+      "value": "60 days for events and logs",
+      "quote": "Events and logs: 60-day fixed retention.",
+      "source": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Metrics retention",
+      "value": "13 months by default",
+      "quote": "Time-series metrics datasets: 13-month fixed retention by default.",
+      "source": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "kind": "limit"
+    },
+    {
+      "what": "Burst protection",
+      "value": "Excess over 2x the daily event target in a day does not count against the monthly limit (up to 3 times a month)",
+      "quote": "when your Team sends more than 2x the daily event target in a single day, Honeycomb doesn’t count the excess events against your EPM limit.",
+      "source": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Going over the limit (Free and Pro)",
+      "value": "Second month over triggers a 10-day warning before throttling",
+      "quote": "Honeycomb notifies Team owners via email and warns them that Honeycomb will throttle incoming events unless they correct the overage within 10 days.",
+      "source": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "kind": "overage",
+      "outcome": "slowed"
+    },
+    {
+      "what": "When throttled",
+      "value": "Event API accepts 1 in 10 events and rejects the rest; rejected events are not stored",
+      "quote": "The Honeycomb Event API randomly accepts one of every ten events and rejects the remaining nine, which Honeycomb doesn’t ingest or store.",
+      "source": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "kind": "overage"
+    },
+    {
+      "what": "Pro plan",
+      "value": "Starting at $150 a month",
+      "quote": "Pro: Starting at $150 / 50M events (up to 750M)",
+      "source": "https://www.honeycomb.io/pricing",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://ui.honeycomb.io/signup",
+    "docs_url": "https://docs.honeycomb.io/get-started"
+  },
+  "sources": [
+    {
+      "url": "https://www.honeycomb.io/pricing",
+      "title": "Honeycomb pricing"
+    },
+    {
+      "url": "https://docs.honeycomb.io/get-started/manage-costs/how-honeycomb-calculates-usage",
+      "title": "Honeycomb docs"
+    }
+  ],
+  "category": "monitoring",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "algolia",
+  "name": "Algolia",
+  "category": "search-scrape",
+  "url": "https://www.algolia.com/",
+  "summary": "Search and recommendations API with a Free plan: 10K search requests a month and 50K records included. No credit card required.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Search requests (Free)",
+      "value": "10K per month",
+      "quote": "INCLUDES: 10K search requests/month 50K records included 5K recommendation requests/month 5K crawls/month",
+      "n": { "amount": 10000, "unit": "searches", "per": "month" },
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Records (Free)",
+      "value": "50K records included",
+      "quote": "50K records included",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Recommendation requests and crawls (Free)",
+      "value": "5K recommendation requests and 5K crawls per month",
+      "quote": "5K recommendation requests/month 5K crawls/month",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Card at sign-up",
+      "value": "No credit card required",
+      "quote": "No credit card required.",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Past the Free limits",
+      "value": "The pricing page tells you to move to a monthly plan",
+      "quote": "Your selected usage exceeds the limits of our free plan. Get started with a monthly plan instead.",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Index size (Free)",
+      "value": "1 GB index size and application size",
+      "quote": "Index Size Limit 1 GB 100GB 100GB 100GB",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "watch",
+      "quote_context": "Detailed feature comparison; columns Free, Grow, Grow Plus, Elevate"
+    },
+    {
+      "what": "Record size (Free)",
+      "value": "10 KB maximum per record",
+      "quote": "Maximum Size per Record 10 KB Avg 10KB/Record max 100KB",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "watch",
+      "quote_context": "Detailed feature comparison; columns Free, Grow, Grow Plus, Elevate"
+    },
+    {
+      "what": "Analytics retention (Free)",
+      "value": "7 days",
+      "quote": "Analytics Retention Length 7 days 30 days 90 days 90 days",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "watch",
+      "quote_context": "Detailed feature comparison; columns Free, Grow, Grow Plus, Elevate"
+    },
+    {
+      "what": "Grow plan (cheapest paid)",
+      "value": "10K search requests/month included, then $0.50 per additional 1K",
+      "quote": "10K search requests /month included then $0.50 per additional 1K search requests",
+      "source": "https://www.algolia.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.algolia.com/pricing/",
+      "title": "Algolia pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required.",
+      "source": "https://www.algolia.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

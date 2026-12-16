@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BestPicks from '../components/BestPicks.astro';
+import { SHORTLISTS } from '../lib/shortlists';
+---
+<Layout title="Shortlists: free developer tiers by what you need | stillfree.dev" description="No card needed, ongoing free tiers, run it yourself, credits and student offers. Built from checked facts, every limit quoted from the provider's own page." image="/og/pages/shortlists.png">
+  <main class="mx-auto max-w-6xl px-5 pt-6 pb-10 sm:px-8">
+    <h1 class="mt-6 text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Shortlists</h1>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted">Every entry that matches, built from the checked facts. They update whenever the data does.</p>
+    <nav aria-label="Lists" class="mt-6 flex flex-wrap gap-2 text-sm">
+      {SHORTLISTS.map((l) => <a href={`#${l.id}`} class="tap inline-flex items-center btn-glass rounded-full px-3.5 py-1.5">{l.title} <span class="ml-1 text-muted">{l.items.length}</span></a>)}
+    </nav>
+  </main>
+  <div class="-mt-16 pb-16"><BestPicks all /></div>
+</Layout>

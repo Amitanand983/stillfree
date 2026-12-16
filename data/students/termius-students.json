@@ -1,0 +1,72 @@
+{
+  "id": "termius-students",
+  "name": "Termius for students",
+  "url": "https://termius.com/education",
+  "summary": "Termius Pro and Team features free while you're a student, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Pro and Team features while a student",
+      "quote": "Free access to all Termius Pro and Termius Team features, while you're a student.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "Who qualifies (Termius page)",
+      "value": "Anyone with an active GitHub Student Developer Pack",
+      "quote": "Anyone with an active GitHub Student Developer Pack can get Termius for free.",
+      "source": "https://termius.com/education",
+      "kind": "eligibility",
+      "highlight": 2
+    },
+    {
+      "what": "Paid step",
+      "value": "$10 a month when paid annually (Pro)",
+      "quote": "Pro $10 month when paid annually",
+      "source": "https://termius.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://termius.com/education",
+      "title": "Termius for students docs"
+    },
+    {
+      "url": "https://termius.com/pricing",
+      "title": "Termius for students pricing"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

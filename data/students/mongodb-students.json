@@ -1,0 +1,122 @@
+{
+  "id": "mongodb-students",
+  "name": "MongoDB for students",
+  "url": "https://www.mongodb.com/students",
+  "summary": "$50 of MongoDB Atlas credit and a free certification through the GitHub Student Developer Pack. Apply the Atlas code within 90 days or it expires.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credit",
+      "value": "$50 Atlas credit plus free certification",
+      "quote": "Get free certification and $50 of Atlas Credit",
+      "source": "https://www.mongodb.com/students",
+      "n": {
+        "amount": 50,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Watch out",
+      "value": "Codes expire if not applied within 90 days",
+      "quote": "Atlas promotional codes will expire if they are not applied to your account within 90 days.",
+      "source": "https://www.mongodb.com/students",
+      "highlight": 3
+    },
+    {
+      "what": "Who qualifies",
+      "value": "GitHub Student Developer Pack, 13+",
+      "quote": "Be at least 13 years old.",
+      "source": "https://www.mongodb.com/students"
+    },
+    {
+      "what": "Storage (free cluster)",
+      "value": "512 MB",
+      "quote": "Atlas’s free tier includes 512 MB of storage, 32MB of sort memory, and up to 100 operations per second.",
+      "source": "https://mongodb.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 0.5,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Clusters",
+      "value": "One free cluster per project",
+      "quote": "You can deploy only one Free cluster per project.",
+      "source": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "kind": "limit"
+    },
+    {
+      "what": "Connections (free cluster)",
+      "value": "Up to 500 connections",
+      "quote": "Free clusters can only have a maximum of 500 connections.",
+      "source": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "kind": "limit"
+    },
+    {
+      "what": "Idle clusters",
+      "value": "Atlas may deactivate idle free clusters",
+      "quote": "Atlas may deactivate idle Free clusters as per the Terms of Service.",
+      "source": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "kind": "watch"
+    },
+    {
+      "what": "Regions",
+      "value": "Free clusters only in a subset of AWS, Google Cloud and Azure regions",
+      "quote": "You can deploy Free clusters only in a subset of regions on AWS, Google Cloud, and Azure.",
+      "source": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "kind": "watch"
+    },
+    {
+      "what": "Backups",
+      "value": "Not available on the free tier",
+      "quote": "Note that backup services are not available for the Free tier.",
+      "source": "https://mongodb.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Paid step",
+      "value": "Flex cluster: $0.011 an hour, up to $30 a month",
+      "quote": "Flex $0.011/hour Build a PrototypeUp to $30/month",
+      "source": "https://mongodb.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mongodb.com/students",
+      "title": "MongoDB for students"
+    },
+    {
+      "url": "https://mongodb.com/pricing",
+      "title": "MongoDB for students pricing"
+    },
+    {
+      "url": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+      "title": "MongoDB for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "To redeem this, you'll need a valid credit card or a PayPal account linked to your Atlas account.",
+      "source": "https://www.mongodb.com/students"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

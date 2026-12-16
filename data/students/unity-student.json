@@ -1,0 +1,125 @@
+{
+  "id": "unity-student",
+  "name": "Unity Student",
+  "url": "https://unity.com/products/unity-student",
+  "summary": "Free Unity Student plan for students 16 and over at an accredited school, for personal devices. Valid one year, renewable while enrolled.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Unity Student plan, free",
+      "quote": "The Unity Student plan is free and intended for individual students to use on their personal computers.",
+      "source": "https://unity.com/products/unity-student",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "16+ and enrolled at an accredited school",
+      "quote": "This plan is available for students who are 16 years and older and are enrolled in an accredited educational institution.",
+      "source": "https://unity.com/products/unity-student",
+      "highlight": 3
+    },
+    {
+      "what": "How long",
+      "value": "One year, renewable while enrolled",
+      "quote": "Students can keep renewing while actively enrolled in an educational institution.",
+      "source": "https://unity.com/products/unity-student",
+      "highlight": 2
+    },
+    {
+      "what": "Unity Pro Editor",
+      "value": "Latest Unity Pro Editor included",
+      "quote": "The latest version of the Unity Pro Editor",
+      "source": "https://unity.com/products/unity-student",
+      "kind": "limit"
+    },
+    {
+      "what": "Odin licence",
+      "value": "Free Odin Inspector and Validator education licence",
+      "quote": "A free Odin Inspector and Validator education license",
+      "source": "https://unity.com/products/unity-student",
+      "kind": "limit"
+    },
+    {
+      "what": "Synty assets",
+      "value": "Premium Synty asset bundle included",
+      "quote": "A premium Synty asset bundle",
+      "source": "https://unity.com/products/unity-student",
+      "kind": "limit"
+    },
+    {
+      "what": "No watermark",
+      "value": "Projects no longer carry a watermark",
+      "quote": "the Unity Student Plan no longer includes a watermark",
+      "source": "https://support.unity.com/hc/en-us/articles/33001022953108-Can-I-make-a-commercial-game-with-Unity-Student-Plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Post-secondary eligibility",
+      "value": "Students at accredited degree-granting institutions",
+      "quote": "Students enrolled at accredited degree-granting institutions.",
+      "source": "https://unity.com/products/unity-student",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Commercial use",
+      "value": "Games can be sold under the plan",
+      "quote": "Yes, you can commercialize games created with Unity’s Student Plan.",
+      "source": "https://support.unity.com/hc/en-us/articles/33001022953108-Can-I-make-a-commercial-game-with-Unity-Student-Plan",
+      "kind": "watch"
+    },
+    {
+      "what": "Revenue threshold",
+      "value": "$1,000,000 USD over the last 12 months",
+      "quote": "The Financial Threshold for the Unity Student Plan is $1,000,000 USD for the most recent twelve (12) months.",
+      "source": "https://support.unity.com/hc/en-us/articles/33001022953108-Can-I-make-a-commercial-game-with-Unity-Student-Plan",
+      "kind": "watch"
+    },
+    {
+      "what": "Above the threshold",
+      "value": "Must move to Unity Pro or Enterprise",
+      "quote": "If your Total Finances exceed $1,000,000 USD in the last twelve months, you must upgrade to Unity Pro or Unity Enterprise to comply with the licensing requirements.",
+      "source": "https://support.unity.com/hc/en-us/articles/33001022953108-Can-I-make-a-commercial-game-with-Unity-Student-Plan",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Paid step",
+      "value": "Unity Pro: from $2,310 a year",
+      "quote": "Unity Pro from $2,310.00 /yr",
+      "source": "https://unity.com/products",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://unity.com/products/unity-student",
+      "title": "Unity Student"
+    },
+    {
+      "url": "https://support.unity.com/hc/en-us/articles/33001022953108-Can-I-make-a-commercial-game-with-Unity-Student-Plan",
+      "title": "Unity Student docs"
+    },
+    {
+      "url": "https://unity.com/products",
+      "title": "Unity Student pricing"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

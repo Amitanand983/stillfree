@@ -1,0 +1,70 @@
+{
+  "id": "stable-diffusion-3-5",
+  "name": "Stable Diffusion 3.5 Large",
+  "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+  "summary": "Open-weight text-to-image model. Free for research and non-commercial use, and for commercial use under $1M annual revenue (Stability Community License).",
+  "free_type": "open-weights",
+  "models": [
+    "stable-diffusion-3.5-large"
+  ],
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Stability Community License",
+      "quote": "Free for research, non-commercial, and commercial use for organizations or individuals with less than $1M in total annual revenue",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "highlight": 1
+    },
+    {
+      "what": "Above $1M revenue",
+      "value": "Enterprise licence needed",
+      "quote": "please contact us to get an Enterprise License",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "highlight": 2
+    },
+    {
+      "what": "Accept licence first",
+      "value": "Public repo, but files stay locked until you accept the conditions",
+      "quote": "This repository is publicly accessible, but you have to accept the conditions to access its files and content.",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "kind": "watch"
+    },
+    {
+      "what": "Acceptable use policy",
+      "value": "All uses must follow Stability AI's Acceptable Use Policy",
+      "quote": "All uses of the model must be in accordance with our Acceptable Use Policy.",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "kind": "watch"
+    },
+    {
+      "what": "Intended uses",
+      "value": "Artworks, design, education and creative tools, research",
+      "quote": "Generation of artworks and use in design and other artistic processes.",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "title": "SD 3.5 Large on Hugging Face"
+    }
+  ],
+  "category": "ai-image-video",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

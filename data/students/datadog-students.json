@@ -1,0 +1,88 @@
+{
+  "id": "datadog-students",
+  "name": "Datadog for students",
+  "url": "https://www.datadoghq.com",
+  "summary": "Datadog Pro account with 10 servers, free for two years, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Pro account, 10 servers, 2 years",
+      "quote": "Pro Account, including 10 servers. Free for 2 years.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "Hosts per month",
+      "value": "Up to 10 hosts a month",
+      "quote": "includes a monthly allocation of up to 10 hosts",
+      "source": "https://www.datadoghq.com/blog/datadog-github-student-developer-pack/",
+      "kind": "limit"
+    },
+    {
+      "what": "Ingested logs per month",
+      "value": "500 GB",
+      "quote": "500 GB of ingested logs",
+      "source": "https://www.datadoghq.com/blog/datadog-github-student-developer-pack/",
+      "kind": "limit",
+      "n": {
+        "amount": 500,
+        "unit": "gb_ingest",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Browser tests and LLM requests per month",
+      "value": "1,000 browser tests and 100,000 LLM requests",
+      "quote": "1,000 browser tests, 100,000 LLM requests",
+      "source": "https://www.datadoghq.com/blog/datadog-github-student-developer-pack/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Metric retention",
+      "value": "15 months at original granularity",
+      "quote": "Store data in its original granularity for 15 months",
+      "source": "https://www.datadoghq.com/blog/datadog-github-student-developer-pack/",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://www.datadoghq.com/blog/datadog-github-student-developer-pack/",
+      "title": "Datadog for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

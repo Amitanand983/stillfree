@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ENTRIES } from '../lib/data';
+import { NEEDS, FIT_DATA, PRESETS } from '../lib/fit';
+import { SIMILAR } from '../lib/similar';
+const entries = ENTRIES.map(({ id, name, category, free_type, use, limits, last_verified }) => ({ id, name, category, free_type, use, limits, last_verified }));
+---
+<Layout title="My Free Stack | stillfree.dev" description="Plan a project with free developer tiers, saved in your browser.">
+  <main class="mx-auto max-w-6xl px-5 pt-8 pb-24 sm:px-8">
+    <a href="/stacks" class="tap-zone text-sm text-muted underline underline-offset-4">← Free stacks</a>
+    <h1 class="mt-6 text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]">My Free Stack</h1>
+    <p class="mt-3 max-w-[65ch] text-lg text-muted">Keep your project’s providers together and check estimated needs against their free limits. Saved on this device, not in an account.</p>
+    <p class="mt-3 text-sm text-muted">Estimates are not guarantees. Limits, eligibility and pricing can change; check the provider before relying on them.</p>
+    <noscript><p class="mt-6">My Free Stack needs JavaScript to save and compare projects in your browser.</p></noscript>
+    <div id="stack-app" class="mt-8" aria-live="polite"></div>
+  </main>
+  <div id="stack-data" hidden data-stack={JSON.stringify({ entries, needs: NEEDS, fit: FIT_DATA, similar: SIMILAR, presets: PRESETS.filter(p => ['side', 'chat', 'saas'].includes(p.id)) })}></div>
+  <script src="../scripts/my-stack.ts"></script>
+</Layout>

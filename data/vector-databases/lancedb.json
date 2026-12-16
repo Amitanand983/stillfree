@@ -1,0 +1,39 @@
+{
+  "id": "lancedb",
+  "name": "LanceDB",
+  "url": "https://lancedb.com/",
+  "summary": "Embedded, open-source vector database built on the Lance format. Apache 2.0.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Apache 2.0",
+      "quote": "LanceDB is open source under the [Apache 2.0](./LICENSE) license",
+      "source": "https://raw.githubusercontent.com/lancedb/lancedb/main/README.md",
+      "highlight": 1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/lancedb/lancedb/main/README.md",
+      "title": "LanceDB README"
+    }
+  ],
+  "category": "vector-databases",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

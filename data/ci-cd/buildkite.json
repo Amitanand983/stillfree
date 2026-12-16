@@ -1,0 +1,184 @@
+{
+  "id": "buildkite",
+  "name": "Buildkite",
+  "url": "https://buildkite.com/",
+  "summary": "Free plan: up to 2,000 Linux vCPU minutes a month, 10 concurrent jobs and 5 users.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Hosted minutes (Free)",
+      "value": "Up to 2,000 Linux vCPU minutes a month",
+      "quote": "Up to 2,000 Linux vCPU minutes per month",
+      "source": "https://buildkite.com/pricing",
+      "n": {
+        "amount": 2000,
+        "unit": "vcpu_minutes",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Concurrency (Free)",
+      "value": "Up to 10 jobs",
+      "quote": "Up to 10 concurrent jobs",
+      "source": "https://buildkite.com/pricing",
+      "n": {
+        "amount": 10,
+        "unit": "jobs",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Users (Free)",
+      "value": "Up to 5",
+      "quote": "Up to 5 users",
+      "source": "https://buildkite.com/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "users",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Job timeout (Free)",
+      "value": "4 hours",
+      "quote": "4 hours on the Free plan. Unlimited on Pro and Enterprise plans",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Build retention (Free)",
+      "value": "30 days",
+      "quote": "30 days on the Free plan, 90 days on the Pro plan, and 365 days on the Enterprise plan",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Artifact retention (Free)",
+      "value": "30 days",
+      "quote": "30 days on the Free, Personal, and Pro plans, 90 days on the Enterprise plan",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Artifact storage (Free)",
+      "value": "50 GB a month",
+      "quote": "Artifact storage 50GB/month 250GB/month",
+      "source": "https://buildkite.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 50,
+        "unit": "gb_storage",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Hosted agent concurrency (Free)",
+      "value": "20 vCPU, so up to 10 Small machines at once",
+      "quote": "The Free plan's 20-vCPU Linux AMD64 limit supports up to 10 Small machines at two vCPU each.",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Test executions (Free)",
+      "value": "250k a month",
+      "quote": "Up to 250k test executions per month",
+      "source": "https://buildkite.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Test traces (Free)",
+      "value": "1 GB a month of OpenTelemetry traces",
+      "quote": "Up to 1GB/month of OpenTelemetry traces for your test suites",
+      "source": "https://buildkite.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_ingest",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Clusters (Free)",
+      "value": "1",
+      "quote": "1 on the Free plan, unlimited on Pro and Enterprise plans",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Package Registries (Free)",
+      "value": "1 GB a month, storage and bandwidth combined",
+      "quote": "Plan Free plan Description Allocated storage and bandwidth volume (combined). Default limit 1 GB per month (hard limit)",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "At the Package Registries limit",
+      "value": "Affected requests return 403 Forbidden",
+      "quote": "On the Free plan, once recorded usage reaches the monthly hard limit, affected requests return 403 Forbidden",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "At the hosted concurrency limit",
+      "value": "Jobs stay queued until capacity is free",
+      "quote": "Jobs that would exceed it remain queued until capacity becomes available.",
+      "source": "https://buildkite.com/docs/platform/limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$30 per active user a month",
+      "quote": "Pro Plan For growing engineering teams $ 30 per active user/month",
+      "source": "https://buildkite.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 30,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "per active user"
+      }
+    },
+    {
+      "what": "Pro includes",
+      "value": "4,000 Linux vCPU minutes a month, plus macOS, Windows and ARM agents",
+      "quote": "Includes 4,000 Linux AMD64 vCPU minutes per month with access to macOS, Windows, and Linux ARM64 agents, larger machine sizes, and higher concurrency",
+      "source": "https://buildkite.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://buildkite.com/pricing",
+      "title": "Buildkite pricing"
+    },
+    {
+      "url": "https://buildkite.com/docs/platform/limits",
+      "title": "Buildkite docs"
+    }
+  ],
+  "category": "ci-cd",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start Free or Pro with 30 days of the all-access trial. No credit card or commitment.",
+      "source": "https://buildkite.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

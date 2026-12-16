@@ -1,0 +1,59 @@
+{
+  "id": "hacker-news-api",
+  "name": "Hacker News API",
+  "url": "https://github.com/HackerNews/API",
+  "summary": "Official Hacker News data via Firebase, no key needed and no rate limit at present.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Rate limit",
+      "value": "None at present",
+      "quote": "There is currently no rate limit",
+      "source": "https://raw.githubusercontent.com/HackerNews/API/master/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "API may change",
+      "value": "Later versions may break compatibility",
+      "quote": "The changes won't always be backward compatible",
+      "source": "https://raw.githubusercontent.com/HackerNews/API/master/README.md",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "docs_url": "https://github.com/HackerNews/API"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# IDs of the current top stories. No key needed.\ncurl https://hacker-news.firebaseio.com/v0/topstories.json",
+    "base_url_quote": "https://hacker-news.firebaseio.com/v0/topstories.json",
+    "base_url_source": "https://raw.githubusercontent.com/HackerNews/API/master/README.md"
+  },
+  "try_it": {
+    "url": "https://hacker-news.firebaseio.com/v0/topstories.json"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/HackerNews/API/master/README.md",
+      "title": "Hacker News API README"
+    }
+  ],
+  "category": "public-apis",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

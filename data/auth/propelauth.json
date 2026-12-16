@@ -1,0 +1,58 @@
+{
+  "id": "propelauth",
+  "name": "PropelAuth",
+  "url": "https://www.propelauth.com/",
+  "summary": "The Free plan includes 10,000 MAUs and unlimited organizations.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly active users (Free)",
+      "value": "10,000",
+      "quote": "Free 0/month Includes 10,000 MAUs",
+      "source": "https://www.propelauth.com/pricing",
+      "n": {
+        "amount": 10000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Organizations (Free)",
+      "value": "Unlimited",
+      "quote": "Unlimited organizations Unlimited waitlist users Custom domain 2FA & RBAC",
+      "source": "https://www.propelauth.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "No enterprise SSO on Free",
+      "value": "SAML, OIDC and enterprise SSO start on the Growth plan",
+      "quote": "SAML/OIDC/Enterprise SSO | — | Unlimited | Unlimited",
+      "source": "https://www.propelauth.com/pricing",
+      "kind": "watch",
+      "quote_context": "Compare plans table. Columns: Feature, Free, Growth, Growth Plus"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.propelauth.com/pricing",
+      "title": "PropelAuth pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

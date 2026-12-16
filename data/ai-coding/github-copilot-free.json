@@ -1,0 +1,55 @@
+{
+  "id": "github-copilot-free",
+  "name": "GitHub Copilot Free",
+  "url": "https://github.com/features/copilot",
+  "summary": "The Free plan includes 2,000 completions a month and limited chat and agent usage, no card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Completions (Free)",
+      "value": "2,000 a month",
+      "quote": "2,000 completions per month",
+      "source": "https://github.com/features/copilot/plans",
+      "highlight": 1
+    },
+    {
+      "what": "Chat and agent usage (Free)",
+      "value": "Limited",
+      "quote": "Free plan supports CLI and agent mode. Learn more Free plan Limited chat and agent usage",
+      "source": "https://github.com/features/copilot/plans",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Models (Free)",
+      "value": "Haiku 4.5, GPT-5 mini and more",
+      "quote": "Access to Haiku 4.5, GPT-5 mini, and more",
+      "source": "https://github.com/features/copilot/plans",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required.",
+      "source": "https://github.com/features/copilot/plans"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://github.com/features/copilot/plans",
+      "title": "GitHub Copilot plans"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

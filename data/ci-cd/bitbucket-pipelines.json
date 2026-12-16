@@ -1,0 +1,119 @@
+{
+  "id": "bitbucket-pipelines",
+  "name": "Bitbucket Pipelines",
+  "url": "https://bitbucket.org/",
+  "summary": "Bitbucket is free for up to 5 users with 50 Pipelines build minutes a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Build minutes per month (Free)",
+      "value": "50 a month",
+      "quote": "Free $0 for up to 5 users Build minutes: 50 min/month",
+      "source": "https://support.atlassian.com/bitbucket-cloud/docs/limitations-of-bitbucket-pipelines",
+      "n": {
+        "amount": 50,
+        "unit": "build_minutes",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Users (Free)",
+      "value": "Up to 5",
+      "quote": "Bitbucket is free for individuals and small teams with up to 5 users",
+      "source": "https://www.atlassian.com/software/bitbucket/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "users",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Large file storage (Free)",
+      "value": "1 GB total",
+      "quote": "Free $0 for up to 5 users Build minutes: 50 min/month Large file storage: 1 GB total",
+      "source": "https://support.atlassian.com/bitbucket-cloud/docs/limitations-of-bitbucket-pipelines",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Steps per pipeline (Free)",
+      "value": "Up to 100",
+      "quote": "Free $0 for up to 5 users Build minutes: 50 min/month Large file storage: 1 GB total Steps per pipeline: up to 100",
+      "source": "https://support.atlassian.com/bitbucket-cloud/docs/limitations-of-bitbucket-pipelines",
+      "kind": "limit"
+    },
+    {
+      "what": "Self-hosted runners (Free)",
+      "value": "Up to 100 basic runners per workspace",
+      "quote": "We’ll continue to offer a free tier that is perfect for small to medium teams, up to 100 basic runners per workspace.",
+      "source": "https://atlassian.com/blog/bitbucket/announcing-the-next-chapter-for-bitbucket-pipelines-runners",
+      "kind": "limit"
+    },
+    {
+      "what": "Runner support",
+      "value": "Support only for workspaces with premium runners enabled (from June 3, 2026)",
+      "quote": "From this June 3, customer support will be available only for workspaces with premium runners enabled.",
+      "source": "https://atlassian.com/blog/bitbucket/announcing-the-next-chapter-for-bitbucket-pipelines-runners",
+      "kind": "watch"
+    },
+    {
+      "what": "Push limit",
+      "value": "No pipelines run for pushes with more than five tags, bookmarks or branches",
+      "quote": "we don’t run any pipelines for pushes that involve more than five tags, bookmarks, or branches.",
+      "source": "https://support.atlassian.com/bitbucket-cloud/docs/limitations-of-bitbucket-pipelines",
+      "kind": "watch"
+    },
+    {
+      "what": "Standard plan",
+      "value": "$3.65 per user a month",
+      "quote": "Standard For growing teams to collaborate on code and CI/CD $3.65 per user / month",
+      "source": "https://www.atlassian.com/software/bitbucket/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 3.65,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "per user"
+      }
+    }
+  ],
+  "next_plan": "Standard plan",
+  "sources": [
+    {
+      "url": "https://www.atlassian.com/software/bitbucket/pricing",
+      "title": "Bitbucket pricing"
+    },
+    {
+      "url": "https://support.atlassian.com/bitbucket-cloud/docs/limitations-of-bitbucket-pipelines",
+      "title": "Bitbucket Pipelines docs"
+    },
+    {
+      "url": "https://atlassian.com/blog/bitbucket/announcing-the-next-chapter-for-bitbucket-pipelines-runners",
+      "title": "Bitbucket Pipelines docs"
+    }
+  ],
+  "category": "ci-cd",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

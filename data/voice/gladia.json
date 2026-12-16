@@ -1,0 +1,119 @@
+{
+  "id": "gladia",
+  "name": "Gladia",
+  "url": "https://www.gladia.io/",
+  "summary": "€50 of free credit for speech to text, then pay per hour of audio.",
+  "conflict": "one page says the credit is valid for one year, the homepage says it doesn't expire.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Sign-up credit",
+      "value": "€50",
+      "quote": "Start with 50€ free credits",
+      "source": "https://www.gladia.io/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Sign-up credit",
+      "value": "50€, one-off, no renewal",
+      "quote": "New accounts receive a one-time grant of €50 in credits",
+      "source": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency",
+      "kind": "limit"
+    },
+    {
+      "what": "Credit validity",
+      "value": "Valid for one year (this page); homepage says no expiry",
+      "quote": "New accounts get 50€ in free credits, valid for one year.",
+      "source": "https://gladia.io/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Concurrency (Free)",
+      "value": "3 pre-recorded jobs and 1 live session",
+      "quote": "Free accounts: 3 concurrent pre-recorded jobs and 1 live session.",
+      "source": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "At the concurrency limit",
+      "value": "Live and pre-recorded APIs return HTTP 429",
+      "quote": "When you hit your concurrent session limit, both the Live and Pre-recorded APIs return a 429 status code.",
+      "source": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "When the credits run out",
+      "value": "Top up your wallet or upgrade to a paid plan",
+      "quote": "When they run out, top up your wallet or upgrade to a paid plan to continue.",
+      "source": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency",
+      "kind": "overage"
+    },
+    {
+      "what": "Live session length",
+      "value": "3 hours maximum per session, all plans",
+      "quote": "cannot exceed 3 hours",
+      "source": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Model training",
+      "value": "Self-serve is opted in by default; opt out anytime for free",
+      "quote": "Self-serve is opted in by default, and you can opt out anytime from your profile.",
+      "source": "https://gladia.io/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Async, Solaria-3 (self-serve)",
+      "value": "0.17€ an hour",
+      "quote": "Solaria-3 · 0.17€/hr (0.0028€/min)",
+      "source": "https://gladia.io/pricing.md",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://app.gladia.io/apikeys",
+    "docs_url": "https://docs.gladia.io/chapters/pre-recorded-stt/quickstart",
+    "key_env": "GLADIA_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Start a transcription job by audio URL; the response has a result_url to fetch.\ncurl -X POST https://api.gladia.io/v2/pre-recorded \\\n  -H \"x-gladia-key: $GLADIA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"audio_url\": \"https://your-host/audio.mp3\"}'",
+    "base_url_quote": "https://api.gladia.io/v2/pre-recorded",
+    "base_url_source": "https://docs.gladia.io/chapters/pre-recorded-stt/quickstart"
+  },
+  "sources": [
+    {
+      "url": "https://www.gladia.io/pricing",
+      "title": "Gladia pricing"
+    },
+    {
+      "url": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency",
+      "title": "Gladia docs"
+    },
+    {
+      "url": "https://gladia.io/pricing.md",
+      "title": "Gladia pricing"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

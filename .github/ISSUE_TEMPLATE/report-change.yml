@@ -1,0 +1,33 @@
+name: Report an outdated entry
+description: A limit, price or condition on stillfree no longer matches the provider's page.
+labels: ["outdated"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+      description: The page URL on stillfree.dev.
+      placeholder: https://stillfree.dev/...
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: What does stillfree say, and what is true now?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the official page that shows it
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Exact quote from that page
+      description: Copy and paste word for word.
+    validations:
+      required: true

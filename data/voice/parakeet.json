@@ -1,0 +1,101 @@
+{
+  "id": "parakeet",
+  "name": "NVIDIA Parakeet TDT 0.6B v2",
+  "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+  "summary": "600-million-parameter English speech-to-text model with punctuation and timestamps. CC BY 4.0, commercial use allowed.",
+  "free_type": "open-weights",
+  "models": [
+    "parakeet-tdt-0.6b-v2"
+  ],
+  "limits": [
+    {
+      "what": "Model size and language",
+      "value": "600 million parameters, English",
+      "quote": "600-million-parameter automatic speech recognition (ASR) model designed for high-quality English transcription",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "highlight": 2
+    },
+    {
+      "what": "Licence",
+      "value": "CC BY 4.0",
+      "quote": "License: cc-by-4.0",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "highlight": 1
+    },
+    {
+      "what": "Commercial use",
+      "value": "Allowed",
+      "quote": "This model is ready for commercial/non-commercial use",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
+    },
+    {
+      "what": "Free hosted API",
+      "value": "Free hosted API on build.nvidia.com, no GPU or download needed",
+      "quote": "Transcribe audio instantly using the free hosted API on build.nvidia.com — no GPU, no Docker, no model download needed.",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "kind": "limit"
+    },
+    {
+      "what": "Hosted API audio formats",
+      "value": "16-bit mono audio in WAV, OGG or OPUS",
+      "quote": "The hosted API accepts 16-bit mono audio in WAV, OGG, or OPUS format.",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "kind": "limit"
+    },
+    {
+      "what": "Longest audio in one pass",
+      "value": "Up to 24 minutes",
+      "quote": "enabling efficient transcription of audio segments up to 24 minutes in a single pass",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "kind": "limit"
+    },
+    {
+      "what": "Memory needed to run locally",
+      "value": "At least 2 GB RAM",
+      "quote": "Atleast 2GB RAM for model to load.",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Built for NVIDIA GPUs",
+      "value": "Designed and optimised for NVIDIA GPU systems; Linux listed as supported OS",
+      "quote": "Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems.",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "kind": "watch"
+    },
+    {
+      "what": "English only, newer multilingual version exists",
+      "value": "This v2 model is English; V3 covers 25 European languages",
+      "quote": "NEW: Multilingual Parakeet TDT 0.6B V3 is now available!",
+      "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "title": "Parakeet TDT 0.6B v2 on Hugging Face"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "docs_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
+  }
+}

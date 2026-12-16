@@ -1,0 +1,102 @@
+{
+  "id": "weaviate-cloud",
+  "name": "Weaviate Cloud",
+  "url": "https://weaviate.io/",
+  "summary": "Managed vector database with an always-free tier: 1 database per user, 100,000 objects, 1 GB memory, 10 GB disk. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free tier",
+      "value": "1 database per user, always free",
+      "quote": "Always free — 1 database per user",
+      "source": "https://weaviate.io/pricing",
+      "n": {
+        "amount": 1,
+        "unit": "databases",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Size",
+      "value": "100,000 objects, 1 GB memory, 10 GB disk",
+      "quote": "100,000 objects · 1 GB memory · 10 GB disk",
+      "source": "https://weaviate.io/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Collections and tenants (Free)",
+      "value": "1 collection, up to 3 tenants",
+      "quote": "1 collection, up to 3 tenants.",
+      "source": "https://weaviate.io/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "collections",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Embeddings requests (Free)",
+      "value": "2,000 a day",
+      "quote": "Embeddings (2,000 req/day)",
+      "source": "https://weaviate.io/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 2000,
+        "unit": "requests",
+        "per": "day"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Query Agent requests (Free)",
+      "value": "1,000 a month",
+      "quote": "Query Agent (1,000 req/mo)",
+      "source": "https://weaviate.io/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "month",
+        "scope": "query-agent"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Support (Free)",
+      "value": "Basic support",
+      "quote": "Basic Support",
+      "source": "https://weaviate.io/pricing",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://weaviate.io/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://console.weaviate.cloud/",
+    "docs_url": "https://docs.weaviate.io/weaviate/quickstart"
+  },
+  "sources": [
+    {
+      "url": "https://weaviate.io/pricing",
+      "title": "Weaviate pricing"
+    }
+  ],
+  "category": "vector-databases",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

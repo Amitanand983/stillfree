@@ -1,0 +1,138 @@
+{
+  "id": "zilliz-cloud",
+  "name": "Zilliz Cloud",
+  "url": "https://zilliz.com/",
+  "summary": "Managed Milvus. Free plan for learning and personal projects: 5 GB storage and up to 5 collections.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Storage (Free)",
+      "value": "5 GB",
+      "quote": "5 GB storage",
+      "source": "https://zilliz.com/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Collections (Free)",
+      "value": "Up to 5",
+      "quote": "Up to 5 collections",
+      "source": "https://zilliz.com/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "collections",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Intended use",
+      "value": "Learning and personal projects",
+      "quote": "Starting point for learning and personal projects",
+      "source": "https://zilliz.com/pricing"
+    },
+    {
+      "what": "Free cluster (summary)",
+      "value": "5 GB storage, 2.5 million vCUs a month, up to 5 collections",
+      "quote": "Free cluster 5 GB storage, 2.5 million vCUs per month, and up to 5 collections",
+      "source": "https://docs.zilliz.com/docs/free-trials",
+      "kind": "limit"
+    },
+    {
+      "what": "Free clusters per organisation",
+      "value": "1",
+      "quote": "Only 1 Free cluster is allowed in each organization.",
+      "source": "https://docs.zilliz.com/docs/limits",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Search results per request (Free)",
+      "value": "topK no greater than 1,024",
+      "quote": "For Free and Serverless clusters, the topK is no greater than 1,024 entities in return.",
+      "source": "https://docs.zilliz.com/docs/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Insert and upsert rate (Free)",
+      "value": "2 MB a second",
+      "quote": "Free cluster 2 MB/s",
+      "source": "https://docs.zilliz.com/docs/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Trial credits",
+      "value": "$100 in free credits when you sign up with a work email; expire after 30 days",
+      "quote": "When you sign up with a work email, your organization receives $100 in free credits. Credits expire after 30 days",
+      "source": "https://docs.zilliz.com/docs/free-trials",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Extra credits",
+      "value": "Another $100 by adding a payment method, which also extends expiry to 1 year",
+      "quote": "You can earn an additional $100 in credits by adding a payment method, such as a credit card or marketplace subscription.",
+      "source": "https://docs.zilliz.com/docs/free-trials",
+      "kind": "limit"
+    },
+    {
+      "what": "Trial ends without a payment method",
+      "value": "Organisation is frozen and Serverless or Dedicated clusters go to the recycle bin; permanently deleted if no payment method is added within 30 days",
+      "quote": "If your free trial ends without a valid payment method, your organization is frozen and Serverless or Dedicated clusters are moved to the recycle bin.",
+      "source": "https://docs.zilliz.com/docs/free-trials",
+      "kind": "watch"
+    },
+    {
+      "what": "Standard plan",
+      "value": "From $0 a month (Serverless, pay per use) or from $126 a month (Dedicated)",
+      "quote": "From $0 /month (Serverless) From $126/month (Dedicated)",
+      "source": "https://zilliz.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://cloud.zilliz.com/signup",
+    "docs_url": "https://docs.zilliz.com/docs/quick-start"
+  },
+  "sources": [
+    {
+      "url": "https://zilliz.com/pricing",
+      "title": "Zilliz pricing"
+    },
+    {
+      "url": "https://docs.zilliz.com/docs/free-trials",
+      "title": "Zilliz Cloud docs"
+    },
+    {
+      "url": "https://docs.zilliz.com/docs/limits",
+      "title": "Zilliz Cloud docs"
+    }
+  ],
+  "category": "vector-databases",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No payment information is required to create an account.",
+      "source": "https://docs.zilliz.com/docs/free-trials"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

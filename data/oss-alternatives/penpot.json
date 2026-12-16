@@ -1,0 +1,45 @@
+{
+  "id": "penpot",
+  "name": "Penpot",
+  "url": "https://github.com/penpot/penpot",
+  "summary": "Open-source design and prototyping tool built for self-hosting; an alternative to Figma. MPL-2.0.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Self-hosting",
+      "value": "Built for it",
+      "quote": "Built on open source and designed for",
+      "source": "https://raw.githubusercontent.com/penpot/penpot/develop/README.md"
+    },
+    {
+      "what": "Licence",
+      "value": "MPL-2.0",
+      "quote": "This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0",
+      "source": "https://raw.githubusercontent.com/penpot/penpot/develop/README.md",
+      "highlight": 1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/penpot/penpot/develop/README.md",
+      "title": "Penpot README"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

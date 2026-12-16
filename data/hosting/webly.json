@@ -1,0 +1,94 @@
+{
+  "id": "webly",
+  "name": "Webly",
+  "url": "https://webly.ai/",
+  "summary": "Web hosting for AI agents: Claude, Cursor, Codex and others publish a site to a live webly.site link through MCP. The Free plan has 25 sites and 1 GB storage, no card needed.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Sites (Free)",
+      "value": "25 sites",
+      "quote": "25 sites",
+      "source": "https://webly.ai/pricing",
+      "n": {
+        "amount": 25,
+        "unit": "sites",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "1 GB",
+      "quote": "1 GB storage",
+      "source": "https://webly.ai/pricing",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Free plan price",
+      "value": "$0 forever",
+      "quote": "$0 forever",
+      "source": "https://webly.ai/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Site address (Free)",
+      "value": "Custom address on webly.site",
+      "quote": "Custom webly.site address",
+      "source": "https://webly.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$5 a month: unlimited sites, 50 GB, 5 custom domains",
+      "quote": "Your sites, on your domain. $5",
+      "source": "https://webly.ai/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 5,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://webly.ai/",
+    "docs_url": "https://docs.webly.ai/"
+  },
+  "sources": [
+    {
+      "url": "https://webly.ai/pricing",
+      "title": "Webly pricing"
+    },
+    {
+      "url": "https://docs.webly.ai/anonymous",
+      "title": "Webly docs: without an account"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://webly.ai/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16",
+  "next_plan": "Hobby plan"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "google-gemini",
+  "name": "Google Gemini API",
+  "category": "llm-apis",
+  "url": "https://aistudio.google.com/",
+  "summary": "Free tier with free input and output tokens on many Gemini models; per-model rate limits are shown in AI Studio.",
+  "free_type": "free-tier",
+  "models": [
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "limits": [
+    {
+      "what": "Free tier price, input (gemini-3.6-flash)",
+      "value": "Free of charge",
+      "quote": "Input price Free of charge",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Per-model free rate limits",
+      "value": "Shown per project in AI Studio, not on the public page",
+      "quote": "View your active rate limits in AI Studio",
+      "source": "https://aistudio.google.com/docs/rate-limits"
+    },
+    {
+      "what": "Data use on the free tier",
+      "value": "Content used to improve Google's products",
+      "quote": "Content used to improve our products",
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "what": "Search grounding (Gemini 2.5 Flash-Lite, Free tier)",
+      "value": "Up to 500 requests a day, shared with Flash",
+      "quote": "Free of charge, up to 500 RPD (limit shared with Flash RPD)",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Limits apply per project",
+      "value": "Per project, not per API key",
+      "quote": "Rate limits are applied per project, not per API key.",
+      "source": "https://aistudio.google.com/docs/rate-limits",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Preview and experimental models",
+      "value": "More restricted limits",
+      "quote": "Rate limits are more restricted for experimental and preview models.",
+      "source": "https://aistudio.google.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "At the limit",
+      "value": "Exceeding any limit returns a rate limit error",
+      "quote": "exceeding any of them will trigger a rate limit error.",
+      "source": "https://aistudio.google.com/docs/rate-limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Tier 1 (paid)",
+      "value": "Set up billing and add at least $5 to your Prepay balance",
+      "quote": "and add at least $5 to your Prepay balance",
+      "source": "https://aistudio.google.com/docs/rate-limits",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Free tier needs an active Google Cloud project or free trial; some projects need verification (rate-limits page)."
+  },
+  "regions": {
+    "restricted": {
+      "value": true,
+      "quote": "The Gemini API and Google AI Studio are available in the following countries and territories",
+      "source": "https://aistudio.google.com/docs/available-regions"
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://aistudio.google.com/apikey",
+    "docs_url": "https://aistudio.google.com/docs/openai",
+    "key_env": "GEMINI_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://generativelanguage.googleapis.com/v1beta/openai/\",\n    api_key=os.environ[\"GEMINI_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"gemini-3.6-flash\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "base_url_source": "https://aistudio.google.com/docs/openai",
+    "label": "Python, OpenAI-compatible"
+  },
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/pricing",
+      "title": "Gemini Developer API pricing"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/rate-limits",
+      "title": "Rate limits"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/available-regions",
+      "title": "Available regions"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "github-student-pack",
+  "name": "GitHub Student Developer Pack",
+  "url": "https://education.github.com/pack",
+  "summary": "GitHub's bundle of free offers for verified students: GitHub Pro, Copilot Student, Codespaces, Azure credit, free domains and dozens of partner tools.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "GitHub Pro",
+      "value": "Free while you're a student",
+      "quote": "Free GitHub Pro while you are a student.",
+      "source": "https://education.github.com/pack"
+    },
+    {
+      "what": "Azure offer",
+      "value": "25+ services plus $100 credit (students 18+)",
+      "quote": "Free access to 25+ Microsoft Azure cloud services plus $100 in Azure credit",
+      "source": "https://education.github.com/pack",
+      "n": {
+        "amount": 100,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "GitHub Pro: Actions minutes per month",
+      "value": "3K Actions minutes a month",
+      "quote": "3K Actions minutes and 180 Codespaces hours per month",
+      "source": "https://education.github.com/students",
+      "kind": "limit",
+      "n": {
+        "amount": 3000,
+        "unit": "build_minutes",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "GitHub Pro: packages and Codespaces storage",
+      "value": "2 GB Packages storage and 20 GB Codespaces storage",
+      "quote": "2 GB Packages storage and 20 GB Codespaces storage",
+      "source": "https://education.github.com/students",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Revalidate after two years",
+      "value": "Student status must be revalidated after 2 years",
+      "quote": "Student validation lasts for 2 years, after which you will need to revalidate your student status",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/github-terms-and-conditions-for-the-student-developer-pack",
+      "kind": "watch"
+    },
+    {
+      "what": "Offers used once",
+      "value": "Offers may not be redeemed multiple times",
+      "quote": "Offers may not be redeemed multiple times",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/github-terms-and-conditions-for-the-student-developer-pack",
+      "kind": "watch"
+    },
+    {
+      "what": "Who can't join",
+      "value": "Teachers, staff and other educators are not eligible for the Pack",
+      "quote": "Teachers, researchers, faculty, staff, and other educational users can get free and discounted access to GitHub, but are not eligible for the Pack",
+      "source": "https://education.github.com/pack/join",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://education.github.com/students",
+      "title": "GitHub Student Developer Pack docs"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/github-terms-and-conditions-for-the-student-developer-pack",
+      "title": "GitHub Student Developer Pack docs"
+    },
+    {
+      "url": "https://education.github.com/pack/join",
+      "title": "GitHub Student Developer Pack docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

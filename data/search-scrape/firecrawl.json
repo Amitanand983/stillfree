@@ -1,0 +1,159 @@
+{
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "url": "https://www.firecrawl.dev/",
+  "summary": "Scrape, crawl and search API. Free plan with 1,000 credits every month, no card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free credits",
+      "value": "1,000 credits a month",
+      "quote": "Free tier 1,000 credits every month, refreshed monthly, no credit card required",
+      "source": "https://www.firecrawl.dev/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Free plan size",
+      "value": "About 500 searches or 1,000 pages scraped",
+      "quote": "500 searches or 1,000 pages scraped 2 concurrent requests Low rate limits",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Concurrent browsers (Free)",
+      "value": "2 at a time",
+      "quote": "Free 2 50,000",
+      "source": "https://docs.firecrawl.dev/rate-limits",
+      "kind": "limit",
+      "quote_context": "Concurrency table, Free row. Columns: Plan, Concurrent Browsers, Max Queued Jobs"
+    },
+    {
+      "what": "Requests per minute (Free)",
+      "value": "10 a minute for scrape, map and search; 2 a minute for crawl and agent",
+      "quote": "Free 10 10 2 10 2 500 500",
+      "source": "https://docs.firecrawl.dev/rate-limits",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Rate limits table, Free row. Columns: Plan, /scrape, /map, /crawl, /search, /agent, /crawl/status, /agent/status"
+    },
+    {
+      "what": "Credit costs",
+      "value": "1 credit per scraped or crawled page and per Map call; Search is 2 credits per 10 results",
+      "quote": "1 credit = 1 page on a basic scrape or crawl, and 1 credit per Map call. Search costs 2 credits per 10 results",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Agent (free runs)",
+      "value": "5 daily runs free",
+      "quote": "Agent 5 daily runs free.",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Research and Government indexes",
+      "value": "Free; 1,000 calls per index per day",
+      "quote": "Free / Hobby / Standard 1,000",
+      "source": "https://docs.firecrawl.dev/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "day"
+      }
+    },
+    {
+      "what": "No API key",
+      "value": "Search, Scrape and Parse work without a key, capped per IP address per day",
+      "quote": "Keyless usage is free and capped per IP address per day",
+      "source": "https://docs.firecrawl.dev/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Over a limit",
+      "value": "Requests return 429; queued jobs wait for a free browser",
+      "quote": "exceeding either returns a 429 response.",
+      "source": "https://docs.firecrawl.dev/rate-limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "No top-up on Free",
+      "value": "Pay-as-you-go credit top-ups are for paid plans only",
+      "quote": "Keep accessing web data with search and scrape when your credits run out. We add credits in 5 USD increments, up to a monthly limit you set. Paid plans only.",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "No rollover",
+      "value": "Free plan credits do not carry into the next period",
+      "quote": "Unused credits carry into the next period. Not available Not available Not available Not available One month Custom",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Error pages cost a credit",
+      "value": "A page that returns 403 or 404 still costs 1 credit",
+      "quote": "A page that responds with an error status such as 403 or 404 is still returned to you and costs 1 credit.",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$19 a month, or $16 a month billed annually",
+      "quote": "Hobby: $19/month billed monthly, or $16/month billed annually, for 5,000 credits per month",
+      "source": "https://www.firecrawl.dev/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 19,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "$16 a month billed yearly"
+      }
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No cost, no card, no hassle",
+      "source": "https://www.firecrawl.dev/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://www.firecrawl.dev/app/api-keys",
+    "docs_url": "https://docs.firecrawl.dev/introduction",
+    "key_env": "FIRECRAWL_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Fetch a page as markdown.\ncurl -s -X POST https://api.firecrawl.dev/v2/scrape \\\n  -H \"Authorization: Bearer $FIRECRAWL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://stillfree.dev\", \"formats\": [\"markdown\"]}'",
+    "base_url_quote": "https://api.firecrawl.dev/v2/scrape",
+    "base_url_source": "https://docs.firecrawl.dev/introduction"
+  },
+  "next_plan": "Hobby plan",
+  "sources": [
+    {
+      "url": "https://www.firecrawl.dev/pricing",
+      "title": "Firecrawl pricing"
+    },
+    {
+      "url": "https://docs.firecrawl.dev/rate-limits",
+      "title": "Firecrawl docs"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

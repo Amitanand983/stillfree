@@ -1,0 +1,196 @@
+{
+  "id": "groq",
+  "name": "Groq",
+  "category": "llm-apis",
+  "url": "https://console.groq.com/",
+  "summary": "Free plan with per-model rate limits, e.g. openai/gpt-oss-120b at 30 requests/min and 1K requests/day.",
+  "free_type": "free-tier",
+  "models": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b"
+  ],
+  "limits": [
+    {
+      "what": "Requests per minute (openai/gpt-oss-120b, Free plan)",
+      "value": "30",
+      "quote": "openai/gpt-oss-120b 30 1K 8K 200K",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "n": {
+        "amount": 30,
+        "unit": "requests",
+        "per": "minute"
+      },
+      "highlight": 3,
+      "quote_context": "Free Plan Limits table. Columns: MODEL ID, RPM, RPD, TPM, TPD, ASH, ASD"
+    },
+    {
+      "what": "Requests per day (openai/gpt-oss-120b, Free plan)",
+      "value": "1K",
+      "quote": "openai/gpt-oss-120b 30 1K 8K 200K",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "day"
+      },
+      "highlight": 1,
+      "quote_context": "Free Plan Limits table. Columns: MODEL ID, RPM, RPD, TPM, TPD, ASH, ASD"
+    },
+    {
+      "what": "Tokens per minute (openai/gpt-oss-120b, Free plan)",
+      "value": "8K",
+      "quote": "openai/gpt-oss-120b 30 1K 8K 200K",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "n": {
+        "amount": 8000,
+        "unit": "tokens",
+        "per": "minute"
+      },
+      "quote_context": "Free Plan Limits table. Columns: MODEL ID, RPM, RPD, TPM, TPD, ASH, ASD"
+    },
+    {
+      "what": "Tokens per day (openai/gpt-oss-120b, Free plan)",
+      "value": "200K",
+      "quote": "openai/gpt-oss-120b 30 1K 8K 200K",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "n": {
+        "amount": 200000,
+        "unit": "tokens",
+        "per": "day"
+      },
+      "highlight": 2,
+      "quote_context": "Free Plan Limits table. Columns: MODEL ID, RPM, RPD, TPM, TPD, ASH, ASD"
+    },
+    {
+      "what": "Cached tokens",
+      "value": "Do not count toward rate limits",
+      "quote": "Cached tokens do not count towards your rate limits.",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Limits apply per organization",
+      "value": "Shared across the org, not per user",
+      "quote": "Rate limits apply at the organization level, not individual users.",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Which limit triggers",
+      "value": "Whichever threshold is reached first",
+      "quote": "You can hit any limit type depending on which threshold you reach first.",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "At the limit",
+      "value": "Requests return 429 Too Many Requests",
+      "quote": "When you exceed rate limits, our API returns a 429 Too Many Requests HTTP status code.",
+      "source": "https://console.groq.com/docs/rate-limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Developer plan",
+      "value": "Pay as you go; no immediate charge on upgrade, billed at month-end or at spend thresholds",
+      "quote": "When you upgrade, there's no immediate charge - you'll be billed for tokens at month-end or when you reach progressive billing thresholds",
+      "source": "https://console.groq.com/docs/billing-faqs",
+      "kind": "paid"
+    },
+    {
+      "what": "Developer plan unlocks",
+      "value": "Higher token limits, Flex and Batch processing, chat support, spend limits",
+      "quote": "Higher Token Limits: Significantly increased rate limits for production workloads",
+      "source": "https://console.groq.com/docs/billing-faqs",
+      "kind": "paid"
+    },
+    {
+      "what": "Card needed to upgrade",
+      "value": "Payment method required for Developer tier",
+      "quote": "To upgrade from the Free tier to the Developer tier, you'll need to provide a valid payment method (credit card, US bank account, or SEPA debit account).",
+      "source": "https://console.groq.com/docs/billing-faqs",
+      "kind": "watch"
+    },
+    {
+      "what": "No spend limits on Free",
+      "value": "Spend limits are for paid plans only",
+      "quote": "Spending limits are only available on paid plans, not free tier accounts.",
+      "source": "https://console.groq.com/docs/spend-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Paid price, openai/gpt-oss-120b",
+      "value": "$0.33 per 1M input tokens, $0.71 per 1M output tokens",
+      "quote": "openai/gpt-oss-120b 500 $0.33 input$0.71 output",
+      "source": "https://console.groq.com/docs/models",
+      "kind": "paid",
+      "quote_context": "Production models table. Columns: MODEL ID, SPEED (T/SEC), PRICE PER 1M TOKENS",
+      "price": {
+        "amount": 0.33,
+        "amount_max": 0.71,
+        "currency": "USD",
+        "per": 1000000,
+        "unit": "tokens",
+        "note": "input to output"
+      }
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Free plan table is the default tab on the rate-limits page (rendered by JavaScript; checked in a browser)."
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://console.groq.com/keys",
+    "docs_url": "https://console.groq.com/docs/openai",
+    "key_env": "GROQ_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.groq.com/openai/v1\",\n    api_key=os.environ[\"GROQ_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"openai/gpt-oss-120b\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "change the base_url to https://api.groq.com/openai/v1",
+    "base_url_source": "https://console.groq.com/docs/openai",
+    "label": "Python, OpenAI-compatible"
+  },
+  "worth": [
+    {
+      "free": "Tokens per day (openai/gpt-oss-120b, Free plan)",
+      "price": "Paid price, openai/gpt-oss-120b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://console.groq.com/docs/rate-limits",
+      "title": "Rate limits"
+    },
+    {
+      "url": "https://console.groq.com/docs/openai",
+      "title": "OpenAI compatibility"
+    },
+    {
+      "url": "https://console.groq.com/docs/billing-faqs",
+      "title": "Groq docs"
+    },
+    {
+      "url": "https://console.groq.com/docs/spend-limits",
+      "title": "Groq docs"
+    },
+    {
+      "url": "https://console.groq.com/docs/models",
+      "title": "Supported models"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-13"
+}

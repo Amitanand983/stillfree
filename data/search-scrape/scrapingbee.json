@@ -1,0 +1,86 @@
+{
+  "id": "scrapingbee",
+  "name": "ScrapingBee",
+  "url": "https://www.scrapingbee.com/",
+  "summary": "Web scraping API. Try it with 1,000 free API credits, no card. There is no ongoing free plan.",
+  "free_type": "trial",
+  "limits": [
+    {
+      "what": "Trial credits",
+      "value": "1,000 API credits",
+      "quote": "Get access to 1,000 free scraper API credits, no credit card required",
+      "source": "https://www.scrapingbee.com/pricing/",
+      "highlight": 1
+    },
+    {
+      "what": "JavaScript rendering costs 5 credits",
+      "value": "Basic request 1 credit; JS rendering (the default) 5, premium and stealth proxies more",
+      "quote": "A basic request costs 1 credit, and a JavaScript-rendered request (the default) costs 5 credits.",
+      "source": "https://scrapingbee.com/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Only successful requests are charged",
+      "value": "Failed requests are free; 200, 404 and 410 count as successful",
+      "quote": "ScrapingBee only charges for successful requests, meaning those returning a 200, 404, or 410 status code.",
+      "source": "https://scrapingbee.com/faq",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$19 a month (75,000 credits, 25 concurrent requests)",
+      "quote": "Hobby $19/mo API Credits: 75,000",
+      "source": "https://www.scrapingbee.com/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Freelance plan",
+      "value": "$49 a month (250,000 credits, 50 concurrent requests)",
+      "quote": "Freelance $49/mo API Credits: 250,000",
+      "source": "https://www.scrapingbee.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Get access to 1,000 free scraper API credits, no credit card required",
+      "source": "https://www.scrapingbee.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://dashboard.scrapingbee.com/account/register",
+    "docs_url": "https://www.scrapingbee.com/documentation/",
+    "key_env": "SCRAPINGBEE_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl \"https://app.scrapingbee.com/api/v1?url=https://stillfree.dev\" \\\n  -H \"Authorization: Bearer $SCRAPINGBEE_API_KEY\"",
+    "base_url_quote": "https://app.scrapingbee.com/api/v1",
+    "base_url_source": "https://www.scrapingbee.com/documentation/"
+  },
+  "sources": [
+    {
+      "url": "https://www.scrapingbee.com/pricing/",
+      "title": "ScrapingBee pricing"
+    },
+    {
+      "url": "https://scrapingbee.com/faq",
+      "title": "ScrapingBee docs"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

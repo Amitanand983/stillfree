@@ -1,0 +1,189 @@
+{
+  "id": "appwrite",
+  "name": "Appwrite",
+  "category": "databases",
+  "url": "https://appwrite.io/",
+  "summary": "Open-source backend (auth, databases, storage, functions, hosting). Free plan: 2 projects, 75K monthly active users, 2 GB storage; projects pause after a week idle.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Projects (Free)",
+      "value": "2",
+      "quote": "2 projects",
+      "source": "https://appwrite.io/pricing",
+      "n": {
+        "amount": 2,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Users (Free)",
+      "value": "75K monthly active users",
+      "quote": "75K monthly active users",
+      "source": "https://appwrite.io/pricing",
+      "n": {
+        "amount": 75000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "2 GB",
+      "quote": "2GB storage",
+      "source": "https://appwrite.io/pricing",
+      "n": {
+        "amount": 2,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Inactivity",
+      "value": "Projects pause after 1 week",
+      "quote": "Projects pause after 1 week of inactivity",
+      "source": "https://appwrite.io/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Bandwidth (Free)",
+      "value": "5 GB a month",
+      "quote": "API bandwidth | 5GB / month | 80GB / month",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "limit",
+      "n": {
+        "amount": 5,
+        "unit": "gb_transfer",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Function executions (Free)",
+      "value": "750K a month",
+      "quote": "Executions | 750K / month | 1.5M / month",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Executions’. Columns: Feature, Free, Start, Pro, Enterprise (Free is first)"
+    },
+    {
+      "what": "Database reads (Free)",
+      "value": "500K a month",
+      "quote": "Reads | 500K / month | 1000K / month",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Reads’. Columns: Feature, Free, Start, Pro, Enterprise (Free is first)"
+    },
+    {
+      "what": "Database writes (Free)",
+      "value": "250K a month",
+      "quote": "Writes | 250K / month | 500K / month",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Writes’. Columns: Feature, Free, Start, Pro, Enterprise (Free is first)"
+    },
+    {
+      "what": "Realtime messages (Free)",
+      "value": "2M a month",
+      "quote": "Free plan includes 2M messages/month",
+      "source": "https://appwrite.io/changelog/entry/2026-03-19",
+      "kind": "limit"
+    },
+    {
+      "what": "Realtime connections (Free)",
+      "value": "250 at once",
+      "quote": "Concurrent connections: Free 250",
+      "source": "https://appwrite.io/changelog/entry/2026-03-19",
+      "kind": "limit"
+    },
+    {
+      "what": "File size limit (Free)",
+      "value": "50 MB",
+      "quote": "File size limit | 50MB | 1GB",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘File size limit’. Columns: Feature, Free, Start, Pro, Enterprise (Free is first)"
+    },
+    {
+      "what": "Organization members (Free)",
+      "value": "1",
+      "quote": "Organization members | 1 | 3 | Unlimited",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Organization members’. Columns: Feature, Free, Start, Pro, Enterprise (Free is first)"
+    },
+    {
+      "what": "At the limit (Free)",
+      "value": "API access is denied until you upgrade the plan; you cannot buy extra resources on Free",
+      "quote": "If the organization uses a Free plan or a budget cap is reached, API access will be denied until your organization's plan is upgraded or your budget cap is increased.",
+      "source": "https://appwrite.io/docs/advanced/billing/free",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Start plan",
+      "value": "From $10 a month",
+      "quote": "Start: From $10/month",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "paid",
+      "price": {
+        "amount": 10,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Pro plan",
+      "value": "From $25 a month",
+      "quote": "Pro: From $25/month",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "paid"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "1 hour",
+      "quote": "Logs retention | 1 hour | 7 days",
+      "source": "https://appwrite.io/pricing.md",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Appwrite's plan cards render with JavaScript; checked in a browser."
+  },
+  "next_plan": "Start plan",
+  "sources": [
+    {
+      "url": "https://appwrite.io/pricing",
+      "title": "Appwrite pricing"
+    },
+    {
+      "url": "https://appwrite.io/pricing.md",
+      "title": "Appwrite pricing"
+    },
+    {
+      "url": "https://appwrite.io/changelog/entry/2026-03-19",
+      "title": "Appwrite docs"
+    },
+    {
+      "url": "https://appwrite.io/docs/advanced/billing/free",
+      "title": "Appwrite docs"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-08"
+}

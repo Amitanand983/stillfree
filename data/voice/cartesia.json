@@ -1,0 +1,130 @@
+{
+  "id": "cartesia",
+  "name": "Cartesia",
+  "url": "https://cartesia.ai/",
+  "summary": "Free plan with 20,000 credits a month for text to speech and speech to text, plus $1 for voice agents. Not for commercial use.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly credits (Free)",
+      "value": "20,000 credits a month, plus $1 for voice agents",
+      "quote": "The Free plan includes 20,000 credits a month for text to speech and speech to text, plus $1 for voice agents",
+      "source": "https://www.cartesia.ai/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Commercial use",
+      "value": "Needs a paid plan (from $5 a month)",
+      "quote": "Commercial use needs a paid plan, from $5 a month",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Text to speech concurrent requests (Free)",
+      "value": "2",
+      "quote": "Free 2 8",
+      "source": "https://docs.cartesia.ai/use-the-api/concurrency-limits-and-timeouts",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Concurrency table, Free row. Columns: Plan, TTS Concurrent Requests, STT Concurrent Requests"
+    },
+    {
+      "what": "At the concurrency limit (Free)",
+      "value": "Requests fail with 429 immediately, no queue",
+      "quote": "Free plans return a 429 Too Many Requests error immediately.",
+      "source": "https://docs.cartesia.ai/use-the-api/concurrency-limits-and-timeouts",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Voice agent minutes (Free)",
+      "value": "About 33 minutes at $0.03 a minute",
+      "quote": "Free: 33 minutes",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Credit cost, text to speech",
+      "value": "1 credit per character",
+      "quote": "Sonic text-to-speech: 1 credit per character, about 750 to 800 credits per minute of audio.",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Credit cost, speech to text",
+      "value": "3 credits per second of audio",
+      "quote": "Ink speech-to-text: 3 credits per second of audio",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Voice agent overages",
+      "value": "Not available on Free",
+      "quote": "Overages aren't available on the Free plan.",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$5 a month for 100K credits and a commercial use license",
+      "quote": "Pro $5 /mo Select Pro 100K credits / month $5 prepaid agents / month",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 5,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Startup plan",
+      "value": "$49 a month for 1.25M credits",
+      "quote": "Startup $49 /mo Select Startup 1.25M credits / month $49 prepaid agents / month",
+      "source": "https://www.cartesia.ai/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Idle WebSockets",
+      "value": "TTS sockets close after 5 minutes idle; STT after 3 minutes",
+      "quote": "We close idle TTS WebSocket connections after 5 minutes.",
+      "source": "https://docs.cartesia.ai/use-the-api/concurrency-limits-and-timeouts",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://play.cartesia.ai/keys",
+    "docs_url": "https://docs.cartesia.ai/api-reference/tts/bytes",
+    "key_env": "CARTESIA_API_KEY"
+  },
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://www.cartesia.ai/pricing",
+      "title": "Cartesia pricing"
+    },
+    {
+      "url": "https://docs.cartesia.ai/use-the-api/concurrency-limits-and-timeouts",
+      "title": "Cartesia docs"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

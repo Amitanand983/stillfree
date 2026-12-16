@@ -1,0 +1,45 @@
+{
+  "id": "better-auth",
+  "name": "Better Auth",
+  "url": "https://better-auth.com/",
+  "summary": "Open-source, framework-agnostic authentication framework for TypeScript. MIT licence.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "MIT",
+      "quote": "Better Auth is a free and open source project licensed under the",
+      "source": "https://raw.githubusercontent.com/better-auth/better-auth/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "What it is",
+      "value": "Framework-agnostic authentication and authorization framework for TypeScript",
+      "quote": "Better Auth is a framework-agnostic authentication (and authorization) framework for TypeScript.",
+      "source": "https://raw.githubusercontent.com/better-auth/better-auth/main/README.md",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/better-auth/better-auth/main/README.md",
+      "title": "Better Auth README"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

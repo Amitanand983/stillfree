@@ -1,0 +1,149 @@
+{
+  "id": "cloudflare-pages",
+  "name": "Cloudflare Pages",
+  "url": "https://pages.cloudflare.com/",
+  "summary": "Static sites and full-stack apps on Cloudflare's network. Free plan with 500 builds a month and up to 20,000 files per site.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Files per site (Free)",
+      "value": "Up to 20,000",
+      "quote": "Cloudflare Pages sites can contain up to 20,000 files on the Free plan",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "n": {
+        "amount": 20000,
+        "unit": "files",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Builds (Free)",
+      "value": "500 a month",
+      "quote": "Builds per month 500",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "n": {
+        "amount": 500,
+        "unit": "builds",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Concurrent builds (Free)",
+      "value": "1 build at a time",
+      "quote": "Builds 1 build at a time",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Build timeout",
+      "value": "Builds time out after 20 minutes",
+      "quote": "Builds time out after 20 minutes.",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "limit",
+      "n": {
+        "amount": 20,
+        "unit": "build_minutes",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Custom domains per project (Free)",
+      "value": "100 per project",
+      "quote": "100 250 500 5001",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "limit",
+      "quote_context": "Custom domains table. Columns: Free, Pro, Business, Enterprise (Free is first; the last “1” is a footnote mark)"
+    },
+    {
+      "what": "Projects per account",
+      "value": "100 projects, not routinely increased",
+      "quote": "Cloudflare Pages has a limit of 100 projects2 per account. This limit is not routinely increased.",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Deployment retention",
+      "value": "30 days, except the 100 most recent and your current production deployment",
+      "quote": "Deployment retention 30 days",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Largest single file",
+      "value": "25 MiB",
+      "quote": "The maximum file size for a single Cloudflare Pages site asset is 25 MiB.",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Seats and bandwidth",
+      "value": "Unlimited seats and bandwidth advertised; project and Functions limits still apply",
+      "quote": "All plans come with unlimited sites, seats, requests, and bandwidth.",
+      "source": "https://pages.cloudflare.com/",
+      "kind": "limit",
+      "n": { "unlimited": true, "unit": "gb_transfer", "per": "cap" }
+    },
+    {
+      "what": "Static asset requests",
+      "value": "Free and unlimited on free and paid plans",
+      "quote": "On both free and paid plans, requests to static assets are free and unlimited.",
+      "source": "https://developers.cloudflare.com/pages/functions/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Functions requests (Free)",
+      "value": "Count toward the Workers Free quota of 100,000 requests a day, resetting at midnight UTC",
+      "quote": "The free plan daily request limit resets at midnight UTC.",
+      "source": "https://developers.cloudflare.com/pages/functions/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 100000,
+        "unit": "requests",
+        "per": "day"
+      }
+    },
+    {
+      "what": "New projects in first 48 hours",
+      "value": "New accounts may be temporarily blocked from creating new projects for 48 hours",
+      "quote": "Cloudflare limits the number of new Pages projects you can create within your first 48 hours of using the service.",
+      "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/pages/platform/limits/",
+      "title": "Cloudflare Pages limits"
+    },
+    {
+      "url": "https://pages.cloudflare.com/",
+      "title": "Cloudflare Pages docs"
+    },
+    {
+      "url": "https://developers.cloudflare.com/pages/functions/pricing/",
+      "title": "Cloudflare Pages pricing"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start building for free — no credit card required.",
+      "source": "https://pages.cloudflare.com/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

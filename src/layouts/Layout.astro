@@ -1,0 +1,142 @@
+---
+import '../styles/global.css';
+import '../styles/theme.css';
+import themeInit from '../scripts/theme-init.js?raw';
+import Nav from '../components/Nav.astro';
+import CommandK from '../components/CommandK.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { REPO, OPEN_SOURCE } from '../lib/data';
+
+// jsonld: structured data for search engines. noindex: keep a page out of search (the 404).
+// footer: the homepage draws its own footer (the globe), so it turns this one off.
+interface Props { title?: string; description?: string; image?: string; imageAlt?: string; jsonld?: object; noindex?: boolean; footer?: boolean }
+const {
+  title = 'stillfree.dev: free developer tools, checked against the source',
+  description = 'Free tiers for developers. Every limit is quoted from the provider’s own page, with the date we checked it.',
+  image = '/og/index.png',
+  imageAlt,
+  jsonld,
+  noindex = false,
+  footer = true,
+} = Astro.props;
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline set:html={themeInit}></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- www → stillfree.dev, same path. Done here because www is "DNS only" (Cloudflare redirect rules need the
+         proxy, and the proxy route is slow from some Indian ISPs); a Pages Function on every request would spend
+         the free quota. Runs before anything draws; the canonical link below tells search engines the same. -->
+    <script is:inline>if (location.hostname === 'www.stillfree.dev') location.replace('https://stillfree.dev' + location.pathname + location.search + location.hash);</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    {imageUrl && <meta property="og:image:type" content="image/png" />}
+    {imageUrl && <meta property="og:image:alt" content={imageAlt ?? title} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@stillfreedev" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {imageUrl && <meta name="twitter:image:alt" content={imageAlt ?? title} />}
+    {!noindex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    <link rel="alternate" type="application/rss+xml" title="stillfree.dev: what changed" href="/changes.xml" />
+    <meta property="og:site_name" content="stillfree.dev" />
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen antialiased">
+    <Nav />
+    <slot />
+    {footer && <SiteFooter />}
+    <CommandK />
+    {OPEN_SOURCE && <script define:vars={{ REPO }}>
+      // While the GitHub repo is private, its links 404 for visitors. Ask GitHub once per visit
+      // (public API, no key); if it is private, turn those links into a short note. When the repo
+      // goes public the links simply work again, with no redeploy. Any error: leave links alone.
+      (async () => {
+        const key = 'sf-repo-private';
+        let priv = sessionStorage.getItem(key);
+        if (priv === null) {
+          try {
+            const r = await fetch('https://api.github.com/repos/' + REPO.replace('https://github.com/', ''));
+            priv = r.status === 404 ? '1' : '0';
+          } catch { priv = '0'; }
+          sessionStorage.setItem(key, priv);
+        }
+        if (priv !== '1') return;
+        for (const a of document.querySelectorAll(`a[href^="${REPO}"]`)) {
+          // Keep the link's own layout (cards stay cards), just without the dead link.
+          const block = a.querySelector('p, div, h2, h3, span.block');
+          const el = document.createElement(block ? 'div' : 'span');
+          el.className = a.className.replace(/\bhover:\S+/g, '');
+          el.title = 'The GitHub repository is being prepared and opens to the public soon.';
+          el.append(...a.childNodes);
+          const soon = document.createElement('span');
+          soon.className = block ? 'mt-2 block text-xs text-muted' : 'text-muted';
+          soon.textContent = block ? 'Opens soon' : ' (opens soon)';
+          el.append(soon);
+          a.replaceWith(el);
+        }
+        document.querySelectorAll('[data-repo-private]').forEach((el) => el.removeAttribute('hidden'));
+      })();
+    </script>}
+    <script>
+      // Feeds the card glow and the category tilt: remember where the pointer (mouse or finger) is inside the card under it.
+      // --mx/--my are pixels for the glow; --px/--py are -1..1 for tilt, parallax and drift (set on the tile's wrapper, so the whole tile inherits them).
+      // Passive listeners only, nothing runs while idle, and a scroll gesture (pointercancel) lets go at once.
+      {
+        let live: HTMLElement | null = null;
+        const release = () => {
+          if (!live) return;
+          live.removeAttribute('data-live');
+          live.style.removeProperty('--mx'); live.style.removeProperty('--my');
+          const w = live.closest<HTMLElement>('[data-tilt]');
+          if (w) { w.removeAttribute('data-live'); w.style.setProperty('--px', '0'); w.style.setProperty('--py', '0'); }
+          live = null;
+        };
+        const track = (ev: PointerEvent) => {
+          if (ev.pointerType === 'mouse' && !matchMedia('(hover: hover)').matches) return;
+          const card = (ev.target as Element | null)?.closest<HTMLElement>('.glow-card') ?? null;
+          if (card !== live) release();
+          if (!card) return;
+          live = card;
+          const r = card.getBoundingClientRect();
+          card.setAttribute('data-live', '');
+          card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+          card.style.setProperty('--my', `${ev.clientY - r.top}px`);
+          const w = card.closest<HTMLElement>('[data-tilt]');
+          if (w) {
+            w.setAttribute('data-live', '');
+            w.style.setProperty('--px', (((ev.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+            w.style.setProperty('--py', (((ev.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+          }
+        };
+        document.addEventListener('pointermove', track, { passive: true });
+        document.addEventListener('pointerdown', track, { passive: true });
+        document.addEventListener('pointerup', release, { passive: true });
+        document.addEventListener('pointercancel', release, { passive: true });
+        document.documentElement.addEventListener('pointerleave', release, { passive: true });
+      }
+    </script>
+    <script>
+      import { setupTheme } from '../scripts/theme-control.js';
+      let storage: Storage | undefined;
+      try { storage = localStorage; } catch { /* Storage may be blocked. */ }
+      setupTheme(document.documentElement, document.querySelector<HTMLElement>('#theme-choice'), matchMedia('(prefers-color-scheme: dark)'), storage);
+      import { applyDates } from '../lib/relative-dates';
+      applyDates();
+    </script>
+  </body>
+</html>

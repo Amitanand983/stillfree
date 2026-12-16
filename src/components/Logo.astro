@@ -1,0 +1,12 @@
+---
+// Provider logo in a small tile; falls back to a two-letter mark when we have no logo.
+// Both are decoration next to the name, so screen readers skip them.
+import { logo, monogram } from '../lib/data';
+interface Props { id: string; name: string; class?: string; eager?: boolean }
+const { id, name, class: cls = 'size-9', eager = false } = Astro.props;
+const src = logo(id);
+---
+<span class:list={['logo-tile grid shrink-0 place-items-center overflow-hidden rounded-[28%] border border-line bg-sheet', cls]}>
+  {src ? <img src={src} alt="" class="size-[62%] object-contain" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+       : <span aria-hidden="true" class="text-xs font-semibold text-ink/80">{monogram(id, name)}</span>}
+</span>

@@ -1,0 +1,365 @@
+---
+// Shortlists as a slowly turning wall of real entries (idea from ether.dev's card cylinder).
+// Wide screens: cards on the inside of a curved wall, drag to spin, click to open.
+// Phones: the same wall, smaller, with two rows; swipe sideways to spin it. Reduced motion or no JavaScript: a still grid.
+import { SHORTLISTS } from '../lib/shortlists';
+import WallCard from './WallCard.astro';
+import Logo from './Logo.astro';
+import { headline, limitShort, categoryName, FREE_TYPE } from '../lib/data';
+const lists = Object.fromEntries(SHORTLISTS.map((l) => [l.id, l.items.map((e) => e.id)]));
+const first = SHORTLISTS[0];
+const PHONE_CARDS = 12;
+---
+<section id="picks" class="scroll-mt-6 pt-20 sm:pt-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 max-sm:gap-y-0">
+      <div>
+        <h2 class="text-3xl font-semibold tracking-tight">Shortlists</h2>
+        <p class="mt-2 max-w-[56ch] text-muted"><span class="hidden lg:inline">Drag to look around, hover for the proof, click to open.</span><span class="max-sm:hidden lg:hidden">Swipe to look around, tap a card to open it.</span><span class="sm:hidden">Tap a card to open it.</span></p>
+      </div>
+      <a href="/shortlists" class="inline-flex text-sm font-medium text-free underline underline-offset-4 max-sm:min-h-11 max-sm:items-center">See every list in full</a>
+    </div>
+    <div role="tablist" aria-label="Shortlists" class="wall-tabs mt-3 flex gap-1.5 overflow-x-auto pb-1 text-[0.8125rem] xl:flex-nowrap [scrollbar-width:none] sm:mt-6 sm:flex-wrap sm:overflow-visible max-sm:-mx-5 max-sm:px-5">
+      {SHORTLISTS.map((l, i) => (
+        <button type="button" role="tab" data-list={l.id} data-note={l.note} data-title={l.title} aria-selected={i === 0 ? 'true' : 'false'} aria-controls="wall"
+          class="tap btn-glass inline-flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pr-2.5 pl-1.5 whitespace-nowrap max-sm:pl-3.5 max-sm:min-h-11 max-sm:px-4 aria-selected:border-ink aria-selected:bg-ink aria-selected:text-sheet">
+          <span class="wt-stack max-sm:hidden" aria-hidden="true">{l.items.slice(0, 3).map((e) => <Logo id={e.id} name={e.name} class="size-5" />)}</span>
+          {l.title} <span class="ml-1 opacity-60">{l.items.length}</span>
+        </button>
+      ))}
+    </div>
+    <p data-wall-note class="mt-3 text-sm text-muted max-sm:mb-1">{first.note}</p>
+  </div>
+
+  <div id="wall" role="tabpanel" aria-label="Shortlist cards" class="relative mt-4">
+    <!-- Still grid: shown without JavaScript and with reduced motion. -->
+    <div data-wall-static class="mx-auto grid max-sm:hidden max-w-6xl grid-cols-[minmax(0,1fr)] gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+      {first.items.slice(0, 9).map((e) => <WallCard entry={e} />)}
+    </div>
+    <div data-wall-live hidden></div>
+    <!-- Phones: no 3D wall. A clear list of the first cards of each list, rendered with the page. -->
+    <div class="sm:hidden" data-wall-phone>
+      {SHORTLISTS.map((l, li) => (
+        <div data-phone-list={l.id} hidden={li !== 0}>
+          <div class="wp-rail" tabindex="-1">
+            {l.items.slice(0, PHONE_CARDS).map((e, i) => (
+              <div class="wp-in" style={`--i:${i}; --d:${(i * 7 % 11) / 4}`}><WallCard entry={e} /></div>
+            ))}
+          </div>
+          <a href="/shortlists" class="wp-more tap mx-5 mt-4 flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-line text-sm font-semibold text-free">
+            See all {l.items.length} in {l.title.toLowerCase()}
+            <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <a href="/shortlists" data-wall-more class="tap mx-5 mt-1 flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-line text-sm font-semibold text-free sm:hidden" hidden>
+    <span data-wall-more-text></span>
+    <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </a>
+
+  <!-- The lists' entry ids. The cards themselves load from /preview/wall/ when the section comes near. -->
+  <div data-wall-pool data-lists={JSON.stringify(lists)} hidden></div>
+</section>
+
+<style is:global>
+  .wcard { position: relative; display: flex; flex-direction: column; width: 16.25rem; height: 12.5rem; overflow: hidden; border-radius: 1.125rem; border: 1px solid color-mix(in srgb, var(--tint) 28%, var(--color-line)); background: var(--color-sheet); box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 22px 44px -24px color-mix(in srgb, var(--tint) 60%, #000); transition: box-shadow 220ms ease, border-color 220ms ease; -webkit-user-drag: none; user-select: none; }
+  .wcard-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .wcard:hover, .wcard:focus-within { border-color: color-mix(in srgb, var(--tint) 70%, var(--color-line)); box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 28px 54px -22px color-mix(in srgb, var(--tint) 80%, #000); }
+  .wcard:focus-within { outline: 2px solid var(--color-free); outline-offset: 3px; }
+  .wcard img { -webkit-user-drag: none; pointer-events: none; }
+  [data-wall-static] .wcard { width: auto; }
+
+  /* The scene: tinted glass, the logo large in the middle, a looping motif behind it and one small fact chip. */
+  .wc-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center;
+    background: linear-gradient(165deg, color-mix(in srgb, var(--tint) 28%, var(--color-sheet)) 0%, color-mix(in srgb, var(--tint) 7%, var(--color-sheet)) 80%); }
+  .wc-glow { position: absolute; width: 12rem; height: 12rem; left: 50%; top: 50%; margin: -6rem 0 0 -6rem; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--tint) 50%, transparent), transparent 66%); opacity: 0.7; animation: wc-breathe 6s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 1s); }
+  .wc-motif { position: absolute; left: 50%; top: 50%; width: 7.25rem; height: 7.25rem; margin: -3.625rem 0 0 -3.625rem; color: var(--tint); }
+  .wc-motif svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .wc-logo { position: relative; z-index: 1; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); animation: wc-bob 5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -1s); }
+  .wc-motif .m-ring { opacity: 0.55; transform-origin: 48px 48px; }
+  .wc-motif circle.m-ring { stroke-dasharray: 90 40; animation: wc-spin 14s linear infinite; }
+  .wc-motif .m-dot { fill: currentColor; stroke: none; transform-origin: 48px 48px; animation: wc-orbit 7s linear infinite; }
+  .wc-motif .m-pulse { opacity: 0; transform-origin: 48px 48px; animation: wc-ripple 4.2s ease-out infinite; }
+  .wc-motif .p2 { animation-delay: 2.1s; }
+  .wc-motif .m-arrow { opacity: 0.8; }
+  .wc-motif .m-trail { opacity: 0.45; stroke-dasharray: 5 7; animation: wc-dash 1.6s linear infinite; }
+  .wc-motif .m-coin { fill: color-mix(in srgb, var(--tint) 22%, transparent); opacity: 0.8; animation: wc-stack 3.2s ease-in-out infinite; }
+  .wc-motif .m-c2 { animation-delay: 0.18s; } .wc-motif .m-c3 { animation-delay: 0.36s; }
+  .wc-motif .m-drop { fill: currentColor; stroke: none; animation: wc-drop 3.2s ease-in infinite; }
+  .wc-stat { position: absolute; left: 0.625rem; bottom: 0.5rem; z-index: 1; display: inline-flex; align-items: baseline; gap: 0.3rem; max-width: calc(100% - 1.25rem); padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.72rem; line-height: 1.25; white-space: nowrap; overflow: hidden; background: color-mix(in srgb, var(--color-sheet) 72%, transparent); border: 1px solid color-mix(in srgb, var(--tint) 30%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .wc-stat b { font-weight: 650; color: var(--color-ink); }
+  .wc-stat span, .wc-stat i { font-style: normal; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--color-ink) 70%, transparent); }
+  /* Richer interior: dot grid, a rotating halo around the logo, drifting sparks, a sheen on hover. */
+  .wc-grid { position: absolute; inset: 0; color: var(--tint); background-image: radial-gradient(currentColor 1px, transparent 1.3px); background-size: 14px 14px; opacity: 0.22;
+    -webkit-mask-image: radial-gradient(ellipse 65% 75% at 50% 48%, #000, transparent 78%); mask-image: radial-gradient(ellipse 65% 75% at 50% 48%, #000, transparent 78%); }
+  .wc-halo { position: absolute; left: 50%; top: 50%; width: 5.6rem; height: 5.6rem; margin: -2.8rem 0 0 -2.8rem; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 25%, color-mix(in srgb, var(--tint) 85%, #fff) 50%, transparent 75%);
+    -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%, #000 68%, transparent 70%); mask: radial-gradient(circle, transparent 62%, #000 64%, #000 68%, transparent 70%);
+    animation: wc-orbit 6s linear infinite; }
+  .wc-logo { border-radius: 30%; border-color: color-mix(in srgb, var(--tint) 35%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-sheet) 55%, transparent), 0 0 0 6px color-mix(in srgb, var(--tint) 25%, transparent), 0 14px 26px -10px rgb(0 0 0 / 0.5); }
+  .wc-spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--tint); opacity: 0; animation: wc-float 5s ease-in-out infinite; }
+  .wc-spark.s1 { left: 22%; top: 70%; animation-delay: 0s; } .wc-spark.s2 { left: 78%; top: 62%; width: 4px; height: 4px; animation-delay: 1.7s; } .wc-spark.s3 { left: 64%; top: 22%; width: 3px; height: 3px; animation-delay: 3.1s; }
+  .wc-pip { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--tint); align-self: center; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 25%, transparent); }
+  .wc-stat { padding: 0.22rem 0.65rem 0.22rem 0.5rem; align-items: center; box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.4); }
+  .wc-dot { width: 0.4rem; height: 0.4rem; flex: none; border-radius: 50%; background: var(--tint); }
+  .wc-ok { color: var(--tint); background: color-mix(in srgb, var(--tint) 16%, transparent); }
+  .wc-ok svg { stroke-width: 2; }
+  .wcard::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transform: translateX(-60%);
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.16) 48%, transparent 60%); transition: transform 700ms ease, opacity 300ms ease; }
+  .wcard:hover::after { opacity: 1; transform: translateX(60%); }
+  .wcard:hover .wc-logo { animation-play-state: paused; transform: translateY(-3px) scale(1.06); }
+  .wc-logo { transition: transform 260ms var(--ease-ui, ease); }
+  @keyframes wc-float { 0% { transform: translateY(8px); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-26px); opacity: 0; } }
+  .wc-foot { position: relative; display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.875rem 0.6rem; border-top: 1px solid color-mix(in srgb, var(--tint) 20%, transparent); background: color-mix(in srgb, var(--color-sheet) 88%, transparent); }
+  .wc-chip { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 9999px; color: var(--color-free); background: color-mix(in srgb, var(--color-free) 14%, transparent); }
+  .wc-chip svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+  /* Evidence: the quote and source slide up over the scene, so nothing is claimed without it. */
+  .wc-proof { position: absolute; inset: 0 0 2.9rem; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 0.875rem 1rem 0.5rem; pointer-events: none; opacity: 0; transform: translateY(0.75rem); transition: opacity 200ms ease, transform 240ms var(--ease-ui, ease);
+    background: color-mix(in srgb, var(--color-sheet) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .wcard:hover .wc-proof, .wcard:focus-within .wc-proof { opacity: 1; transform: none; pointer-events: auto; }
+  .wc-proof .evidence { display: block; max-height: 5.6em; overflow-y: auto; scrollbar-width: thin; border-inline-start: 2px solid var(--tint); padding-inline-start: 0.6rem; font-size: 0.74rem; line-height: 1.35; color: var(--color-ink); }
+  .wcard-source { position: relative; z-index: 2; color: var(--color-free); }
+  @keyframes wc-breathe { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.12); } }
+  @keyframes wc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes wc-orbit { to { transform: rotate(360deg); } }
+  @keyframes wc-ripple { 0% { opacity: 0.7; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.55); } }
+  @keyframes wc-dash { to { stroke-dashoffset: -24; } }
+  @keyframes wc-drop { 0% { transform: translateY(-4px); opacity: 0; } 30% { opacity: 1; } 70% { transform: translateY(34px); opacity: 1; } 100% { transform: translateY(34px); opacity: 0; } }
+  @keyframes wc-spin { to { transform: rotate(360deg); } }
+  @keyframes wc-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.6; } }
+  @keyframes wc-stack { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  @media (prefers-reduced-motion: reduce) { .wc-glow, .wc-logo, .m-ring, .m-dot, .m-coin, .m-pulse, .m-trail, .m-drop, .wc-halo, .wc-spark { animation: none !important; } }
+
+  .wt-stack { display: inline-flex; }
+  .wt-stack .logo-tile { box-shadow: 0 0 0 2px var(--color-sheet); }
+  .wt-stack .logo-tile + .logo-tile { margin-left: -0.4rem; }
+  [role=tab][aria-selected=true] .wt-stack .logo-tile { box-shadow: 0 0 0 2px var(--color-ink); }
+  [role=tab] .wt-stack .logo-tile { transition: transform 220ms var(--ease-ui, ease); }
+  [role=tab]:hover .wt-stack .logo-tile, [role=tab][aria-selected=true] .wt-stack .logo-tile { transform: translateY(-2px); }
+  [role=tab]:hover .wt-stack .logo-tile:nth-child(2), [role=tab][aria-selected=true] .wt-stack .logo-tile:nth-child(2) { transition-delay: 40ms; }
+  [role=tab]:hover .wt-stack .logo-tile:nth-child(3), [role=tab][aria-selected=true] .wt-stack .logo-tile:nth-child(3) { transition-delay: 80ms; }
+
+  /* Curved wall */
+  .wall-3d { position: relative; height: 48rem; overflow: hidden; cursor: grab; touch-action: pan-y;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
+  .wall-3d.dragging { cursor: grabbing; }
+  .wall-3d.dragging .wcard { pointer-events: none; }
+  .wall-stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; perspective: 2000px; perspective-origin: 50% 45%; }
+  .wall-cyl { position: absolute; transform-style: preserve-3d; will-change: transform; }
+  .wall-col { position: absolute; left: -8.125rem; top: -6.25rem; transform-style: preserve-3d; backface-visibility: hidden; }
+
+  /* Phones: two rows of the same cards in a swipe rail; edges fade out, nothing is cut by a straight line. */
+  @media (max-width: 639px) {
+    .wall-tabs { mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.5rem), transparent); }
+    .wp-rail { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 11.25rem; gap: 0.625rem; overflow-x: auto; padding: 1rem 1.25rem 2.25rem; margin-block: -0.5rem -1rem; scroll-padding-inline: 1.25rem;
+      mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2rem), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2rem), transparent); scrollbar-width: none; }
+    .wp-rail::-webkit-scrollbar { display: none; }
+    .wp-rail .wcard { width: 11.25rem; height: 9.5rem; border-radius: 0.95rem; }
+    .wp-rail .wc-logo { width: 2.75rem; height: 2.75rem; }
+    .wp-rail .wc-halo { width: 4.1rem; height: 4.1rem; margin: -2.05rem 0 0 -2.05rem; }
+    .wp-rail .wc-motif { width: 5.25rem; height: 5.25rem; margin: -2.625rem 0 0 -2.625rem; }
+    .wp-rail .wc-glow { width: 9rem; height: 9rem; margin: -4.5rem 0 0 -4.5rem; }
+    .wp-rail .wc-stat { left: 0.4rem; bottom: 0.35rem; font-size: 0.72rem; padding: 0.15rem 0.45rem 0.15rem 0.4rem; max-width: calc(100% - 0.8rem); }
+    .wp-rail .wc-foot { padding: 0.4rem 0.6rem 0.45rem; gap: 0.3rem; }
+    .wp-rail .wc-foot .wcard-link { font-size: 0.75rem; }
+    .wp-rail .wc-foot > span:first-child > span { font-size: 0.7rem; }
+    .wp-rail .wc-chip { width: 1.15rem; height: 1.15rem; }
+    .wp-rail .wc-chip svg { width: 0.7rem; height: 0.7rem; }
+    .wp-rail .wc-ok { display: none; }
+    .wp-rail .wc-pip { width: 0.3rem; height: 0.3rem; }
+    .wp-more { -webkit-tap-highlight-color: transparent; transition: border-color 200ms, scale 150ms, background-color 200ms; }
+    .wp-more:active { border-color: var(--color-free); scale: 0.985; background-color: var(--color-free-soft); }
+    .wcard:active { scale: 0.985; }
+    .wc-proof { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-phone-list]:not([hidden]) .wp-in { animation: wp-in 480ms var(--ease-ui) both; animation-delay: calc(var(--i) * 40ms); }
+      @keyframes wp-in { from { opacity: 0; transform: translateX(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+    }
+  }
+
+  /* Tablets: two rows, scaled down (see fit()). */
+  .wall-3d.phone { height: 14rem; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
+</style>
+
+<script>
+  import { applyDates } from '../lib/relative-dates';
+  const CARD_W = 260, GAP = 26, ROW_H = 220;
+
+  const panel = document.getElementById('wall');
+  const staticGrid = panel.querySelector('[data-wall-static]');
+  const live = panel.querySelector('[data-wall-live]');
+  const pool = document.querySelector('[data-wall-pool]');
+  const lists = JSON.parse(pool.dataset.lists);
+  // The cards live outside the homepage (~200 KB of markup) and load once, when first needed.
+  const cards = new Map();
+  let poolReady = null;
+  const loadPool = () => (poolReady ??= fetch('/preview/wall/')
+    .then((r) => (r.ok ? r.text() : Promise.reject()))
+    .then((html) => {
+      const body = new DOMParser().parseFromString(html, 'text/html').body;
+      applyDates(body);
+      // Kept off the page: the wall clones what it shows.
+      for (const c of body.querySelectorAll('[data-card-id]')) cards.set(c.dataset.cardId, c);
+    })
+    .catch(() => { poolReady = null; return Promise.reject(); }));
+  const note = document.querySelector('[data-wall-note]');
+  const tabs = [...document.querySelectorAll('[role=tab][data-list]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const wideQ = matchMedia('(min-width: 1024px)');
+  const phoneQ = matchMedia('(max-width: 639px)');
+  const phonePanel = document.querySelector('[data-wall-phone]');
+  const phoneLists = [...document.querySelectorAll('[data-phone-list]')];
+  const card = (id) => cards.get(id).cloneNode(true);
+  let current = tabs[0].dataset.list;
+  let mode = '';
+  let stopLoop = () => {};
+
+  // Spread a list over n slots; each row starts further along so a card never sits above itself.
+  function fill(ids, n, shift) {
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(ids[(i + shift) % ids.length]);
+    return out;
+  }
+
+  function buildStatic(ids) {
+    staticGrid.replaceChildren(...ids.slice(0, 9).map(card));
+  }
+
+  function buildWall(ids, phone) {
+    // Phones: fewer, tighter columns, so the wall curves away sharply even on a narrow screen.
+    const COLS = phone ? 12 : 26, STEP = 360 / COLS;
+    const R = (CARD_W + GAP) / (2 * Math.sin((STEP / 2) * Math.PI / 180));
+    const ROWS = phone ? 1 : 3;
+    const wrap = document.createElement('div');
+    wrap.className = phone ? 'wall-3d phone' : 'wall-3d';
+    const stage = document.createElement('div'); stage.className = 'wall-stage';
+    const cyl = document.createElement('div'); cyl.className = 'wall-cyl';
+    stage.append(cyl); wrap.append(stage);
+    const cols = [];
+    for (let r = 0; r < ROWS; r++) {
+      const set = fill(ids, COLS, r * Math.ceil(ids.length / ROWS));
+      set.forEach((id, i) => {
+        const col = document.createElement('div');
+        col.className = 'wall-col';
+        const base = i * STEP + (r * STEP) / ROWS;
+        col.style.top = `${(r - (ROWS - 1) / 2) * ROW_H - 100}px`;
+        col.style.transform = `rotateY(${base}deg) translateZ(${-R}px)`;
+        const cd = card(id); cd.style.setProperty('--d', String((i * 7 + r * 3) % 11 / 4)); col.append(cd);
+        cols.push({ col, base });
+        cyl.append(col);
+      });
+    }
+    live.replaceChildren(wrap);
+
+    let angle = -STEP * 2, speed = 0, target = phone ? -1.5 : -2.4, velocity = 0, dragging = false, lastX = 0, moved = 0;
+    let raf = 0, last = 0, visible = false, hover = false;
+    // Wide screens: 72% to full size. Phones: about three quarters, so card text stays readable.
+    const fit = () => { stage.style.transform = `scale(${phone ? Math.min(0.8, Math.max(0.68, wrap.clientWidth / 480)) : Math.min(1, Math.max(0.72, wrap.clientWidth / 1500))})`; };
+    fit();
+
+    function frame(t) {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      if (!dragging) {
+        // Ease toward the cruising speed (slower while hovered), and let a fling settle.
+        const want = hover ? 0 : target;
+        speed += (want - speed) * Math.min(1, dt * 2.5);
+        velocity *= Math.pow(0.04, dt);
+        angle += (speed + velocity) * dt;
+      }
+      cyl.style.transform = `translateZ(${R}px) rotateY(${angle}deg)`;
+      for (const c of cols) {
+        const a = ((((c.base + angle) % 360) + 540) % 360) - 180;
+        const show = Math.abs(a) < 72;
+        if (c.shown !== show) { c.col.style.visibility = show ? 'visible' : 'hidden'; c.shown = show; }
+      }
+      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    }
+    const start = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } };
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; start(); });
+    io.observe(wrap);
+    const onVis = () => start();
+    document.addEventListener('visibilitychange', onVis);
+    addEventListener('resize', fit);
+
+    const degPerPx = STEP / (CARD_W + GAP);
+    wrap.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') hover = true; });
+    wrap.addEventListener('pointerleave', () => (hover = false));
+    wrap.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0) return;
+      dragging = true; moved = 0; lastX = ev.clientX; velocity = 0;
+    });
+    addEventListener('pointermove', (ev) => {
+      if (!dragging) return;
+      const dx = ev.clientX - lastX; lastX = ev.clientX; moved += Math.abs(dx);
+      if (moved > 5) wrap.classList.add('dragging');
+      angle -= dx * degPerPx;
+      velocity = Math.max(-90, Math.min(90, -dx * degPerPx * 60));
+      start();
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      requestAnimationFrame(() => wrap.classList.remove('dragging'));
+    };
+    addEventListener('pointerup', end);
+    // On touch screens a vertical swipe scrolls the page and cancels the drag.
+    addEventListener('pointercancel', end);
+    // A drag shouldn't count as a click on the card under the pointer.
+    wrap.addEventListener('click', (ev) => { if (moved > 5) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+    // Tabbing to a card turns the wall so the card faces you.
+    wrap.addEventListener('focusin', (ev) => {
+      const c = cols.find((x) => x.col.contains(ev.target));
+      if (c) { angle = -c.base; velocity = 0; hover = true; start(); }
+    });
+    wrap.addEventListener('focusout', () => (hover = false));
+
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('resize', fit); document.removeEventListener('visibilitychange', onVis); };
+  }
+
+  async function render(fade) {
+    const ids = lists[current];
+    try { await loadPool(); } catch { return; }
+    if (ids !== lists[current]) return;
+    const want = calm.matches ? 'static' : wideQ.matches ? 'wall' : 'phone';
+    stopLoop();
+    mode = want;
+    // Phones with reduced motion keep the server-rendered swipe rail; otherwise they get the curved wall too.
+    const rail = phoneQ.matches && want === 'static';
+    phonePanel.hidden = !rail && phoneQ.matches;
+    const more = document.querySelector('[data-wall-more]');
+    const cur = tabs.find((x) => x.dataset.list === current);
+    more.hidden = rail || !phoneQ.matches;
+    more.querySelector('[data-wall-more-text]').textContent = `See all ${lists[current].length} in ${cur.dataset.title.toLowerCase()}`;
+    if (rail) { staticGrid.hidden = true; live.hidden = true; return; }
+    staticGrid.hidden = want !== 'static';
+    live.hidden = want === 'static';
+    if (want === 'static') { buildStatic(ids); stopLoop = () => {}; }
+    else stopLoop = buildWall(ids, want === 'phone');
+    if (fade && !calm.matches) (want === 'static' ? staticGrid : live).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    current = t.dataset.list;
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    note.textContent = t.dataset.note;
+    phoneLists.forEach((x) => { x.hidden = x.dataset.phoneList !== current; });
+    render(true);
+  }));
+  // Arrow keys move between tabs.
+  tabs.forEach((t, i) => t.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); next.click();
+  }));
+  calm.addEventListener('change', () => render(false));
+  wideQ.addEventListener('change', () => render(false));
+  phoneQ.addEventListener('change', () => render(false));
+
+  // Build once the section is close, so the cards' "Checked … ago" text is already filled in.
+  new IntersectionObserver(([en], io) => { if (en.isIntersecting) { io.disconnect(); render(false); } }, { rootMargin: '600px' }).observe(panel);
+  // Until then the still grid shows the first list's cards, rendered with the page.
+</script>

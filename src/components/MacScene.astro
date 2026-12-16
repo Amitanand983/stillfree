@@ -1,0 +1,244 @@
+---
+// Phones: a whole Mac desktop in miniature (wallpaper, menu bar, a glass window, a ⌘K bar) that plays by itself.
+// Drawn at a fixed 640x420 and scaled down to the column width, so it keeps a Mac's proportions on any phone.
+// All text comes from the real entries; nothing here is typed in by hand except the demo search words.
+import { CATEGORIES, ENTRIES, byCategory, FREE_TYPE, headline, limitShort, logo, monogram } from '../lib/data';
+const live = CATEGORIES.filter((c) => byCategory(c.id).length);
+// Cloudflare Pages leads with its files cap; the demo shows its build allowance instead (same entry, its own quoted limit).
+const builds = (e: (typeof ENTRIES)[number]) => {
+  const l = e.id === 'cloudflare-pages' ? e.limits.find((x: any) => x.n?.unit === 'builds' && x.n.per === 'month') : null;
+  return l ? `${l.n.amount.toLocaleString('en')} builds a month` : null;
+};
+const pick = (e: (typeof ENTRIES)[number]) => ({ n: e.name, v: builds(e) ?? limitShort(headline(e)), s: e.summary, t: FREE_TYPE[e.free_type], l: logo(e.id) ?? '', m: monogram(e.id, e.name),
+  f: e.limits.slice(0, 4).map((x: any) => ({ w: x.what, v: x.value })), h: (() => { try { return new URL(e.limits[0].source).hostname.replace(/^www\./, ''); } catch { return ''; } })() });
+// The demo opens three high-value picks, each in its own category; the other rows are that category's first entries.
+const targets: [string, string][] = [['hosting', 'cloudflare-pages'], ['llm-apis', 'google-gemini'], ['ai-coding', 'opencode'], ['voice', 'deepgram']];
+const tour = targets.map(([cid, id]) => {
+  const all = byCategory(cid);
+  const t = all.find((e) => e.id === id) ?? all[0];
+  const rest = all.filter((e) => e !== t).slice(0, 9);
+  return { id: cid, name: CATEGORIES.find((c) => c.id === cid)!.name, entries: [rest[0], t, ...rest.slice(1)].slice(0, 10).map(pick) };
+});
+const side = [...tour.map((t) => t.name), ...live.filter((c) => !targets.some(([cid]) => cid === c.id)).slice(0, 13).map((c) => c.name)];
+const order = ['Deepgram', 'AssemblyAI', 'Azure AI Speech', 'Google Cloud Speech'];
+const results = byCategory('voice').filter((e) => order.includes(e.name)).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name)).slice(0, 4).map(pick);
+const data = { tour, results };
+---
+<div class="ms-wrap mx-auto max-w-5xl px-3 sm:px-8" data-ms>
+  <h2 class="sr-only">A look inside the directory</h2>
+  <div class="ms" aria-hidden="true">
+    <div class="ms-stage">
+      <div class="ms-wall"></div>
+      <div class="ms-menu">
+        <svg viewBox="0 0 14 17" class="ms-apple"><path d="M7 5.200C5.500 4.300 2 4.800 2 9.200c0 3 2 6.300 3.600 6.300.8 0 1-.5 1.400-.5s.6.500 1.400.5C10 15.500 12 12.200 12 9.200c0-4.400-3.500-4.900-5-4z" fill="currentColor" /><path d="M7.200 4.600C7 2.800 8 1.400 9.600.8c.3 1.800-.6 3.200-2.400 3.800z" fill="currentColor" /></svg>
+        <b>Safari</b><span class="ms-mi">File</span><span class="ms-mi">Edit</span><span class="ms-mi">View</span><span class="ms-mi">History</span>
+        <i class="ms-gap"></i>
+        <svg viewBox="0 0 24 24" class="ms-ic"><path d="M2 9a15 15 0 0 1 20 0M5.500 12.500a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" /><circle cx="12" cy="19.500" r="1.400" fill="currentColor" /></svg>
+        <svg viewBox="0 0 28 14" class="ms-ic ms-bat"><rect x="1" y="1" width="23" height="12" rx="3.500" fill="none" stroke="currentColor" stroke-width="1.600" /><rect x="3.500" y="3.500" width="15" height="7" rx="1.800" fill="currentColor" /><path d="M26 5v4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" /></svg>
+        <span data-ms-clock>Mon 14 Dec 11:41</span>
+      </div>
+
+      <div class="ms-win" data-ms-win>
+        <div class="ms-bar">
+          <span class="ms-lights"><i style="background:#ec6a5e"></i><i style="background:#f4bf4f"></i><i style="background:#61c554"></i></span>
+          <span class="ms-url"><svg viewBox="0 0 12 12"><rect x="2.500" y="5.500" width="7" height="5" rx="1" fill="none" stroke="currentColor" /><path d="M4 5.500V4a2 2 0 0 1 4 0v1.500" fill="none" stroke="currentColor" /></svg>stillfree.dev<b data-ms-path>/{tour[0].id}/</b></span>
+          <span class="ms-lights" style="visibility:hidden"><i></i><i></i><i></i></span>
+        </div>
+        <div class="ms-body">
+          <ul class="ms-side">
+            {side.map((n, i) => <li data-ms-cat={i} class:list={[i === 0 && 'on']}>{n}</li>)}
+          </ul>
+          <ul class="ms-list" data-ms-list></ul>
+          <div class="ms-prev" data-ms-prev></div>
+        </div>
+      </div>
+
+      <div class="ms-spot" data-ms-spot>
+        <div class="ms-spot-in">
+          <svg viewBox="0 0 20 20"><circle cx="8.500" cy="8.500" r="5.500" fill="none" stroke="currentColor" stroke-width="2" /><path d="M13 13l4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <span data-ms-q></span><u data-ms-caret></u><kbd>⌘K</kbd>
+        </div>
+        <ul data-ms-res></ul>
+      </div>
+
+      <svg data-ms-cursor class="ms-cursor" viewBox="0 0 20 24"><path d="M2 1.500v17.200l4.300-4.100 2.900 6.600 3-1.300-2.900-6.500h6z" fill="#fff" stroke="#23211d" stroke-width="1.400" stroke-linejoin="round" /></svg>
+      <span data-ms-ripple class="ms-ripple"></span>
+    </div>
+  </div>
+  <script type="application/json" data-ms-data set:html={JSON.stringify(data)} />
+  <a href="/search" class="ms-cta">Search all {ENTRIES.length} entries<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+</div>
+
+<style is:global>
+  .ms-wrap { --s: 0.5; }
+  @media (max-width: 623px) { .ms { aspect-ratio: 640 / 420; } }
+  .ms { position: relative; width: 100%; aspect-ratio: 720 / 472; overflow: hidden; border-radius: 16px; box-shadow: 0 24px 50px -28px rgb(35 33 29 / .5), 0 0 0 1px rgb(255 255 255 / .5) inset, 0 0 0 1px var(--color-line); isolation: isolate; }
+  .ms-stage { position: absolute; top: 0; left: 0; width: var(--W, 720px); height: var(--H, 472px); transform: scale(var(--s)); transform-origin: top left; font-family: var(--font-sans, system-ui); font-size: 12px; color: var(--color-ink); }
+  .ms-wall { position: absolute; inset: 0; background:
+    radial-gradient(58% 70% at 12% 18%, #8fd6b8, transparent 70%), radial-gradient(50% 60% at 92% 12%, #f6dca6, transparent 70%),
+    radial-gradient(70% 75% at 72% 105%, #8fb0ea, transparent 70%), radial-gradient(40% 50% at 40% 60%, #d5c4f0, transparent 70%), #cfe2dc; }
+  html[data-theme='dark'] .ms-wall { background:
+    radial-gradient(58% 70% at 12% 18%, #1f6a52, transparent 70%), radial-gradient(50% 60% at 92% 12%, #6b5a2a, transparent 70%),
+    radial-gradient(70% 75% at 72% 105%, #28407a, transparent 70%), radial-gradient(40% 50% at 40% 60%, #3d2f66, transparent 70%), #16221f; }
+  .ms-spot-in, .ms-spot ul { background: color-mix(in srgb, var(--color-sheet) 84%, transparent); }
+  .ms-menu, .ms-win, .ms-spot-in, .ms-spot ul { -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); }
+  .ms-menu { background: color-mix(in srgb, var(--color-sheet) 62%, transparent); }
+  .ms-menu { position: absolute; top: 0; left: 0; right: 0; height: 24px; display: flex; align-items: center; gap: 14px; padding: 0 12px; font-size: 12px; border-bottom: 1px solid rgb(255 255 255 / .25); }
+  .ms-menu b { font-weight: 650; } .ms-menu span { opacity: .85; } .ms-gap { flex: 1; }
+  .ms-apple { width: 11px; height: 13px; } .ms-ic { width: 14px; height: 12px; } .ms-bat { width: 20px; }
+  .ms-win { position: absolute; top: 40px; left: 5.3%; right: 5.3%; bottom: 20px; border-radius: 12px; overflow: hidden; border: 1px solid rgb(255 255 255 / .45);
+    box-shadow: 0 30px 60px -20px rgb(20 20 20 / .45), 0 0 0 .5px rgb(0 0 0 / .18); transition: filter 400ms, transform 400ms var(--ease-ui), opacity 400ms; background: color-mix(in srgb, var(--color-sheet) 74%, transparent); }
+  .ms-win.dim { filter: blur(2px) brightness(.92); transform: scale(.985); }
+  .ms-bar { height: 34px; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; padding: 0 12px; border-bottom: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent); }
+  .ms-lights { display: flex; gap: 7px; } .ms-lights i { width: 11px; height: 11px; border-radius: 99px; display: block; }
+  .ms-url { justify-self: center; display: flex; align-items: center; gap: 5px; padding: 3px 14px; border-radius: 6px; background: color-mix(in srgb, var(--color-sheet) 80%, transparent); border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); font-size: 11.500px; color: var(--color-muted); white-space: nowrap; max-width: 330px; overflow: hidden; }
+  .ms-url svg { width: 10px; height: 10px; flex: none; } .ms-url b { font-weight: 400; color: var(--color-ink); }
+  .ms-body { display: grid; grid-template-columns: minmax(128px, 17%) minmax(196px, 27%) 1fr; height: calc(100% - 34px); }
+  .ms-side { list-style: none; margin: 0; padding: 10px 8px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); border-right: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent); display: flex; flex-direction: column; gap: 2px; }
+  .ms-side li { flex: none; padding: 6px 9px; border-radius: 7px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 250ms, color 250ms; }
+  .ms-side li.on { background: var(--color-free-soft); color: var(--color-free); font-weight: 600; }
+  .ms-list { list-style: none; margin: 0; padding: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); border-right: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent); display: flex; flex-direction: column; gap: 3px; }
+  .ms-row { display: flex; gap: 9px; align-items: center; flex: none; padding: 7px 9px; border-radius: 9px; transition: background-color 250ms; animation: ms-in 380ms var(--ease-ui) both; }
+  .ms-row.on { background: color-mix(in srgb, var(--color-paper) 85%, transparent); box-shadow: 0 0 0 1px var(--color-line); }
+  .ms-row small, .ms-res-row small { display: block; font-size: 10.500px; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-row b, .ms-res-row b { display: block; font-size: 13px; line-height: 1.2; font-weight: 650; letter-spacing: -.01em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ms-row > span:last-child, .ms-res-row > span:last-child { min-width: 0; }
+  .ms-logo { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--color-sheet); border: 1px solid var(--color-line); overflow: hidden; font-size: 10px; font-weight: 600; }
+  html[data-theme='dark'] .ms-logo { background: #f6f5f1; color: #23211d; }
+  .ms-logo img { width: 62%; height: 62%; object-fit: contain; }
+  .ms-prev { padding: 20px 20px; animation: ms-in 420ms var(--ease-ui) both; min-width: 0; }
+  .ms-prev .ms-logo { width: 44px; height: 44px; border-radius: 11px; }
+  .ms-ph { display: flex; gap: 12px; align-items: center; justify-content: space-between; } .ms-ph > div { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1; }
+  .ms-ph h4 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .ms-nm { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+  .ms-tag { flex: none; font-size: 10.500px; color: var(--color-free); background: var(--color-free-soft); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .ms-big { margin: 18px 0 8px; font-size: 25px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+  .ms-sum { margin: 0; font-size: 12.500px; line-height: 1.5; color: var(--color-muted); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .ms-open { display: inline-block; margin-top: 16px; padding: 6px 13px; border-radius: 99px; background: var(--color-ink); color: var(--color-sheet); font-size: 11.500px; font-weight: 600; }
+  .ms-facts { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent); }
+  .ms-facts li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent); font-size: 12px; }
+  .ms-facts span { color: var(--color-muted); } .ms-facts b { font-weight: 600; text-align: right; }
+  .ms-src { margin: 10px 0 0; font-size: 11px; color: var(--color-free); } .ms-src::before { content: '✓ '; }
+  .ms-src:empty { display: none; }
+  .ms-spot { position: absolute; left: 50%; margin-left: calc(var(--sw, 420px) / -2); top: 84px; width: var(--sw, 420px); z-index: 5; opacity: 0; transform: translateY(-10px) scale(.97); pointer-events: none; transition: opacity 260ms, transform 320ms var(--ease-ui); }
+  .ms-spot.open { opacity: 1; transform: none; }
+  .ms-spot-in { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: 14px; font-size: 17px; border: 1px solid rgb(255 255 255 / .5); box-shadow: 0 24px 50px -16px rgb(20 20 20 / .5); }
+  .ms-spot-in svg { width: 17px; height: 17px; color: var(--color-muted); flex: none; } .ms-spot-in span { white-space: nowrap; }
+  .ms-spot-in u { width: 1.500px; height: 20px; background: var(--color-free); margin-left: -6px; animation: ms-blink 1s steps(1) infinite; }
+  .ms-spot-in kbd { margin-left: auto; font: 11px var(--font-sans, system-ui); color: var(--color-muted); border: 1px solid var(--color-line); border-radius: 5px; padding: 1px 6px; }
+  .ms-spot ul { list-style: none; margin: 8px 0 0; padding: 6px; border-radius: 14px; border: 1px solid rgb(255 255 255 / .5); box-shadow: 0 24px 50px -16px rgb(20 20 20 / .45); min-height: 0; }
+  .ms-spot ul:empty { display: none; }
+  .ms-res-row { display: flex; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 9px; animation: ms-in 320ms var(--ease-ui) both; } .ms-res-row:first-child { background: var(--color-free-soft); }
+  .ms-cursor { position: absolute; top: 0; left: 0; width: 18px; height: 22px; z-index: 9; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3)); opacity: 0; }
+  .ms-ripple { position: absolute; z-index: 8; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 99px; border: 2px solid var(--color-free); opacity: 0; pointer-events: none; }
+  .ms-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 14px; border-radius: 99px; background: var(--color-free-soft); border: 1px solid var(--color-free); color: var(--color-free); font-weight: 600; text-decoration: none; }
+  @media (min-width: 640px) { .ms-cta { max-width: 22rem; margin-inline: auto; } }
+  .ms-cta svg { width: 7px; height: 12px; }
+  /* Phones (column under 600px) keep the miniature 640x420 desk the way it first shipped: small type, three panes, scaled to fit.
+     Wider screens lay the desk out at close to the column's own width so type stays near its real size. */
+  .ms-menu span[data-ms-clock] { white-space: nowrap; }
+  .ms[data-ph] .ms-facts, .ms[data-ph] .ms-src { display: none; }
+  @keyframes ms-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes ms-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ms-row, .ms-prev, .ms-res-row { animation: none; } .ms-spot-in u { animation: none; } }
+</style>
+
+<script>
+  type E = { n: string; v: string; s: string; t: string; l: string; m: string; f: { w: string; v: string }[]; h: string };
+  const root = document.querySelector<HTMLElement>('[data-ms]');
+  if (root) {
+    const { tour, results } = JSON.parse(root.querySelector('[data-ms-data]')!.textContent!) as { tour: { id: string; name: string; entries: E[] }[]; results: E[] };
+    const ms = root.querySelector<HTMLElement>('.ms')!;
+    const win = root.querySelector<HTMLElement>('[data-ms-win]')!;
+    const list = root.querySelector<HTMLElement>('[data-ms-list]')!;
+    const prev = root.querySelector<HTMLElement>('[data-ms-prev]')!;
+    const path = root.querySelector<HTMLElement>('[data-ms-path]')!;
+    const sideRows = [...root.querySelectorAll<HTMLElement>('[data-ms-cat]')];
+    const spot = root.querySelector<HTMLElement>('[data-ms-spot]')!;
+    const q = root.querySelector<HTMLElement>('[data-ms-q]')!;
+    const res = root.querySelector<HTMLElement>('[data-ms-res]')!;
+    const cursor = root.querySelector<SVGElement>('[data-ms-cursor]')!;
+    const ripple = root.querySelector<HTMLElement>('[data-ms-ripple]')!;
+    const clock = root.querySelector<HTMLElement>('[data-ms-clock]')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const logo = (e: E) => `<span class="ms-logo">${e.l ? `<img src="${esc(e.l)}" alt="">` : esc(e.m)}</span>`;
+    const slug = (c: number) => tour[c].id;
+
+    // Scale the 640x420 desk to the column, and keep the menu-bar clock real.
+    const stage = root.querySelector<HTMLElement>('.ms-stage')!;
+    const fit = () => {
+      const cw = ms.clientWidth, ph = cw < 600;
+      const W = ph ? 640 : Math.min(900, cw), H = ph ? 420 : (W * 472) / 720;
+      stage.style.setProperty('--W', `${W}px`); stage.style.setProperty('--H', `${H}px`); stage.style.setProperty('--sw', `${ph ? 420 : Math.min(460, W * 0.8)}px`);
+      ms.toggleAttribute('data-ph', ph); ms.style.aspectRatio = `${W} / ${H}`;
+      root.style.setProperty('--s', String(cw / W));
+    };
+    new ResizeObserver(fit).observe(ms); fit();
+    const tick = () => { clock.textContent = new Date().toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(',', ''); };
+    tick(); setInterval(tick, 30000);
+
+    let cat = 0, pick = 0;
+    const showPreview = (e: E) => {
+      prev.innerHTML = `<div class="ms-ph"><div>${logo(e)}<span class="ms-nm"><h4>${esc(e.n)}</h4><span class="ms-tag">${esc(e.t)}</span></span></div></div><p class="ms-big">${esc(e.v)}</p><p class="ms-sum">${esc(e.s)}</p><span class="ms-open">Open full page</span><ul class="ms-facts">${e.f.map((x) => `<li><span>${esc(x.w)}</span><b>${esc(x.v)}</b></li>`).join('')}</ul><p class="ms-src">${e.h ? `Quoted from ${esc(e.h)}` : ''}</p>`;
+      prev.style.animation = 'none'; void prev.offsetWidth; prev.style.animation = '';
+    };
+    const setPick = (i: number) => { pick = i; [...list.children].forEach((r, n) => r.classList.toggle('on', n === i)); showPreview(tour[cat].entries[i]); };
+    const setCat = (c: number) => {
+      cat = c;
+      sideRows.forEach((r, n) => r.classList.toggle('on', n === c));
+      list.innerHTML = tour[c].entries.map((e, n) => `<li class="ms-row" style="animation-delay:${n * 70}ms">${logo(e)}<span><small>${esc(e.n)}</small><b>${esc(e.v)}</b></span></li>`).join('');
+      path.textContent = `/${slug(c)}/`;
+      setPick(0);
+    };
+    setCat(0);
+    if (calm) { /* still frame, no motion */ } else {
+      const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+      let visible = false;
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.35 }).observe(ms);
+      const idle = async () => { while (!visible || document.hidden) await wait(250); };
+      let at = { x: stage.offsetWidth / 2, y: stage.offsetHeight * 0.6 };
+      const toStage = (el: Element, dx = 0.5, dy = 0.5) => {
+        const s = ms.clientWidth / stage.offsetWidth, m = ms.getBoundingClientRect(), r = el.getBoundingClientRect();
+        return { x: (r.left - m.left + r.width * dx) / s, y: (r.top - m.top + r.height * dy) / s };
+      };
+      async function moveTo(el: Element, dx = 0.5, dy = 0.5) {
+        const to = toStage(el, dx, dy);
+        cursor.style.opacity = '1';
+        await cursor.animate([{ transform: `translate(${at.x}px,${at.y}px)` }, { transform: `translate(${to.x}px,${to.y}px)` }], { duration: 750, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).finished;
+        at = to;
+      }
+      async function press() {
+        ripple.style.left = `${at.x}px`; ripple.style.top = `${at.y}px`;
+        cursor.animate([{ scale: 1 }, { scale: .82 }, { scale: 1 }], { duration: 220 });
+        await ripple.animate([{ opacity: .8, scale: .3 }, { opacity: 0, scale: 1.5 }], { duration: 480, easing: 'ease-out' }).finished;
+      }
+      async function typeInto(el: HTMLElement, text: string, speed = 55) { for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await wait(speed); } }
+      async function loop() {
+        await wait(1400);
+        for (;;) {
+          for (let c = 0; c < tour.length; c++) {
+            await idle();
+            if (c > 0 || pick !== 0) { if (sideRows[c].offsetParent) { await moveTo(sideRows[c]); await press(); } else await wait(500); setCat(c); await wait(900); }
+            await idle();
+            await moveTo(list.children[1], 0.5, 0.5); await press(); setPick(1);
+            await wait(1700);
+          }
+          await idle();
+          // ⌘K: the glass bar drops in over the window, a search types itself, results arrive.
+          cursor.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+          win.classList.add('dim'); spot.classList.add('open'); q.textContent = '';
+          await wait(500); await typeInto(q, 'speech to text');
+          res.innerHTML = results.map((e, n) => `<li class="ms-res-row" style="animation-delay:${n * 110}ms">${logo(e)}<span><small>${esc(e.n)}</small><b>${esc(e.v)}</b></span></li>`).join('');
+          await wait(2600);
+          spot.classList.remove('open'); win.classList.remove('dim');
+          await wait(500); res.innerHTML = ''; q.textContent = '';
+          at = { x: stage.offsetWidth / 2, y: stage.offsetHeight * 0.6 };
+          setCat(0);
+          await wait(700);
+        }
+      }
+      loop();
+    }
+  }
+</script>

@@ -1,0 +1,177 @@
+{
+  "id": "railway",
+  "name": "Railway",
+  "url": "https://railway.com/",
+  "summary": "Free plan with $5 of usage credits every month, no card. Services sleep after a few minutes without traffic.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly credits (Free)",
+      "value": "$5 a month",
+      "quote": "$5 of monthly usage credits, services wake on request",
+      "source": "https://railway.com/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Resources (Free)",
+      "value": "Up to 1 vCPU / 0.5 GB RAM per service",
+      "quote": "Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage",
+      "source": "https://railway.com/pricing"
+    },
+    {
+      "what": "Projects and services (Free)",
+      "value": "1 project with up to 3 services",
+      "quote": "You get 1 project with up to 3 services, up to 1 vCPU and 0.5 GB of RAM per service, 0.5 GB of volume storage",
+      "source": "https://railway.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Object storage (Free)",
+      "value": "1 bucket of up to 10 GB",
+      "quote": "1 volume (0.5 GB) and 1 bucket (10 GB)",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Egress inside the $5 (Free)",
+      "value": "About 100 GB if nothing else is used",
+      "quote": "Egress 100 GB",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Build timeout (Free)",
+      "value": "10 minutes",
+      "quote": "Build timeout 10 mins 40 mins",
+      "source": "https://railway.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Concurrent builds (Free)",
+      "value": "1",
+      "quote": "Concurrent builds 1 3 10 10+",
+      "source": "https://railway.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "builds",
+        "per": "cap"
+      },
+      "quote_context": "Plan comparison, row ‘Concurrent builds’. Columns: Free, Hobby, Pro, Enterprise (Free is first)"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "3 days",
+      "quote": "Log retention 3 days 7 days 30 days 90 days",
+      "source": "https://railway.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Custom domains",
+      "value": "1 per website; not on container services",
+      "quote": "Custom domains 1 per Website (container services: No) Yes",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Cron jobs, region choice",
+      "value": "Not on Free (30-day Trial only)",
+      "quote": "Cron jobs, region choice No Yes",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "When the $5 runs out",
+      "value": "Services stop until the next cycle or an upgrade",
+      "quote": "When the $5 runs out, your services stop until the next billing cycle or until you upgrade. Volumes and bucket files are kept.",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$5 a month, includes $5 of usage",
+      "quote": "Hobby $5 / month",
+      "source": "https://docs.railway.com/pricing/plans",
+      "kind": "paid",
+      "price": {
+        "amount": 5,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "includes $5 of usage"
+      }
+    },
+    {
+      "what": "Pro plan",
+      "value": "$20 a month, includes $20 of usage",
+      "quote": "Pro $20 / month",
+      "source": "https://docs.railway.com/pricing/plans",
+      "kind": "paid"
+    },
+    {
+      "what": "Sleep",
+      "value": "Services sleep after 5 to 10 minutes without outbound traffic",
+      "quote": "A service sleeps after 5 to 10 minutes without outbound traffic and wakes on the next request.",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "watch"
+    },
+    {
+      "what": "Trial volumes deleted",
+      "value": "Trial volumes deleted 30 days after the trial credits expire",
+      "quote": "Railway deletes stateful volumes created by Trial accounts 30 days after the expiration of your credits.",
+      "source": "https://docs.railway.com/pricing/free-plan",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Neither the trial nor the Free plan requires a credit card",
+      "source": "https://railway.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "next_plan": "Hobby plan",
+  "sources": [
+    {
+      "url": "https://railway.com/pricing",
+      "title": "Railway pricing"
+    },
+    {
+      "url": "https://docs.railway.com/pricing/free-plan",
+      "title": "Railway pricing"
+    },
+    {
+      "url": "https://docs.railway.com/pricing/plans",
+      "title": "Railway pricing"
+    }
+  ],
+  "category": "hosting",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

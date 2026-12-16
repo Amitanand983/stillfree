@@ -1,0 +1,130 @@
+{
+  "id": "firestore",
+  "name": "Cloud Firestore",
+  "url": "https://firebase.google.com/products/firestore",
+  "summary": "Document database on the Firebase Spark plan: 1 GiB stored, 50K reads and 20K writes a day, no payment method.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Stored data (Spark)",
+      "value": "1 GiB",
+      "quote": "No-cost up to 1 GiB total",
+      "source": "https://firebase.google.com/pricing",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Reads (Spark)",
+      "value": "50K a day",
+      "quote": "No-cost up to 50K reads/day",
+      "source": "https://firebase.google.com/pricing",
+      "n": {
+        "amount": 50000,
+        "unit": "operations",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Writes (Spark)",
+      "value": "20K a day",
+      "quote": "No-cost up to 20K writes/day",
+      "source": "https://firebase.google.com/pricing",
+      "n": {
+        "amount": 20000,
+        "unit": "operations",
+        "per": "day",
+        "scope": "writes"
+      }
+    },
+    {
+      "what": "Document deletes (Spark)",
+      "value": "20,000 a day",
+      "quote": "Document deletes 20,000 per day",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Outbound data transfer (Spark)",
+      "value": "10 GiB a month",
+      "quote": "Outbound data transfer 10 GiB per month",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Free tier resets",
+      "value": "Daily, at midnight Pacific time",
+      "quote": "Free tier amounts are applied daily and reset at midnight Pacific time.",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "One free database per project",
+      "value": "Free tier applies to only one Firestore database per project",
+      "quote": "The free tier applies to only one Firestore database per project.",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "watch"
+    },
+    {
+      "what": "Features that need billing",
+      "value": "Managed deletes (TTL), PITR, backups, restores and clones have no free usage",
+      "quote": "The following operations and features don't include free usage. You must enable billing to use these features:",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "watch"
+    },
+    {
+      "what": "Beyond the free tier: Blaze plan",
+      "value": "Pay as you go; if eligible, $300 in free credit; Spark no-cost usage included",
+      "quote": "Pay as you go (Blaze plan) Access more services and higher usage levels If eligible, get $300 in free credit No-cost usage from Spark plan included",
+      "source": "https://firebase.google.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Enterprise edition free tier: read units",
+      "value": "50,000 a day (Enterprise edition; different from Standard)",
+      "quote": "Read units 50,000 per day",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Enterprise edition free tier: write units",
+      "value": "40,000 a day (Enterprise edition)",
+      "quote": "Write units 40,000 per day",
+      "source": "https://docs.cloud.google.com/firestore/quotas",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No payment method needed",
+      "source": "https://firebase.google.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://firebase.google.com/pricing",
+      "title": "Firebase pricing"
+    },
+    {
+      "url": "https://docs.cloud.google.com/firestore/quotas",
+      "title": "Cloud Firestore docs"
+    }
+  ],
+  "category": "databases",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

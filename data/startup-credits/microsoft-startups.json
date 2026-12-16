@@ -1,0 +1,71 @@
+{
+  "id": "microsoft-startups",
+  "name": "Microsoft for Startups",
+  "url": "https://www.microsoft.com/en-us/startups",
+  "summary": "Up to $150K in Azure startup credits, unlocked in stages, by application.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credits",
+      "value": "Up to $150K, unlocked in stages",
+      "quote": "Access up to $150K USD in Startup credits",
+      "source": "https://www.microsoft.com/en-us/startups",
+      "n": {
+        "amount": 150000,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "How credits unlock",
+      "value": "New Azure users can start with $200 for 90 days; additional credits depend on eligibility",
+      "quote": "If you're new to Azure, you can start with $200 of initial startup credits for 90 days, then an additional $4,800 for 180 days after business verification.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs"
+    },
+    {
+      "what": "After business verification",
+      "value": "$4,800 additional credits for 180 days for this offer ($5,000 including the initial $200)",
+      "quote": "If you're new to Azure, you can start with $200 of initial startup credits for 90 days, then an additional $4,800 for 180 days after business verification.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs",
+      "kind": "limit",
+      "n": {
+        "amount": 4800,
+        "unit": "credits_usd",
+        "per": "once",
+        "scope": "first-stage"
+      },
+      "highlight": 2
+    }
+  ],
+  "sources": [
+    { "url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs", "title": "Microsoft for Startups FAQ" },
+    {
+      "url": "https://www.microsoft.com/en-us/startups",
+      "title": "Microsoft for Startups"
+    },
+    {
+      "url": "https://startups.microsoft.com/?startupid=15596&tab=Overview",
+      "title": "Microsoft for Startups docs"
+    }
+  ],
+  "category": "startup-credits",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "Yes. You need a credit card for identity verification, usage of services not covered by startup credits, and seamless transition to pay-as-you-go once credits expire.",
+      "source": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

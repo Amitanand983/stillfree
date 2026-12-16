@@ -1,0 +1,79 @@
+{
+  "id": "piper",
+  "name": "Piper",
+  "url": "https://github.com/OHF-Voice/piper1-gpl",
+  "summary": "Fast, local neural text-to-speech engine (pip install piper-tts). The current repo is GPL-3.0; voices have their own licences.",
+  "free_type": "open-weights",
+  "limits": [
+    {
+      "what": "What it is",
+      "value": "Local neural TTS engine",
+      "quote": "A fast and local neural text-to-speech engine",
+      "source": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/README.md",
+      "highlight": 2
+    },
+    {
+      "what": "Licence (code)",
+      "value": "GPL-3.0",
+      "quote": "GNU GENERAL PUBLIC LICENSE",
+      "source": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/COPYING",
+      "highlight": 1
+    },
+    {
+      "what": "Needs espeak-ng",
+      "value": "Embeds espeak-ng for phonemization",
+      "quote": "A fast and local neural text-to-speech engine that embeds espeak-ng for phonemization.",
+      "source": "https://github.com/OHF-Voice/piper1-gpl",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "GPL-3.0 is copyleft",
+      "value": "Derived works generally must stay under the GPL",
+      "quote": "The GNU General Public License is a free, copyleft license for software and other kinds of works.",
+      "source": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/COPYING",
+      "kind": "watch"
+    },
+    {
+      "what": "Maintainers wanted",
+      "value": "The project is looking for maintainers",
+      "quote": "The Open Home Foundation is looking for maintainers for Piper!",
+      "source": "https://github.com/OHF-Voice/piper1-gpl",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/README.md",
+      "title": "Piper README"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/main/COPYING",
+      "title": "Piper licence"
+    },
+    {
+      "url": "https://github.com/OHF-Voice/piper1-gpl",
+      "title": "Piper docs"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "docs_url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md"
+  }
+}

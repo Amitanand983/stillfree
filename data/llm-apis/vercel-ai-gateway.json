@@ -1,0 +1,100 @@
+{
+  "id": "vercel-ai-gateway",
+  "name": "Vercel AI Gateway",
+  "category": "llm-apis",
+  "url": "https://vercel.com/ai-gateway",
+  "summary": "Every Vercel team gets a free tier of $5 a month in AI Gateway credits, limited to Free Tier eligible models, at provider list rates with zero markup.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly credit (Free)",
+      "value": "$5 per month included",
+      "quote": "Monthly credit $5 /month included",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "n": { "amount": 5, "unit": "credits_usd", "per": "month" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Model access (Free)",
+      "value": "Free Tier eligible models only, a subset of the catalog",
+      "quote": "The free tier includes a subset of models, not the full catalog.",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Token pricing",
+      "value": "Provider list rates, zero markup",
+      "quote": "Token pricing Provider list rates, zero markup",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Free credits start",
+      "value": "When you make your first AI Gateway request",
+      "quote": "Your free credits start when you make your first AI Gateway request.",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Rate limits (Free)",
+      "value": "Lower limits per model than paid",
+      "quote": "Free tier requests are also rate limited per model, with lower limits than the paid tier.",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "At the rate limit (Free)",
+      "value": "AI Gateway returns a 429 error; retry after a short wait",
+      "quote": "If you exceed a limit, AI Gateway returns a 429 error and you can retry after a short wait.",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "BYOK (Free)",
+      "value": "Not available on the free tier",
+      "quote": "Bring Your Own Key (BYOK) Not available Available",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Buying credits ends free credit",
+      "value": "Free monthly credit no longer applies once you purchase credits",
+      "quote": "Once you purchase credits, your account transitions to the paid tier and the monthly free credit no longer applies.",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Paid tier",
+      "value": "Pay as you go with purchased credits",
+      "quote": "Pay as you go with purchased credits",
+      "source": "https://vercel.com/docs/ai-gateway/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://vercel.com/docs/ai-gateway/pricing",
+      "title": "AI Gateway pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

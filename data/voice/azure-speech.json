@@ -1,0 +1,123 @@
+{
+  "id": "azure-speech",
+  "name": "Azure AI Speech",
+  "url": "https://azure.microsoft.com/en-us/products/ai-services/ai-speech",
+  "summary": "Free (F0) tier with 5 audio hours a month of real-time speech to text and 0.5 million characters of neural text to speech.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Speech to text (F0)",
+      "value": "5 audio hours a month, real-time only",
+      "quote": "Real-time Transcription: 5 audio hours free per month",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "n": {
+        "amount": 5,
+        "unit": "audio_hours",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Neural text to speech (F0)",
+      "value": "0.5 million characters a month",
+      "quote": "0.5 million characters free per month",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "n": {
+        "amount": 500000,
+        "unit": "characters",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Batch transcription (F0)",
+      "value": "Not supported",
+      "quote": "Batch is not supported",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "highlight": 3
+    },
+    {
+      "what": "Speech translation (F0)",
+      "value": "5 audio hours a month",
+      "quote": "Speech Translation (per second billing) Standard 5 audio hours free per month",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "kind": "limit",
+      "n": {
+        "amount": 5,
+        "unit": "audio_hours",
+        "per": "month",
+        "scope": "translation"
+      }
+    },
+    {
+      "what": "Custom speech endpoint hosting (F0)",
+      "value": "1 model free a month",
+      "quote": "Endpoint hosting: 1 model free per month",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "kind": "limit"
+    },
+    {
+      "what": "Unused custom models (F0)",
+      "value": "Unused models are decommissioned after 7 days",
+      "quote": "Unused models will be automatically decommissioned after 7 days.",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "kind": "watch"
+    },
+    {
+      "what": "Free audio hours are shared",
+      "value": "The 5 free speech-to-text hours are shared between Standard and Custom",
+      "quote": "Free audio hours for speech to text is shared between Standard and Custom, Batch is not supported.",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "kind": "watch"
+    },
+    {
+      "what": "Free tier quotas",
+      "value": "Free (F0) limits can't be raised",
+      "quote": "The quotas and limits for Free (F0) Azure Speech resources aren't adjustable.",
+      "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+      "kind": "overage"
+    },
+    {
+      "what": "TTS 429 errors",
+      "value": "Often caused by backend capacity for a voice, not your quota",
+      "quote": "Most HTTP 429 errors with text-to-speech standard voice are caused by limited backend service capacity for a specific voice in the selected region, not by quota limits.",
+      "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+      "kind": "overage"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+      "title": "Azure Speech pricing"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+      "title": "Azure AI Speech docs"
+    },
+    {
+      "url": "https://azure.microsoft.com/en-us/free/",
+      "title": "Azure AI Speech sign-up terms"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "All you need is a phone number, a credit card or a debit card (non-prepaid), and a Microsoft account or a GitHub account.",
+      "source": "https://azure.microsoft.com/en-us/free/"
+    },
+    "phone_required": {
+      "value": true,
+      "quote": "All you need is a phone number, a credit card or a debit card (non-prepaid), and a Microsoft account or a GitHub account.",
+      "source": "https://azure.microsoft.com/en-us/free/"
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

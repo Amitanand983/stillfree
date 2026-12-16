@@ -1,0 +1,138 @@
+{
+  "id": "open-meteo",
+  "name": "Open-Meteo",
+  "url": "https://open-meteo.com/",
+  "summary": "Weather API with no key needed. Free for non-commercial use: under 10,000 calls a day, 5,000 an hour and 600 a minute.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Rate limit (free)",
+      "value": "Under 10,000 a day, 5,000 an hour, 600 a minute",
+      "quote": "Less than 10'000 API calls per day, 5'000 per hour and 600 per minute",
+      "source": "https://open-meteo.com/en/terms",
+      "highlight": 1
+    },
+    {
+      "what": "Use",
+      "value": "Non-commercial only",
+      "quote": "By using the Free API for non-commercial use you agree to following terms",
+      "source": "https://open-meteo.com/en/terms",
+      "highlight": 3
+    },
+    {
+      "what": "Monthly limit (Free / Open-Access)",
+      "value": "300,000 calls a month",
+      "quote": "Monthly Limit ⚠️ 300.000 calls / month",
+      "source": "https://open-meteo.com/en/terms",
+      "kind": "limit",
+      "n": {
+        "amount": 300000,
+        "unit": "requests",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "At the limit",
+      "value": "Applications and IP addresses that misuse the service can be blocked without notice",
+      "quote": "We reserve the right to block applications and IP addresses that misuse our service without prior notice",
+      "source": "https://open-meteo.com/en/terms",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Shared hosts",
+      "value": "Shared hosts like Vercel or Netlify may hit the limits sooner",
+      "quote": "If you are using providers like Vercel, Netlify, Render, or Google Sheets you might be rate-limited earlier then expected",
+      "source": "https://open-meteo.com/en/terms",
+      "kind": "watch"
+    },
+    {
+      "what": "What counts as commercial",
+      "value": "Websites or apps with subscriptions or ads count as commercial",
+      "quote": "Websites or apps that have subscriptions or display advertisements",
+      "source": "https://open-meteo.com/en/terms",
+      "kind": "watch"
+    },
+    {
+      "what": "Attribution",
+      "value": "Attribution required under CC BY 4.0",
+      "quote": "Attribution is required under the CC BY 4.0 data licence",
+      "source": "https://open-meteo.com/",
+      "kind": "watch"
+    },
+    {
+      "what": "No uptime guarantee",
+      "value": "The free API carries no uptime guarantee",
+      "quote": "The free API is for non-commercial use, rate-limited to 10,000 calls/day, and carries no uptime guarantee",
+      "source": "https://open-meteo.com/en/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Standard plan",
+      "value": "Commercial use, 1M calls a month (price not on the saved page)",
+      "quote": "Standard: 1M calls/month",
+      "source": "https://open-meteo.com/en/pricing",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "docs_url": "https://open-meteo.com/en/docs"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Current temperature in Berlin. No key needed (free for non-commercial use).\ncurl \"https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m\"",
+    "base_url_quote": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41",
+    "base_url_source": "https://raw.githubusercontent.com/open-meteo/open-meteo/main/README.md"
+  },
+  "try_it": {
+    "url": "https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,wind_speed_10m",
+    "params": [
+      {
+        "key": "lat",
+        "label": "Latitude",
+        "default": "52.52"
+      },
+      {
+        "key": "lon",
+        "label": "Longitude",
+        "default": "13.41"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://open-meteo.com/en/terms",
+      "title": "Open-Meteo terms"
+    },
+    {
+      "url": "https://open-meteo.com/",
+      "title": "Open-Meteo docs"
+    },
+    {
+      "url": "https://open-meteo.com/en/pricing",
+      "title": "Open-Meteo pricing"
+    }
+  ],
+  "category": "public-apis",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No API key, no sign-up, no credit card",
+      "source": "https://open-meteo.com/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

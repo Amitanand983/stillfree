@@ -1,0 +1,113 @@
+{
+  "id": "logto",
+  "name": "Logto",
+  "category": "auth",
+  "url": "https://logto.io/",
+  "summary": "Auth and user management with a free Cloud plan: up to 50,000 MAU and 50K tokens a month, no credit card required. Pro starts at $24 per month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly active users (Free)",
+      "value": "Up to 50,000 MAU",
+      "quote": "Up to 50,000 MAU 50K tokens",
+      "source": "https://logto.io/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Access tokens per month (Free)",
+      "value": "50K tokens a month",
+      "quote": "50,000 MAU and 50K tokens a month, with a custom domain. No credit card required.",
+      "n": { "amount": 50000, "unit": "tokens", "per": "month" },
+      "source": "https://logto.io/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Applications (Free)",
+      "value": "3",
+      "quote": "Total applications The total amount of applications needed for integration 3",
+      "source": "https://logto.io/pricing",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Comparing features table, Free column"
+    },
+    {
+      "what": "Card at sign-up",
+      "value": "No credit card required",
+      "quote": "For starting out and trying Logto, no credit card required.",
+      "source": "https://logto.io/pricing",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Social connectors (Free)",
+      "value": "3",
+      "quote": "Social connectors Log in through popular social accounts, Google, Github etc 3",
+      "source": "https://logto.io/pricing",
+      "kind": "limit",
+      "quote_context": "Comparing features table, Free column"
+    },
+    {
+      "what": "Audit log retention (Free)",
+      "value": "3 days",
+      "quote": "Audit log retention How long user authentication actions are stored for issue resolution, security, and compliance needs 3 days",
+      "source": "https://logto.io/pricing",
+      "kind": "watch",
+      "quote_context": "Comparing features table, Free column"
+    },
+    {
+      "what": "Tenant members (Free)",
+      "value": "1",
+      "quote": "Tenant members Number of collaborators who can access and manage the Logto cloud console. 1",
+      "source": "https://logto.io/pricing",
+      "kind": "watch",
+      "quote_context": "Comparing features table, Free column"
+    },
+    {
+      "what": "Fair use on unlimited features",
+      "value": "\"Unlimited\" is subject to system policies",
+      "quote": "\"Unlimited\" refers to features without a fixed limit, but is subject to system policies to ensure fair usage, security, and optimal performance.",
+      "source": "https://logto.io/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro plan (cheapest paid)",
+      "value": "From $24 per month; 50K free tokens, then billed by usage",
+      "quote": "Pro Best Value From $24/mo For production and teams. 50K free tokens, then billed by usage",
+      "source": "https://logto.io/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Extra tokens on Pro",
+      "value": "$0.08 per 100 extra tokens",
+      "quote": "50K 50K included $0.08 per 100 extra",
+      "source": "https://logto.io/pricing",
+      "kind": "paid",
+      "quote_context": "Comparing features table, Tokens row, Free / Pro / Enterprise columns"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://logto.io/pricing",
+      "title": "Logto pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "For starting out and trying Logto, no credit card required.",
+      "source": "https://logto.io/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

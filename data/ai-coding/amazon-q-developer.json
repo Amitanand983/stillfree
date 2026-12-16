@@ -1,0 +1,79 @@
+{
+  "id": "amazon-q-developer",
+  "name": "Amazon Q Developer",
+  "url": "https://aws.amazon.com/q/developer/",
+  "summary": "Perpetual Free Tier with 50 agentic requests a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Agentic requests (Free Tier)",
+      "value": "50 a month",
+      "quote": "50 agentic requests per month",
+      "source": "https://aws.amazon.com/q/developer/pricing/",
+      "n": {
+        "amount": 50,
+        "unit": "requests",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Java upgrades (Free Tier)",
+      "value": "1,000 lines of code a month",
+      "quote": "Amazon Q Developer Free Tier users can upgrade 1,000 LOC per month, per user.",
+      "source": "https://aws.amazon.com/q/developer/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Free Tier is perpetual",
+      "value": "Monthly limits, no end date",
+      "quote": "Amazon Q Developer offers a perpetual Free Tier with monthly limits",
+      "source": "https://aws.amazon.com/q/developer/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Sign-in needed for IDE limits",
+      "value": "IDE limits need a Builder ID",
+      "quote": "Free Tier limits in the IDE are available only to Builder ID users.",
+      "source": "https://aws.amazon.com/q/developer/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro Tier",
+      "value": "$19 a month per user",
+      "quote": "Pro Tier: Expanded limits $19/mo. per user",
+      "source": "https://aws.amazon.com/q/developer/pricing/",
+      "kind": "paid",
+      "quote_context": "Pricing tiers table header",
+      "price": {
+        "amount": 19,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "per user"
+      }
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/q/developer/pricing/",
+      "title": "Amazon Q Developer pricing"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

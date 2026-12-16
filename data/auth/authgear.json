@@ -1,0 +1,60 @@
+{
+  "id": "authgear",
+  "name": "Authgear",
+  "url": "https://www.authgear.com/",
+  "summary": "The Free plan has unlimited MAUs, 100 SMS or WhatsApp messages, 2 applications and 2 admin seats.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly active users (Free)",
+      "value": "Unlimited",
+      "quote": "Free $0/ month Get Started Unlimited MAUs",
+      "source": "https://www.authgear.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "SMS and WhatsApp messages (Free)",
+      "value": "100",
+      "quote": "100 SMS/WhatsApp Messages 2 Applications",
+      "source": "https://www.authgear.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Applications and admin seats (Free)",
+      "value": "2 applications, 2 admin seats",
+      "quote": "2 Applications 2 Admin seats 1 Day Log Retention",
+      "source": "https://www.authgear.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "1 day",
+      "quote": "2 Admin seats 1 Day Log Retention",
+      "source": "https://www.authgear.com/pricing",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.authgear.com/pricing",
+      "title": "Authgear pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

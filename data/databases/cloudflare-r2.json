@@ -1,0 +1,137 @@
+{
+  "id": "cloudflare-r2",
+  "name": "Cloudflare R2",
+  "url": "https://developers.cloudflare.com/r2/",
+  "summary": "S3-compatible object storage with no egress fees. Standard storage only: 10 GB-month and 1 million Class A operations free each month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Storage (free each month)",
+      "value": "10 GB-month (Standard storage)",
+      "quote": "10 GB-month / month",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "highlight": 1
+    },
+    {
+      "what": "Class A operations",
+      "value": "1 million a month (Standard storage only)",
+      "quote": "1 million requests / month",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "n": {
+        "amount": 1000000,
+        "unit": "operations",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Egress",
+      "value": "No charge",
+      "quote": "There are no charges for egress for any storage class.",
+      "source": "https://developers.cloudflare.com/r2/pricing/"
+    },
+    {
+      "what": "Class B operations (Free)",
+      "value": "10 million a month (Standard storage only)",
+      "quote": "Class B Operations 10 million requests / month",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Included usage resets",
+      "value": "Monthly",
+      "quote": "All included usage is on a monthly basis.",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Buckets per account",
+      "value": "First 100,000 included",
+      "quote": "First 100,000 included + $0.10 per additional bucket per month",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Maximum object size",
+      "value": "5 TiB per object",
+      "quote": "Object size 5 TiB per object",
+      "source": "https://developers.cloudflare.com/r2/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Rate limit on r2.dev public buckets",
+      "value": "Throttled with 429 above hundreds of requests a second; for testing, not production",
+      "quote": "If you exceed the rate limit (hundreds of requests/second), requests to your `r2.dev` endpoint will be temporarily throttled and you will receive a `429 Too Many Requests` response.",
+      "source": "https://developers.cloudflare.com/r2/platform/limits/",
+      "kind": "overage",
+      "outcome": "slowed"
+    },
+    {
+      "what": "Beyond the free tier: Standard storage",
+      "value": "$0.0185 per GB-month, rising from $0.015 (new subscriptions from 1 January 2027)",
+      "quote": "R2 Standard storage pricing is changing from $0.015 per GB-month to $0.0185 per GB-month.",
+      "source": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update",
+      "kind": "paid"
+    },
+    {
+      "what": "Beyond the free tier: operations (Standard)",
+      "value": "$4.50 per million Class A, $0.36 per million Class B",
+      "quote": "Class A Operations $4.50 / million requests $9.00 / million requests Class B Operations $0.36 / million requests",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "kind": "paid",
+      "price": {
+        "currency": "USD",
+        "amount": 4.5,
+        "per": 1000000,
+        "unit": "operations",
+        "note": "Class A"
+      }
+    },
+    {
+      "what": "Failed requests can be billed",
+      "value": "Requests that pass authentication but fail for other reasons still count as Class A or B operations",
+      "quote": "Some requests that pass authentication and authorization but fail for other reasons are counted and billed according to the operation's class.",
+      "source": "https://developers.cloudflare.com/r2/pricing/",
+      "kind": "watch"
+    }
+  ],
+  "worth": [
+    {
+      "free": "Class A operations",
+      "price": "Beyond the free tier: operations (Standard)"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "title": "R2 pricing"
+    },
+    {
+      "url": "https://developers.cloudflare.com/r2/platform/limits/",
+      "title": "Cloudflare R2 docs"
+    },
+    {
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update",
+      "title": "Cloudflare R2 pricing"
+    }
+  ],
+  "category": "databases",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start building for free — no credit card required.",
+      "source": "https://www.cloudflare.com/products/r2/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

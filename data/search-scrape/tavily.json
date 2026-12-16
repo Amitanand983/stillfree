@@ -1,0 +1,129 @@
+{
+  "id": "tavily",
+  "name": "Tavily",
+  "url": "https://www.tavily.com/",
+  "summary": "Search API for AI agents with 1,000 free API credits every month and no card needed.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free credits",
+      "value": "1,000 API credits a month",
+      "quote": "1,000 API credits / month",
+      "source": "https://www.tavily.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Requests per minute (Free)",
+      "value": "100 requests a minute",
+      "quote": "Researcher (free) 100",
+      "source": "https://docs.tavily.com/documentation/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "requests",
+        "per": "minute"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Credits reset monthly",
+      "value": "Credits reset on the 1st of each month, regardless of billing date",
+      "quote": "Your API credits reset on the first day of each month, regardless of the billing date.",
+      "source": "https://www.tavily.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Extract cost",
+      "value": "1 credit per 5 successful basic URL extractions",
+      "quote": "Every 5 successful URL extractions cost 1 API credit",
+      "source": "https://docs.tavily.com/documentation/api-credits",
+      "kind": "limit"
+    },
+    {
+      "what": "When credits run out",
+      "value": "Requests stop until credits reset or you upgrade",
+      "quote": "If you exhaust your monthly credits, requests will stop until your credits reset or you upgrade to a paid plan.",
+      "source": "https://www.tavily.com/pricing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Project plan",
+      "value": "$30 a month (4,000 credits)",
+      "quote": "Project $30 / month Built for enthusiasts",
+      "source": "https://www.tavily.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Flex tier on free plan",
+      "value": "Search requests that set max_age_hours can be refused with 434 under heavy load",
+      "quote": "On non-paying plans, search requests that set max_age_hours are served under a flex tier.",
+      "source": "https://docs.tavily.com/documentation/rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Students",
+      "value": "Free access for students; contact support for eligibility",
+      "quote": "Tavily offers free access for students. Contact support@tavily.com for eligibility details.",
+      "source": "https://docs.tavily.com/faq/faq",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Startup programme",
+      "value": "100k free API credits plus support for startups (apply via the programme)",
+      "quote": "Get 100k free API credits, hands-on support from our team, and help bringing your product to market.",
+      "source": "https://www.tavily.com/pricing",
+      "kind": "eligibility",
+      "highlight": 3
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "You start with 1,000 free API credits per month with no credit card required",
+      "source": "https://www.tavily.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://app.tavily.com",
+    "docs_url": "https://docs.tavily.com/",
+    "key_env": "TAVILY_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl -X POST https://api.tavily.com/search \\\n  -H \"Authorization: Bearer $TAVILY_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"free LLM APIs for developers\"}'",
+    "base_url_quote": "https://api.tavily.com/search",
+    "base_url_source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+  },
+  "sources": [
+    {
+      "url": "https://www.tavily.com/pricing",
+      "title": "Tavily pricing"
+    },
+    {
+      "url": "https://docs.tavily.com/documentation/rate-limits",
+      "title": "Tavily docs"
+    },
+    {
+      "url": "https://docs.tavily.com/documentation/api-credits",
+      "title": "Tavily docs"
+    },
+    {
+      "url": "https://docs.tavily.com/faq/faq",
+      "title": "Tavily docs"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

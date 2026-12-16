@@ -1,0 +1,86 @@
+{
+  "id": "checkly",
+  "name": "Checkly",
+  "url": "https://www.checklyhq.com/",
+  "summary": "Synthetic and uptime monitoring. Hobby plan: 10 uptime monitors, 10,000 API and 1,000 browser check runs a month, hard-capped. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Uptime monitors (Hobby)",
+      "value": "10",
+      "quote": "You get access to 10 Uptime Monitors",
+      "source": "https://www.checklyhq.com/pricing/",
+      "n": {
+        "amount": 10,
+        "unit": "monitors",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Check runs (Hobby)",
+      "value": "10k API and 1k browser runs, hard-capped",
+      "quote": "The Hobby plan is hard-capped at 10k API and 1k Browser Check runs",
+      "source": "https://www.checklyhq.com/pricing/",
+      "highlight": 1
+    },
+    {
+      "what": "At the limit (Hobby)",
+      "value": "Checks stop running once the Hobby credits are used up",
+      "quote": "We will stop running your checks when your credits are exhausted.",
+      "source": "https://www.checklyhq.com/pricing/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Usage emails (Hobby)",
+      "value": "All members get an email at 80% and 100% of included runs",
+      "quote": "On Hobby, all members get an email at 80% and 100% of the included runs.",
+      "source": "https://www.checklyhq.com/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Starter plan",
+      "value": "$24 a month, billed annually",
+      "quote": "Starter $24 per month, billed annually",
+      "source": "https://www.checklyhq.com/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Team plan",
+      "value": "$64 a month, billed annually",
+      "quote": "Team $64 per month, billed annually",
+      "source": "https://www.checklyhq.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "You do not need a credit card to get started",
+      "source": "https://www.checklyhq.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://app.checklyhq.com/signup",
+    "docs_url": "https://www.checklyhq.com/docs/"
+  },
+  "sources": [
+    {
+      "url": "https://www.checklyhq.com/pricing/",
+      "title": "Checkly pricing"
+    }
+  ],
+  "category": "monitoring",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

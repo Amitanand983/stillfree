@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LIVE } from '../lib/data';
+---
+<Layout title="Page not found | stillfree.dev" description="This page does not exist on stillfree.dev." noindex>
+  <main class="mx-auto max-w-3xl px-5 pt-16 pb-24 sm:px-8">
+    <p class="text-sm text-muted">404</p>
+    <h1 class="mt-2 text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]">This page isn’t here</h1>
+    <p class="mt-4 max-w-[52ch] text-lg text-muted">The link may be old, or the provider may have been removed after its free tier ended. Search for it, or start from a category.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <button type="button" data-open-search class="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-sheet hover:bg-free">Search the directory</button>
+      <a href="/" class="rounded-full border border-line bg-sheet px-5 py-2.5 text-sm font-medium hover:border-ink">Go to the homepage</a>
+    </div>
+    <ul class="mt-10 flex flex-wrap gap-2 text-sm">
+      {LIVE.map((c) => <li><a href={`/${c.id}`} class="inline-block rounded-full border border-line bg-sheet px-3.5 py-1.5 hover:border-free hover:text-free">{c.name}</a></li>)}
+    </ul>
+  </main>
+</Layout>

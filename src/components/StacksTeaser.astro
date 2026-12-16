@@ -1,0 +1,92 @@
+---
+import Logo from './Logo.astro';
+import { STACKS } from '../lib/stacks';
+// Phone cards: a soft tint per card, and only facts the entries themselves carry.
+const TINTS = ['#d7eadf', '#f3e7b3', '#dce6f0', '#f3dccf', '#e6dff0'];
+const cardLine = (s: (typeof STACKS)[number]) =>
+  s.cardNeeded.length ? `Card needed for ${s.cardNeeded.length}` : s.cardNotStated.length ? '' : 'No card needed';
+const SHOWN = STACKS.slice(0, 3);
+---
+<section id="stacks" class="mx-auto max-w-6xl scroll-mt-6 px-5 pt-20 sm:pt-28 sm:px-8">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="text-3xl font-semibold tracking-tight">Free stacks</h2>
+      <p class="mt-2 max-w-[56ch] text-muted">Whole projects built from free tiers, with every limit checked at the source.</p>
+    </div>
+    <a href="/stacks" class="tap-zone text-sm font-medium text-free underline underline-offset-4">See all {STACKS.length} stacks</a>
+  </div>
+  <ul class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 max-sm:hidden md:grid-cols-3">
+    {SHOWN.map((s) => (
+      <li>
+        <a href={`/stacks/${s.id}`} class="group flex h-full flex-col glow-card rounded-2xl border border-line p-5 transition-[border-color,box-shadow] duration-200 hover:border-free hover:shadow-[0_18px_40px_-24px_rgba(35,33,29,0.35)]">
+          <div class="flex -space-x-2">{s.parts.map((p) => <Logo id={p.e.id} name={p.e.name} class="size-9 ring-2 ring-sheet" />)}</div>
+          <h3 class="mt-4 font-semibold group-hover:text-free">{s.title}</h3>
+          <p class="mt-1 text-sm text-muted">{s.parts.map((p) => p.e.name).join(' + ')}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {/* Phones: a swipeable row of richer cards with a counter. Wider screens use the grid above. */}
+  <div class="sm:hidden" data-stack-phone>
+    <ul class="stack-row -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-1 pb-3 scroll-pl-5" data-stack-row>
+      {SHOWN.map((s, i) => (
+        <li class="w-[84%] shrink-0 snap-start" data-stack-card>
+          <a href={`/stacks/${s.id}`} class="stack-card glow-card group relative flex h-full min-h-[15rem] flex-col overflow-hidden rounded-3xl border border-line bg-sheet p-5" style={`--tint:${TINTS[i % TINTS.length]}`}>
+            <span class="stack-wash" aria-hidden="true"></span>
+            <span class="relative flex items-center justify-between">
+              <span class="rounded-full bg-sheet/80 px-2.5 py-1 text-xs font-semibold text-free ring-1 ring-line">{s.parts.length} free services</span>
+              <span class="text-xs font-medium text-ink/60">{cardLine(s)}</span>
+            </span>
+            <span class="relative mt-4 flex -space-x-2.5">{s.parts.map((p) => <Logo id={p.e.id} name={p.e.name} class="size-11 ring-2 ring-sheet" />)}</span>
+            <h3 class="relative mt-4 text-xl leading-tight font-semibold tracking-tight">{s.title}</h3>
+            <p class="relative mt-1.5 text-sm leading-snug text-muted">{s.summary}</p>
+            <span class="relative mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-free">
+              See the stack
+              <svg viewBox="0 0 16 16" class="size-4 transition-transform group-active:translate-x-1" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+        </li>
+      ))}
+      <li class="w-[56%] shrink-0 snap-start">
+        <a href="/stacks" class="stack-card flex h-full min-h-[15rem] flex-col items-start justify-center gap-2 rounded-3xl border border-dashed border-line p-5 text-base font-semibold text-free">
+          See all {STACKS.length} stacks
+          <svg viewBox="0 0 16 16" class="size-5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </li>
+    </ul>
+    <div class="mt-1 flex items-center justify-center gap-1.5" aria-hidden="true" data-stack-dots>
+      {SHOWN.map((_, i) => <span class:list={['stack-dot', i === 0 && 'is-on']}></span>)}
+      <span class="stack-dot"></span>
+    </div>
+  </div>
+</section>
+<style>
+  .stack-row { scrollbar-width: none; }
+  .stack-row::-webkit-scrollbar { display: none; }
+  .stack-card { -webkit-tap-highlight-color: transparent; transition: border-color 200ms, scale 150ms; }
+  .stack-card:active { border-color: var(--color-free); scale: 0.98; }
+  .stack-wash { position: absolute; inset: 0; background: radial-gradient(90% 70% at 100% 0%, color-mix(in oklab, var(--tint) 30%, var(--color-sheet)), transparent 70%), radial-gradient(circle at 1px 1px, rgb(35 33 29 / 6%) 1px, transparent 0) 0 0 / 12px 12px; }
+  .stack-dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: var(--color-line); transition: width 250ms var(--ease-ui), background-color 250ms; }
+  .stack-dot.is-on { width: 1.25rem; background: var(--color-free); }
+  @media (prefers-reduced-motion: reduce) { .stack-card:active { scale: none; } .stack-dot { transition: none; } }
+</style>
+<script>
+  // Page dots follow the swipe. One passive listener, no animation loop.
+  const row = document.querySelector<HTMLElement>('[data-stack-row]');
+  const dots = [...document.querySelectorAll<HTMLElement>('[data-stack-dots] .stack-dot')];
+  if (row && dots.length) {
+    const cards = [...row.children] as HTMLElement[];
+    let t = 0;
+    row.addEventListener('scroll', () => {
+      cancelAnimationFrame(t);
+      t = requestAnimationFrame(() => {
+        const mid = row.scrollLeft + row.clientWidth * 0.35;
+        let on = 0;
+        cards.forEach((c, i) => { if (c.offsetLeft - 20 <= mid) on = i; });
+        if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) on = cards.length - 1;
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === on));
+      });
+    }, { passive: true });
+  }
+</script>

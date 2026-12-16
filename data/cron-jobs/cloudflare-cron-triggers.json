@@ -1,0 +1,89 @@
+{
+  "id": "cloudflare-cron-triggers",
+  "name": "Cloudflare Workers Cron Triggers",
+  "category": "cron-jobs",
+  "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+  "summary": "Cron Triggers run a Worker on a schedule. The Workers Free plan allows 5 Cron Triggers per account and 100,000 requests a day.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Cron Triggers per account (Free)",
+      "value": "5 on Workers Free (1,000 on Workers Paid)",
+      "quote": "Number of Cron Triggers per account 5 1,000",
+      "source": "https://developers.cloudflare.com/workers/platform/limits/",
+      "kind": "limit",
+      "highlight": 1,
+      "quote_context": "Account plan limits table, columns Workers Free and Workers Paid"
+    },
+    {
+      "what": "Requests per day (Workers Free)",
+      "value": "100,000 requests/day",
+      "quote": "Accounts on the Workers Free plan have a daily request limit of 100,000 requests, resetting at midnight UTC.",
+      "source": "https://developers.cloudflare.com/workers/platform/limits/",
+      "n": { "amount": 100000, "unit": "requests", "per": "day", "scope": "workers" },
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "CPU time (Workers Free)",
+      "value": "10 ms (5 min on Workers Paid)",
+      "quote": "CPU time 10 ms 5 min",
+      "source": "https://developers.cloudflare.com/workers/platform/limits/",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Account plan limits table, columns Workers Free and Workers Paid"
+    },
+    {
+      "what": "Default plan",
+      "value": "Workers Free plan",
+      "quote": "By default, users have access to the Workers Free plan.",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Over the daily request limit",
+      "value": "Cloudflare returns Error 1027",
+      "quote": "When a Worker exceeds this limit, Cloudflare returns Error 1027",
+      "source": "https://developers.cloudflare.com/workers/platform/limits/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Workers Paid plan",
+      "value": "From $5 USD per month for an account",
+      "quote": "a minimum charge of $5 USD per month for an account",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+      "title": "Cron Triggers"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "title": "Workers limits"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Workers pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

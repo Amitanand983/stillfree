@@ -1,0 +1,91 @@
+{
+  "id": "moonshine",
+  "name": "Moonshine Voice",
+  "url": "https://github.com/moonshine-ai/moonshine",
+  "summary": "On-device speech to text and text to speech, no account or API keys. MIT, except legacy non-English non-streaming models.",
+  "free_type": "open-weights",
+  "limits": [
+    {
+      "what": "Runs where",
+      "value": "On-device, no account or API keys",
+      "quote": "Everything runs on-device — fast, private, and with no account or API keys",
+      "source": "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/README.md"
+    },
+    {
+      "what": "Licence",
+      "value": "MIT (legacy non-English non-streaming models are non-commercial)",
+      "quote": "The models are MIT by default too, in every language and at every size",
+      "source": "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Speech-to-text languages",
+      "value": "English, Spanish, German, Mandarin, Japanese, Korean, Vietnamese, Tagalog, Ukrainian, Arabic",
+      "quote": "Speech to text in English, Spanish, German, Mandarin, Japanese, Korean, Vietnamese, Tagalog, Ukrainian, and Arabic",
+      "source": "https://github.com/moonshine-ai/moonshine",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Platforms",
+      "value": "Python, JavaScript/WASM, iOS, Android, macOS, Linux, Windows, Raspberry Pi",
+      "quote": "One library across Python, JavaScript/WASM, iOS, Android, macOS, Linux, Windows, and Raspberry Pi.",
+      "source": "https://github.com/moonshine-ai/moonshine",
+      "kind": "limit"
+    },
+    {
+      "what": "Smallest model size",
+      "value": "Tiny models of 1 MB",
+      "quote": "down to tiny 1MB models",
+      "source": "https://github.com/moonshine-ai/moonshine",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Some non-English models are non-commercial",
+      "value": "Legacy non-streaming models for languages other than English use the non-commercial Moonshine Community License",
+      "quote": "the only exceptions are the legacy non-streaming models for languages other than English, which stay under the non-commercial Moonshine Community License",
+      "source": "https://github.com/moonshine-ai/moonshine",
+      "kind": "watch"
+    },
+    {
+      "what": "Moonshine Micro RAM (microcontrollers)",
+      "value": "Can run in as little as 470 KB of RAM",
+      "quote": "can run in as little as 470 KB of RAM",
+      "source": "https://github.com/moonshine-ai/moonshine/blob/main/micro/README.md?ref=explainx",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "No account needed: the README says it runs with no account or API keys."
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/README.md",
+      "title": "Moonshine README"
+    },
+    {
+      "url": "https://github.com/moonshine-ai/moonshine",
+      "title": "Moonshine Voice docs"
+    },
+    {
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/micro/README.md?ref=explainx",
+      "title": "Moonshine Voice docs"
+    }
+  ],
+  "category": "voice",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

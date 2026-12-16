@@ -1,0 +1,15 @@
+---
+// The details pane of the homepage directory window for one entry.
+import type { Entry } from '../lib/data';
+import EntryDetail from './EntryDetail.astro';
+interface Props { entry: Entry; hidden?: boolean }
+const { entry: e, hidden = false } = Astro.props;
+---
+<article data-detail={e.id} hidden={hidden}>
+  <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3 text-sm">
+    <span class="text-muted">Preview</span>
+    <a href={`/${e.category}/${e.id}`} class="rounded-full bg-ink px-3.5 py-1.5 font-medium text-sheet hover:bg-free">Open full page</a>
+  </div>
+  <EntryDetail entry={e} preview={false} href={`/${e.category}/${e.id}`} />
+  <a href={`/${e.category}/${e.id}`} class="mt-4 inline-block text-sm font-medium text-free underline underline-offset-4">Open the {e.name} page</a>
+</article>

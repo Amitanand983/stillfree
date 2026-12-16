@@ -1,0 +1,132 @@
+{
+  "id": "azure-for-students",
+  "name": "Azure for Students",
+  "url": "https://azure.microsoft.com/en-us/free/students",
+  "summary": "$100 of Azure credit plus free monthly amounts of popular services, with no credit card, for full-time university students. Sign up with your school email and renew yearly while you're a student.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credit",
+      "value": "$100 Azure credit",
+      "quote": "Access to full catalog of services up to free amounts and $100 credit",
+      "source": "https://azure.microsoft.com/en-us/free/students",
+      "n": {
+        "amount": 100,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Full-time university students",
+      "quote": "Available only to full-time university students",
+      "source": "https://azure.microsoft.com/en-us/free/students"
+    },
+    {
+      "what": "How to qualify",
+      "value": "School email, renew yearly",
+      "quote": "Use your school email to sign up and renew yearly while you’re a student.",
+      "source": "https://azure.microsoft.com/en-us/free/students"
+    },
+    {
+      "what": "Always-free services",
+      "value": "Free monthly amounts of 65+ always-free services",
+      "quote": "Free monthly amounts of 65+ always-free services",
+      "source": "https://azure.microsoft.com/en-us/free/students",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Popular services free for 12 months",
+      "value": "20+ services, new Azure customers only",
+      "quote": "Free monthly amounts of 20+ popular services for 12 months (new Azure customers only)",
+      "source": "https://azure.microsoft.com/en-us/free/students",
+      "kind": "watch"
+    },
+    {
+      "what": "Credit window",
+      "value": "Used within 12 months on most Azure products",
+      "quote": "eligible customers receive $100 in credits, which can be used within 12 months on most Azure products",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "kind": "watch"
+    },
+    {
+      "what": "Unused credit",
+      "value": "Doesn't carry over to later months or other subscriptions",
+      "quote": "Any unused credits cannot be carried over to subsequent months",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "kind": "watch"
+    },
+    {
+      "what": "When credit runs out",
+      "value": "Subscription disabled; upgrade to pay-as-you-go to keep going",
+      "quote": "If you exhaust your available credits, your Azure subscription will be disabled",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Idle compute removed",
+      "value": "Compute can be removed after 90 days of inactivity",
+      "quote": "is not incurring charges or is inactive for more than 90 days, we reserve the right to remove any compute resources",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "kind": "watch"
+    },
+    {
+      "what": "No quota increases",
+      "value": "Not eligible for limit or quota increases",
+      "quote": "Azure for Students subscriptions aren't eligible for limit or quota increases",
+      "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "One subscription per person",
+      "value": "One Azure for Students subscription per eligible customer",
+      "quote": "This offer is limited to one Azure for Students subscription per eligible customer",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "kind": "watch"
+    },
+    {
+      "what": "Age and enrolment",
+      "value": "Age 18+ and a full-time student at an accredited degree-granting institution",
+      "quote": "You must affirm that you are age 18 or older and attend an accredited, degree-granting two-year or four-year educational institution where you’re a full-time student",
+      "source": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "kind": "eligibility",
+      "highlight": 3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://azure.microsoft.com/en-us/free/students",
+      "title": "Azure for Students"
+    },
+    {
+      "url": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p",
+      "title": "Azure for Students pricing"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits",
+      "title": "Azure for Students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://azure.microsoft.com/en-us/free/students"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

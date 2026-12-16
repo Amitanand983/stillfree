@@ -1,0 +1,144 @@
+{
+  "id": "auth0",
+  "name": "Auth0",
+  "url": "https://auth0.com/",
+  "summary": "Authentication platform. Free plan up to 25,000 monthly active users, no card (custom domains need card verification).",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Users (Free)",
+      "value": "Up to 25,000 monthly active users",
+      "quote": "Up to 25,000 monthly active users",
+      "source": "https://auth0.com/pricing",
+      "n": {
+        "amount": 25000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Custom domain",
+      "value": "Needs card verification",
+      "quote": "credit card verification required for custom domains",
+      "source": "https://auth0.com/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Enterprise connections (Free)",
+      "value": "1",
+      "quote": "Enterprise Connections | 1 | | | Custom Tiers Available",
+      "source": "https://auth0.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Organizations (Free)",
+      "value": "5",
+      "quote": "Organizations | 5 | 10 | 10 | Custom Tiers Available",
+      "source": "https://auth0.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Machine-to-machine tokens (Free)",
+      "value": "1,000",
+      "quote": "Machine-to-Machine Authentication | 1,000 | 1,000 | 5,000 | 5,000",
+      "source": "https://auth0.com/pricing",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Plan comparison, row ‘Machine-to-Machine Authentication’. Columns: Free, Essentials, Professional, Enterprise (Free is first)"
+    },
+    {
+      "what": "Admin or contributor seats (Free)",
+      "value": "3",
+      "quote": "Number of Admin/Contributors | 3 | Unlimited",
+      "source": "https://auth0.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 3,
+        "unit": "seats",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Tenants (Free)",
+      "value": "1",
+      "quote": "Number of Tenants Included | 1 | 3 | 12",
+      "source": "https://auth0.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "projects",
+        "per": "cap"
+      },
+      "quote_context": "Plan comparison, row ‘Number of Tenants Included’. Columns: Free, Essentials, Professional, Enterprise (Free is first)"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "1 day",
+      "quote": "Log Retention | 1 Day | 5 Days | 10 Days | 30 Days",
+      "source": "https://auth0.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "At the limit (Free)",
+      "value": "Past 25,000 users you must pick a paid plan",
+      "quote": "Yes, if you pass the 25,000 users mark, you need to select an applicable paid Plan",
+      "source": "https://auth0.com/pricing",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Essentials plan",
+      "value": "$35 a month, up to 500 monthly active users",
+      "quote": "Essentials $35/ month For projects with higher production demands.",
+      "source": "https://auth0.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 35,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Professional plan",
+      "value": "$240 a month, up to 500 monthly active users",
+      "quote": "Professional $240/ month Best for teams and projects that need added security.",
+      "source": "https://auth0.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "No role management or MFA factors (Free)",
+      "value": "Role management and Pro MFA factors are not included on Free",
+      "quote": "Role Management | Not included | Included | Included | Included",
+      "source": "https://auth0.com/pricing",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card needed",
+      "source": "https://auth0.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "next_plan": "Essentials plan",
+  "sources": [
+    {
+      "url": "https://auth0.com/pricing",
+      "title": "Auth0 pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

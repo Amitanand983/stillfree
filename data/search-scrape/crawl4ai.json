@@ -1,0 +1,72 @@
+{
+  "id": "crawl4ai",
+  "name": "Crawl4AI",
+  "url": "https://github.com/unclecode/crawl4ai",
+  "summary": "Open-source crawler that turns pages into Markdown for LLMs. Self-host for free (Apache-2.0), or use the hosted API with 1,000 free credits a month.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Self-hosted",
+      "value": "Free, Apache-2.0; you cover hosting",
+      "quote": "Free, Apache-2.0. You cover hosting",
+      "source": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Hosted API",
+      "value": "1,000 free credits a month",
+      "quote": "1,000 free credits every month. No credit card required",
+      "source": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md"
+    },
+    {
+      "what": "Cloud paid plans",
+      "value": "Plans from $10",
+      "quote": "1,000 free credits a month; plans from $10",
+      "source": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md",
+      "kind": "paid"
+    },
+    {
+      "what": "Attribution (required)",
+      "value": "README says you must include a badge or text credit",
+      "quote": "When using Crawl4AI, you must include one of the following attribution methods:",
+      "source": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Attribution (recommended)",
+      "value": "README licence line says attribution is recommended via badges",
+      "quote": "attribution is recommended via the badges below",
+      "source": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md",
+      "title": "Crawl4AI README"
+    }
+  ],
+  "category": "search-scrape",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "1,000 free credits every month. No credit card required.",
+      "source": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/README.md"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "signup_url": "https://crawl4ai.com/",
+    "docs_url": "https://docs.crawl4ai.com"
+  }
+}

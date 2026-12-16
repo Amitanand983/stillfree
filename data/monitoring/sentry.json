@@ -1,0 +1,141 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "url": "https://sentry.io/",
+  "summary": "Error and performance monitoring. The free Developer plan includes 5,000 errors, with no extra volume allowed.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Errors (Developer)",
+      "value": "5,000",
+      "quote": "Errors 5,000",
+      "source": "https://sentry.io/pricing/",
+      "highlight": 1
+    },
+    {
+      "what": "Extra volume",
+      "value": "Not allowed on the free plan",
+      "quote": "The free Developer plan does not allow additional vol",
+      "source": "https://sentry.io/pricing/"
+    },
+    {
+      "what": "Users (Developer)",
+      "value": "1 user",
+      "quote": "Users 1 Unlimited Unlimited Unlimited",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "users",
+        "per": "cap"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Spans (all plans incl. Developer)",
+      "value": "5M included",
+      "quote": "Spans 5M 5M 5M",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Included volume table, row ‘Spans’. Columns: Telemetry type, Developer, Team, Business (Developer is free)"
+    },
+    {
+      "what": "Session replays (all plans incl. Developer)",
+      "value": "50 included",
+      "quote": "Session replays 50 50 50",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit",
+      "quote_context": "Included volume table, row ‘Session replays’. Columns: Telemetry type, Developer, Team, Business (Developer is free)"
+    },
+    {
+      "what": "Logs (all plans incl. Developer)",
+      "value": "5 GB included",
+      "quote": "Logs 5 GB 5 GB 5 GB",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit",
+      "quote_context": "Included volume table, row ‘Logs’. Columns: Telemetry type, Developer, Team, Business (Developer is free)"
+    },
+    {
+      "what": "Attachments (all plans incl. Developer)",
+      "value": "1 GB included",
+      "quote": "Attachments 1 GB 1 GB 1 GB",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit",
+      "quote_context": "Included volume table, row ‘Attachments’. Columns: Telemetry type, Developer, Team, Business (Developer is free)"
+    },
+    {
+      "what": "Uptime monitors (all plans incl. Developer)",
+      "value": "1 included",
+      "quote": "Uptime monitors 1 1 1",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "monitors",
+        "per": "cap"
+      },
+      "quote_context": "Included volume table, row ‘Uptime monitors’. Columns: Telemetry type, Developer, Team, Business (Developer is free)"
+    },
+    {
+      "what": "Custom dashboards (Developer)",
+      "value": "10",
+      "quote": "Custom dashboards 10 20 Unlimited Unlimited",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Projects (all plans)",
+      "value": "Unlimited",
+      "quote": "Unlimited projects",
+      "source": "https://sentry.io/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "At the quota",
+      "value": "Events and attachments over quota are not accepted",
+      "quote": "Events and attachments that exceed your quota will not be accepted",
+      "source": "https://docs.sentry.io/pricing/quotas/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Team plan",
+      "value": "$29 a month",
+      "quote": "Team $29/mo",
+      "source": "https://sentry.io/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://sentry.io/signup/",
+    "docs_url": "https://docs.sentry.io/"
+  },
+  "sources": [
+    {
+      "url": "https://sentry.io/pricing/",
+      "title": "Sentry pricing"
+    },
+    {
+      "url": "https://docs.sentry.io/pricing/quotas/",
+      "title": "Sentry pricing"
+    }
+  ],
+  "category": "monitoring",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

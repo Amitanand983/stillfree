@@ -1,0 +1,210 @@
+---
+// Full detail for one entry: used in the directory window and on entry pages.
+import type { Entry } from '../lib/data';
+import { FREE_TYPE, cardLabel, formatDate, host, isDownload, CONFIRMED_CHANGES } from '../lib/data';
+import { buildPrompt } from '../lib/prompt';
+import { profileUrl } from '../lib/github';
+import CopyButton from './CopyButton.astro';
+import TryIt from './TryIt.astro';
+import Logo from './Logo.astro';
+import Fact from './Fact.astro';
+import Tiles from './Tiles.astro';
+import Worth from './Worth.astro';
+import { Code } from 'astro:components';
+import { stillfreeTheme, LANG_NAME } from '../lib/code-theme';
+// preview: show the full prompt text under the button (entry pages); the homepage directory keeps just the button.
+// layout 'page': the entry's own page (big title, two columns on wide screens); 'compact': the directory window.
+// href: in the directory window, the name links to the entry's own page.
+interface Props { entry: Entry; headingLevel?: 'h1' | 'h2' | 'h3'; preview?: boolean; layout?: 'page' | 'compact'; href?: string }
+const { entry: e, headingLevel = 'h3', preview = true, layout = 'compact', href } = Astro.props;
+const page = layout === 'page';
+const history = CONFIRMED_CHANGES.filter(c => c.entryId === e.id && c.category === e.category).sort((a, b) => b.date.localeCompare(a.date));
+const H = headingLevel;
+const H2 = headingLevel === 'h1' ? 'h2' : headingLevel === 'h2' ? 'h3' : 'h4';
+const prompt = buildPrompt(e);
+const q = e.quickstart;
+const signupNote = [e.signup.card_required.value === false && 'no card', e.signup.phone_required.value === false && 'no phone'].filter(Boolean).join(', ');
+// Steps are built from checked fields only; markup is ours, URLs and names come from the entry.
+const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const link = (u: string, t: string) => `<a href="${attr(u)}" rel="noopener" target="_blank" class="tap-zone underline decoration-line underline-offset-4 hover:text-free">${attr(t)}</a>`;
+const steps: string[] = [];
+if (q) {
+  if (q.key_env) {
+    if (q.signup_url) steps.push(`Sign up at ${link(q.signup_url, host(q.signup_url))}${signupNote ? ` <span class="text-muted">(${signupNote})</span>` : ''}.`);
+    steps.push(`Create an API key and save it as <code class="rounded bg-paper px-1 font-mono text-code">${q.key_env}</code>.`);
+  } else if (q.signup_url && q.key_optional) steps.push(`No key needed to start. For a bigger allowance, get a free key at ${link(q.signup_url, host(q.signup_url))}.`);
+  else if (q.signup_url) steps.push(`Create a free account at ${link(q.signup_url, host(q.signup_url))}${signupNote ? ` <span class="text-muted">(${signupNote})</span>` : ''}.`);
+  else steps.push('No sign-up or API key needed.');
+  steps.push(e.snippet ? `Run the example below, then read the ${link(q.docs_url, 'official docs')}.` : `Follow the ${link(q.docs_url, 'official docs')}.`);
+}
+const facts = [
+  { label: 'Card', text: cardLabel(e).replace('Card: ', ''), fact: e.signup.card_required },
+  { label: 'Phone', text: e.signup.phone_required.value === null ? 'not stated' : e.signup.phone_required.value ? 'needed' : 'not needed', fact: e.signup.phone_required },
+  { label: 'Regions', text: e.regions.restricted.value === null ? 'not stated' : e.regions.restricted.value ? 'limited' : 'worldwide', fact: e.regions.restricted },
+];
+// The language badge already says Python or Shell, so drop it from the start of the label.
+const langName = e.snippet ? (LANG_NAME[e.snippet.language] ?? e.snippet.language) : '';
+const snipLabel = (e.snippet?.label ?? '').replace(new RegExp(`^${langName}[,:]?\\s*`, 'i'), '');
+// Facts grouped by kind, in reading order. A single group shows without a heading.
+const GROUPS: { kind: string; title: string }[] = [
+  { kind: 'limit', title: 'Free limits' }, { kind: 'eligibility', title: 'Who qualifies' },
+  { kind: 'overage', title: 'At the limit' }, { kind: 'paid', title: 'Paid plans' }, { kind: 'watch', title: 'Watch out' },
+];
+const groups = GROUPS.map((g) => ({ ...g, items: e.limits.filter((l) => (l.kind ?? 'limit') === g.kind) })).filter((g) => g.items.length);
+// Reading order: what you get, who qualifies, what to watch for, what happens at the limit.
+// Paid plans fold away under "When you outgrow it"; watch-outs sit in a highlighted box.
+const open = ['limit', 'eligibility', 'watch', 'overage'].map((k) => groups.find((g) => g.kind === k)).filter(Boolean) as typeof groups;
+const paid = groups.find((g) => g.kind === 'paid');
+const unstated = facts.filter((f) => f.fact.value === null).map((f) => f.label.toLowerCase());
+---
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class:list={['flex items-center', page ? 'gap-4' : 'gap-3.5']}>
+    <Logo id={e.id} name={e.name} class={page ? 'size-16' : 'size-12'} eager={page} />
+    <div>
+    <H class:list={['font-semibold', page ? 'text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.05] tracking-[-0.03em]' : 'text-xl tracking-tight']}>{href ? <a href={href} class="hover:text-free">{e.name}</a> : e.name}</H>
+    <a href={e.url} class="tap-zone text-sm text-muted underline decoration-line underline-offset-4 hover:text-ink" rel="noopener" target="_blank">{host(e.url)}</a>
+    </div>
+  </div>
+  <span class="rounded-full bg-free-soft px-2.5 py-1 text-xs font-medium text-free">{FREE_TYPE[e.free_type]}</span>
+</div>
+<p class:list={['max-w-[62ch] leading-relaxed', page ? 'mt-5 text-lg text-ink/85' : 'mt-3 text-base']}>{e.summary}</p>
+{e.use === 'personal' && <p class="warning-panel warning-text mt-3 inline-flex rounded-lg border px-3 py-2 text-sm font-medium">For personal or non-commercial use only</p>}
+{e.ends && (
+  <p class="mt-3 text-sm"><span data-ends={e.ends.date} class="expiry-badge rounded-md px-2 py-0.5 text-xs font-medium">Ends {formatDate(e.ends.date)}</span>
+    <span class="ml-1 text-muted"><span class="evidence">{e.ends.quote}</span><a href={e.ends.source} target="_blank" rel="noopener" class="tap-zone underline decoration-line underline-offset-2">{host(e.ends.source)}</a></span></p>
+)}
+
+<Tiles entry={e} compact={!page} />
+
+<div class:list={page && 'mt-2 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-10'}>
+<div class="min-w-0">
+{groups.length > 0 && (
+  <div class="mt-5 flex justify-end">
+    <button type="button" data-quotes-toggle class="tap-zone text-xs text-muted underline decoration-line underline-offset-4 hover:text-ink">Show all quotes</button>
+  </div>
+)}
+{open.map((g, gi) => g.kind === 'watch' ? (
+  <div class="warning-panel mt-4 rounded-xl border px-4 py-3">
+    <H2 class="warning-text text-sm font-semibold">Watch out</H2>
+    <dl class="mt-1 divide-y divide-[var(--color-warning-border)]">
+      {g.items.map((l) => <Fact l={l} small />)}
+    </dl>
+  </div>
+) : (
+  <div class:list={[gi === 0 ? 'mt-1' : 'mt-5']}>
+    <H2 class="mb-1 text-sm font-semibold">{g.title}</H2>
+    <dl class="divide-y divide-line border-y border-line">
+      {g.items.map((l) => <Fact l={l} />)}
+    </dl>
+  </div>
+))}
+{paid && (
+  <details class="group/paid mt-5 rounded-xl border border-line">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold hover:text-free">
+      <span>When you outgrow it <span class="font-normal text-muted">· {paid.items.length} paid {paid.items.length === 1 ? 'option' : 'options'}</span></span>
+      <svg viewBox="0 0 12 12" class="size-3 shrink-0 transition-transform group-open/paid:rotate-180" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </summary>
+    <dl class="divide-y divide-line border-t border-line px-4">
+      {paid.items.map((l) => <Fact l={l} />)}
+    </dl>
+  </details>
+)}
+
+{!isDownload(e) && <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+  {facts.map((f) => (
+    <li class={`rounded-md border px-2.5 py-1 ${f.fact.value === null ? 'border-dashed border-line text-muted' : 'border-line'}`} title={f.fact.quote ?? 'Not stated on the provider’s official pages'}>
+      {f.label}: {f.text}
+    </li>
+  ))}
+</ul>}
+{(e.signup.notes || e.regions.notes) && <p class="mt-3 max-w-[62ch] text-sm leading-relaxed text-muted">{e.signup.notes} {e.regions.notes}</p>}
+{page && !isDownload(e) && <p class="mt-5 text-sm">Compare the published limits with your needs. <a href="/fit" class="tap-zone font-medium text-free underline underline-offset-4">Check project fit →</a></p>}
+
+<section class="glass-panel mt-8 rounded-2xl border border-line p-5 max-sm:p-3">
+  <H2 class="text-sm font-semibold">Get started</H2>
+  {q && (
+    <ol class="mt-2 space-y-1.5 text-sm leading-relaxed">
+      {steps.map((st, i) => <li class="flex gap-2.5"><span class="shrink-0 text-muted">{i + 1}.</span><span set:html={st} /></li>)}
+    </ol>
+  )}
+  {e.snippet && (
+    <div class="snippet glass-panel mt-3 overflow-hidden rounded-xl border border-line">
+      <div class="flex items-center justify-between gap-2 border-b border-line bg-paper/60 px-3 py-2 max-sm:px-2.5">
+        <span class="flex min-w-0 items-center gap-2 text-xs text-muted">
+          <span class="shrink-0 rounded-md border border-line bg-sheet px-1.5 py-0.5 font-medium text-ink">{langName}</span>
+          <span class="truncate">{snipLabel}</span>
+        </span>
+        <CopyButton text={e.snippet.code} />
+      </div>
+      <Code code={e.snippet.code} lang={e.snippet.language as any} theme={stillfreeTheme as any} />
+    </div>
+  )}
+  {e.try_it && preview && <TryIt entry={e} />}
+  <div class="mt-3 rounded-xl border border-line bg-paper/60 p-3 max-sm:p-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-sm"><span class="font-medium">Using an AI coding agent?</span> <span class="text-muted">Copy a prompt with the checked limits and sources.</span></p>
+      <CopyButton text={prompt} label="Copy as AI prompt" class="border-free text-free hover:border-free hover:bg-free hover:text-sheet" />
+    </div>
+    {preview && <details class="group mt-2">
+      <summary class="tap-zone cursor-pointer text-xs text-muted hover:text-ink">See the prompt</summary>
+      <pre class="mt-2 max-h-72 overflow-auto rounded-lg border border-line bg-sheet p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">{prompt}</pre>
+    </details>}
+  </div>
+</section>
+<Worth entry={e} heading={H2} />
+{history.length > 0 && <section class="glass-panel mt-8 rounded-2xl border border-line p-5">
+  <H2 class="font-semibold">History: what changed here</H2>
+  <ul class="mt-3 divide-y divide-line text-sm">{history.map(c => <li class="py-2"><time datetime={c.date} class="text-muted">{formatDate(c.date)}</time> · <a href={`/changes/${c.id}/`} class="tap-zone text-free underline underline-offset-4">{c.fact}: {c.old.value || 'Not recorded'} → {c.new.value}</a><div class="mt-1 text-xs text-muted"><a href={c.source} target="_blank" rel="noopener" class="tap-zone underline decoration-line underline-offset-2">Source: {host(c.source)}</a></div></li>)}</ul>
+</section>}
+</div>
+{page && (
+  <aside aria-label="Provider actions" class="glass-panel glass-strong mt-6 rounded-2xl border border-line p-4 lg:sticky lg:top-24 lg:mt-5">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Make your decision</p>
+    <div class="mt-3 grid gap-2 text-sm font-medium">
+      <a href={e.url} target="_blank" rel="noopener" class="btn-primary rounded-lg px-4 py-3 text-center">Official website ↗</a>
+      {q && <a href={q.docs_url} target="_blank" rel="noopener" class="btn-glass rounded-lg px-4 py-3">Quickstart docs ↗</a>}
+      <a href="/fit" class="btn-glass rounded-lg px-4 py-3">Will it fit your project? →</a>
+      <a href={`/compare?ids=${encodeURIComponent(e.id)}`} class="btn-glass rounded-lg px-4 py-3">Compare providers →</a>
+    </div>
+    <p class="mt-4 text-xs leading-relaxed text-muted">Checked {formatDate(e.last_verified)}. Check the provider's page before relying on a limit.</p>
+  </aside>
+)}
+</div>
+
+<p class="mt-4 text-sm text-muted">
+  Checked {formatDate(e.last_verified)} against {e.sources.length === 1 ? 'the provider’s page' : `${e.sources.length} provider pages`}.
+  {!isDownload(e) && unstated.length > 0 && ` Not stated by the provider: ${unstated.join(', ')}.`}
+</p>
+<p class="mt-1 text-xs text-muted">
+  How this was checked: {e.verified_by === 'manual'
+    ? 'a person read each quote on the provider’s page in a browser (the page needs JavaScript, so our script can’t read it).'
+    : e.verified_by === 'agent+review'
+      ? 'an AI helper pulled the quotes from the provider’s pages, a person reviewed each one, and a script confirmed every quote is on its page.'
+      : 'an AI helper pulled the quotes; not yet reviewed by a person.'}
+  {' '}{e.verified_by === 'manual' ? 'A script also looks for each quote every day; any it can’t read is checked again by hand.' : 'A script looks for every quote on its page again each day.'}
+</p>
+{e.added_by && <p class="mt-1 text-xs text-muted">Added by <a href={profileUrl(e.added_by)} target="_blank" rel="noopener" class="tap-zone underline decoration-line underline-offset-4 hover:text-free">@{e.added_by}</a> on GitHub.</p>}
+<details class="mt-4 rounded-xl border border-line px-4 py-3">
+  <summary class="cursor-pointer text-sm font-semibold hover:text-free">Sources checked</summary>
+  <ul class="mt-3 space-y-2 text-sm">
+    {e.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener" class="tap-zone underline decoration-line underline-offset-4 hover:text-free">{source.title}</a> <span class="text-muted">· {host(source.url)}</span></li>)}
+  </ul>
+</details>
+
+<style is:global>
+  details > summary.list-none::-webkit-details-marker { display: none; }
+  .snippet pre.astro-code { margin: 0; padding: 0.75rem 0.875rem; overflow-x: auto; font-family: var(--font-mono); font-size: var(--text-code); line-height: 1.65; }
+</style>
+
+<script>
+  // One button opens or closes every quote in this entry. Delegated, so previews loaded later work too.
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-quotes-toggle]');
+    if (!b) return;
+    const root = b.closest('[data-detail]') ?? document.querySelector('main') ?? document;
+    const quotes = [...root.querySelectorAll<HTMLDetailsElement>('details[data-quote]')];
+    const openAll = quotes.some((d) => !d.open);
+    quotes.forEach((d) => (d.open = openAll));
+    b.textContent = openAll ? 'Hide quotes' : 'Show all quotes';
+  });
+</script>

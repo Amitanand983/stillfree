@@ -1,0 +1,114 @@
+{
+  "id": "notion-education",
+  "name": "Notion Education plan",
+  "url": "https://www.notion.com/product/notion-for-education",
+  "summary": "Free Notion Education plan (everything in Plus, more sharing, longer history) for college and university students with a school email. Re-verify yearly; no set end date.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Education plan: everything in Plus, plus more sharing and page history",
+      "quote": "Notion Education plan offers everything in our Plus plan + increased sharing & collaboration capabilities and longer page history.",
+      "source": "https://education.github.com/pack"
+    },
+    {
+      "what": "Who qualifies",
+      "value": "College or university students with a school email",
+      "quote": "You’re a student or educator at an accredited college or university.",
+      "source": "https://www.notion.com/product/notion-for-education",
+      "highlight": 3
+    },
+    {
+      "what": "How long",
+      "value": "No set end date; verify once a year",
+      "quote": "There is no set end date.",
+      "source": "https://www.notion.com/product/notion-for-education"
+    },
+    {
+      "what": "Proof",
+      "value": "School email only, no student IDs",
+      "quote": "We don’t accept student IDs or other documentation to verify.",
+      "source": "https://www.notion.com/product/notion-for-education"
+    },
+    {
+      "what": "File storage",
+      "value": "10 GB of file storage per workspace",
+      "quote": "file uploads, 10 GB of file storage, more features to customize and publish your site, and 30-day version history.",
+      "source": "https://notion.com/help/notion-for-education",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Guests",
+      "value": "Up to 100 guests per workspace",
+      "quote": "Individual students and teachers can upgrade to the Education Plan for free, and can work with up to 100 guests in their workspace.",
+      "source": "https://notion.com/help/notion-for-education",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Verification",
+      "value": "Verify once a year with a school email",
+      "quote": "To stay on the plan, verify your student status once a year with your school email.",
+      "source": "https://notion.com/help/notion-for-education",
+      "kind": "watch"
+    },
+    {
+      "what": "Lapsed verification",
+      "value": "Workspace drops to the Free Plan (512 MB of file storage)",
+      "quote": "If you can no longer verify with a valid education email, your workspace (including all your content) moves to the Free Plan.",
+      "source": "https://notion.com/help/notion-for-education",
+      "kind": "watch"
+    },
+    {
+      "what": "One claim per school email",
+      "value": "Each school email claims the plan once, for one workspace",
+      "quote": "Each school email can claim the Education Plan once, for one workspace.",
+      "source": "https://notion.com/help/notion-for-education",
+      "kind": "watch"
+    },
+    {
+      "what": "Upgrading ends eligibility",
+      "value": "Moving that workspace to Plus, Business or Enterprise ends Education eligibility",
+      "quote": "Upgrading it to a Plus, Business, or Enterprise plan permanently ends that workspace's Education eligibility.",
+      "source": "https://notion.com/help/notion-for-education",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.notion.com/product/notion-for-education",
+      "title": "Notion for Education"
+    },
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://notion.com/help/notion-for-education",
+      "title": "Notion Education plan docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

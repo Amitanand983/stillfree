@@ -1,0 +1,39 @@
+---
+import { OPEN_SOURCE } from '../lib/data';
+const faq = [
+  ['How do you check an entry?', 'We read the provider’s own pricing page, docs or licence, copy the exact line that states each limit, and run a script that confirms the line is still on that page. Pages that only load in a browser are checked by hand.'],
+  ['What does “not stated” mean?', 'The provider’s page doesn’t say, for example, whether a card is needed. We leave it blank rather than guess.'],
+  ['How often is it checked?', 'Every day a script re-fetches every source page and confirms each quote is still there; entries that pass get a new check date, and anything that fails is checked by hand. Every entry shows the date it was last checked, and anything that ended or shrank goes under What changed (also as an RSS feed).'],
+  ['Why isn’t my favourite provider here?', 'Either we couldn’t find a free offer stated on an official page, or nobody has added it yet. ' + (OPEN_SOURCE ? 'stillfree is open source: suggest it or add it yourself from the Contribute page.' : 'Suggest it to @meowsbyamit on X and we’ll check it.')],
+  ['Can I add or fix an entry?', OPEN_SOURCE ? 'Yes. Open an issue or a pull request on GitHub. Every limit needs an exact quote from the provider’s own page; CI checks it.' : 'Pull requests are coming soon. For now, send the provider’s page to @meowsbyamit on X; every limit still needs an exact quote from that page before it goes in.'],
+  ['Can I use the data?', 'Yes. The data is CC BY 4.0 and the code is MIT. Download everything from /api/entries.json, and please credit stillfree.dev with a link.'],
+];
+---
+<section id="faq" class="mx-auto grid max-w-6xl scroll-mt-6 gap-x-12 gap-y-6 px-5 pt-16 sm:pt-28 sm:px-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+  <div>
+    <h2 class="text-3xl font-semibold tracking-tight">Questions</h2>
+    <p class="mt-2 max-w-[56ch] text-muted">How the checking works, and what you can do with the data.</p>
+  </div>
+  <div class="divide-y divide-line border-y border-line max-sm:grid max-sm:gap-2 max-sm:divide-y-0 max-sm:border-y-0">
+    {faq.map(([q, a]) => (
+      <details class="faq group max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-sheet max-sm:px-4 max-sm:open:border-free/60">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium hover:text-free max-sm:min-h-14 max-sm:gap-4 max-sm:py-3.5 max-sm:text-base max-sm:leading-snug [&::-webkit-details-marker]:hidden">
+          {q}
+          <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-200 group-open:rotate-45 group-hover:border-free group-hover:text-free">
+            <svg viewBox="0 0 12 12" class="size-3"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+        </summary>
+        <p class="max-w-[62ch] pb-5 leading-relaxed text-ink/75 max-sm:pb-4 max-sm:text-[0.95rem]">{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  /* Phones: smooth open and close where the browser can animate a details panel; others just open. */
+  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 280ms var(--ease-ui), opacity 220ms ease, content-visibility 280ms allow-discrete; }
+    .faq[open]::details-content { block-size: auto; opacity: 1; }
+  }
+  @media (max-width: 639px) { .faq summary { -webkit-tap-highlight-color: transparent; } .faq summary:active { color: var(--color-free); } }
+</style>

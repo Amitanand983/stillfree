@@ -1,0 +1,100 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import CopyButton from '../../components/CopyButton.astro';
+import { STACKS, stackPrompt, type Stack } from '../../lib/stacks';
+import { FREE_TYPE, cardLabel, formatDate, host } from '../../lib/data';
+import { restrictionFact } from '../../lib/restriction';
+
+export function getStaticPaths() {
+  return STACKS.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: Stack };
+const prompt = stackPrompt(s);
+const others = STACKS.filter((x) => x.id !== s.id);
+import ShareRow from '../../components/ShareRow.astro';
+---
+<Layout title={`${s.title} on free tiers | stillfree.dev`} description={`${s.summary} Built from ${s.parts.map((p) => p.e.name).join(', ')}, with every free limit quoted from the source.`} image={`/og/stacks/${s.id}.png`} jsonld={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Free stacks', item: 'https://stillfree.dev/stacks/' }, { '@type': 'ListItem', position: 2, name: s.title }] }}>
+  <main class="mx-auto max-w-3xl px-5 pt-6 pb-24 sm:px-8">
+    <a href="/stacks" class="tap-zone text-sm text-muted underline decoration-line underline-offset-4 hover:text-ink">All free stacks</a>
+    <h1 class="mt-6 text-[clamp(2rem,5vw,3rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{s.title}</h1>
+    <p class="mt-3 max-w-[56ch] text-lg text-muted">{s.summary}</p>
+    <p class="mt-4 text-sm text-muted">
+      {s.parts.length} services.
+      {s.cardNeeded.length > 0 && ` A card is needed for ${s.cardNeeded.map((e) => e.name).join(', ')}.`}
+      {s.noCard.length > 0 && ` No card needed for ${s.noCard.map((e) => e.name).join(', ')}.`}
+      {s.cardNotStated.length > 0 && ` ${s.cardNotStated.length === 1 ? 'Its' : 'Their'} pages don’t say whether ${s.cardNotStated.map((e) => e.name).join(', ')} ${s.cardNotStated.length === 1 ? 'needs' : 'need'} a card.`}
+      {' '}Oldest check {formatDate(s.checked)}.
+    </p>
+    {s.personal.length > 0 && (
+      <p class="mt-2 text-sm font-medium">Not for a commercial product as it stands: {s.personal.map((e) => e.name).join(', ')} {s.personal.length === 1 ? 'is' : 'are'} free for personal or non-commercial use only.</p>
+    )}
+    <ShareRow class="mt-5" path={`/stacks/${s.id}/`} text={`${s.title} on free tiers: ${s.parts.map((p) => p.e.name).join(' + ')}.`} />
+
+    <ol class="stack mt-10">
+      {s.parts.map((p, i) => {
+        const l = p.l;
+        const r = restrictionFact(p.e);
+        return (
+          <li class="relative pb-6 pl-14 last:pb-0">
+            <span class="absolute top-1 left-0"><Logo id={p.e.id} name={p.e.name} class="size-10" /></span>
+            <div class="glass-panel rounded-2xl border border-line p-5">
+              <p class="text-sm text-muted">{p.role}</p>
+              <div class="mt-0.5 flex flex-wrap items-baseline justify-between gap-2">
+                <a href={`/${p.e.category}/${p.e.id}`} class="text-lg font-semibold hover:text-free">{p.e.name}</a>
+                <span class="rounded-full bg-free-soft px-2.5 py-0.5 text-xs font-medium text-free">{FREE_TYPE[p.e.free_type]}</span>
+              </div>
+              <p class="mt-2 text-base leading-relaxed">{p.why}</p>
+              {p.e.use === 'personal' && (
+                <div class="danger-panel mt-3 rounded-lg px-3 py-2 text-sm">
+                  <p class="font-medium text-[var(--color-danger-fg)]">Personal or non-commercial use only</p>
+                  {r && <p class="mt-1 leading-relaxed text-ink/80"><span class="evidence">{r.quote}</span><a href={r.source} rel="noopener" target="_blank" class="tap-zone whitespace-nowrap text-muted underline decoration-line underline-offset-2 hover:text-ink">{host(r.source)}</a></p>}
+                </div>
+              )}
+              <div class="mt-4 border-t border-line pt-3">
+                <p class="text-sm text-muted">{l.what}</p>
+                <p class="font-semibold">{l.value}</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink/80"><span class="evidence">{l.quote}</span><a href={l.source} rel="noopener" target="_blank" class="tap-zone whitespace-nowrap text-muted underline decoration-line underline-offset-2 hover:text-ink">{host(l.source)}</a></p>
+              </div>
+              <p class="mt-3 text-sm text-muted">{!['open-source', 'open-weights'].includes(p.e.free_type) && `${cardLabel(p.e)}. `}<a href={`/${p.e.category}/${p.e.id}`} class="tap-zone underline decoration-line underline-offset-4 hover:text-ink">All limits and how to start</a></p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+
+    <section class="mt-10 rounded-2xl border border-line bg-paper/60 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p><span class="font-medium">Build it with an AI coding agent.</span> <span class="text-muted">One prompt with every part, its checked limits and sources.</span></p>
+        <CopyButton text={prompt} label="Copy the stack as AI prompt" class="border-free text-free hover:bg-free hover:text-sheet" />
+      </div>
+      <details class="mt-3">
+        <summary class="cursor-pointer text-xs text-muted hover:text-ink">See the prompt</summary>
+        <pre class="mt-2 max-h-80 overflow-auto rounded-lg border border-line bg-sheet p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap">{prompt}</pre>
+      </details>
+    </section>
+
+    {s.swaps.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold">Good swaps</h2>
+        <p class="mt-1 text-sm text-muted">Other free options that fill the same roles.</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {s.swaps.map((e) => (
+            <li><a href={`/${e.category}/${e.id}`} class="flex items-center gap-2 btn-glass rounded-full py-1 pr-3.5 pl-1 text-sm"><Logo id={e.id} name={e.name} class="size-7" />{e.name}{e.use === 'personal' && <span class="text-xs text-muted">personal use only</span>}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="mt-12 border-t border-line pt-8">
+      <h2 class="text-lg font-semibold">More free stacks</h2>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+        {others.map((o) => <li><a href={`/stacks/${o.id}`} class="block glow-card rounded-2xl border border-line px-4 py-3 hover:border-free"><span class="font-medium">{o.title}</span><span class="block text-sm text-muted">{o.parts.map((p) => p.e.name).join(' + ')}</span></a></li>)}
+      </ul>
+    </section>
+  </main>
+</Layout>
+<style>
+  /* A thin line joins the parts, so the page reads as one stack. */
+  .stack > li:not(:last-child)::before { content: ''; position: absolute; left: 1.25rem; top: 3rem; bottom: 0.25rem; width: 1px; background: var(--color-line); }
+</style>

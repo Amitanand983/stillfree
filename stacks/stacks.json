@@ -1,0 +1,246 @@
+[
+  {
+    "id": "ai-chat-app",
+    "title": "An AI chat app",
+    "summary": "A web app where users sign in and chat with an open model, with email and error alerts.",
+    "parts": [
+      {
+        "role": "Starter code",
+        "entry": "nextjs-examples",
+        "why": "Official examples to start from, including AI and auth ones."
+      },
+      {
+        "role": "Hosting",
+        "entry": "vercel",
+        "why": "Runs Next.js with no extra setup. Hobby is for personal, non-commercial use only; for a paid product, swap in Cloudflare Pages."
+      },
+      {
+        "role": "Model",
+        "entry": "groq",
+        "why": "OpenAI-compatible, so most chat libraries work by changing the base URL."
+      },
+      {
+        "role": "Database and sign-in",
+        "entry": "supabase",
+        "limit": "Database (Free)",
+        "why": "Postgres and auth in one place, so chat history and users live together."
+      },
+      {
+        "role": "Email",
+        "entry": "resend",
+        "why": "Sign-up and reset emails with one HTTP call."
+      },
+      {
+        "role": "Error tracking",
+        "entry": "sentry",
+        "limit": "Errors (Developer)",
+        "why": "Catches the errors users hit before they tell you."
+      }
+    ],
+    "swaps": [
+      "google-gemini",
+      "openrouter",
+      "neon",
+      "clerk",
+      "cloudflare-pages"
+    ]
+  },
+  {
+    "id": "rag-search",
+    "title": "AI search over web pages",
+    "summary": "Fetch pages, store them as embeddings, and answer questions with sources.",
+    "parts": [
+      {
+        "role": "Page fetching",
+        "entry": "jina-reader",
+        "why": "Turns any URL into clean text for a model, and works without a key to start."
+      },
+      {
+        "role": "Crawling more pages",
+        "entry": "firecrawl",
+        "limit": "Free credits",
+        "why": "For whole sites rather than single pages."
+      },
+      {
+        "role": "Embeddings",
+        "entry": "pinecone",
+        "limit": "Embedding tokens per month per model (Starter)",
+        "why": "Its hosted models turn each page into vectors to store in Qdrant. Or keep the vectors in Pinecone too and skip Qdrant."
+      },
+      {
+        "role": "Vector store",
+        "entry": "qdrant",
+        "limit": "Capacity (Free cluster)",
+        "why": "A hosted free cluster, so there is nothing to run yourself."
+      },
+      {
+        "role": "Model",
+        "entry": "google-gemini",
+        "limit": "Per-model free rate limits",
+        "why": "Free input and output tokens on many models, which suits long retrieved context."
+      },
+      {
+        "role": "API hosting",
+        "entry": "cloudflare-workers",
+        "why": "A small serverless API in front of the store and the model."
+      }
+    ],
+    "swaps": [
+      "tavily",
+      "exa",
+      "weaviate-cloud",
+      "groq"
+    ]
+  },
+  {
+    "id": "voice-agent",
+    "title": "A voice assistant",
+    "summary": "Speech in, an answer from a model, speech out.",
+    "parts": [
+      {
+        "role": "Speech to text",
+        "entry": "deepgram",
+        "why": "Free credit that does not expire, for transcribing audio files or streams."
+      },
+      {
+        "role": "Model",
+        "entry": "groq",
+        "why": "Fast responses help a conversation feel natural."
+      },
+      {
+        "role": "Text to speech",
+        "entry": "elevenlabs",
+        "why": "A free API plan with text-to-speech characters for spoken replies."
+      },
+      {
+        "role": "Server",
+        "entry": "render",
+        "why": "A free web service to hold the conversation loop. It sleeps when idle, so the first reply can be slow."
+      }
+    ],
+    "swaps": [
+      "assemblyai",
+      "gladia",
+      "cartesia",
+      "google-gemini",
+      "fly-io"
+    ]
+  },
+  {
+    "id": "saas-starter",
+    "title": "A SaaS side project",
+    "summary": "A marketing site and app with sign-in, a database, email, CI and uptime alerts.",
+    "parts": [
+      {
+        "role": "Starter code",
+        "entry": "astro-examples",
+        "why": "Fast static pages for the marketing site and docs."
+      },
+      {
+        "role": "Hosting",
+        "entry": "cloudflare-pages",
+        "why": "Static pages plus functions for the app's API."
+      },
+      {
+        "role": "Database",
+        "entry": "neon",
+        "limit": "Storage (Free)",
+        "why": "Serverless Postgres on a free plan with no time limit."
+      },
+      {
+        "role": "Sign-in",
+        "entry": "clerk",
+        "why": "Hosted sign-in screens and user management."
+      },
+      {
+        "role": "Email",
+        "entry": "resend",
+        "why": "Transactional email for receipts and password resets."
+      },
+      {
+        "role": "CI",
+        "entry": "github-actions",
+        "why": "Tests and deploys on every push."
+      },
+      {
+        "role": "Uptime alerts",
+        "entry": "better-stack",
+        "limit": "Monitors (Free)",
+        "why": "Tells you when the site is down."
+      }
+    ],
+    "swaps": [
+      "nextjs-examples",
+      "netlify",
+      "supabase",
+      "auth0",
+      "postmark",
+      "sentry"
+    ]
+  },
+  {
+    "id": "data-dashboard",
+    "title": "A data dashboard that updates itself",
+    "summary": "A scheduled job pulls a public API into a database and rebuilds a static dashboard.",
+    "parts": [
+      {
+        "role": "Data source",
+        "entry": "open-meteo",
+        "why": "Weather data with no key, as an example of a public API."
+      },
+      {
+        "role": "Scheduled job",
+        "entry": "github-actions",
+        "why": "A cron workflow fetches new data on a schedule."
+      },
+      {
+        "role": "Storage",
+        "entry": "turso",
+        "why": "A small SQLite database the job writes to and the site reads."
+      },
+      {
+        "role": "Hosting",
+        "entry": "github-pages",
+        "why": "Publishes the rebuilt static dashboard from the same repo."
+      },
+      {
+        "role": "Job monitoring",
+        "entry": "healthchecks-io",
+        "why": "Alerts you when the scheduled job stops running."
+      }
+    ],
+    "swaps": [
+      "exchangerate-api",
+      "coingecko-api",
+      "hacker-news-api",
+      "cloudflare-d1",
+      "cloudflare-pages"
+    ]
+  },
+  {
+    "id": "ml-experiments",
+    "title": "Train a model and demo it",
+    "summary": "Experiment on free notebook GPUs, then share a live demo.",
+    "parts": [
+      {
+        "role": "Training",
+        "entry": "kaggle-notebooks",
+        "why": "A weekly GPU quota on a dependable P100."
+      },
+      {
+        "role": "Quick experiments",
+        "entry": "google-colab",
+        "why": "Fast to start, though free GPUs are not guaranteed."
+      },
+      {
+        "role": "Live demo",
+        "entry": "huggingface-zerogpu",
+        "why": "Host a demo Space on shared GPUs with a free daily quota."
+      }
+    ],
+    "swaps": [
+      "modal",
+      "paperspace-gradient"
+    ]
+  }
+]

@@ -1,0 +1,177 @@
+{
+  "id": "speechmatics",
+  "name": "Speechmatics",
+  "url": "https://www.speechmatics.com/",
+  "summary": "$100 of sign-up credit for speech to text, plus the first 1 million characters of text to speech free. Credits last 12 months.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Sign-up credit",
+      "value": "$100",
+      "quote": "$100 in credits",
+      "source": "https://www.speechmatics.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Text to speech",
+      "value": "First 1 million characters free",
+      "quote": "First 1 million characters free (about 20 hours of speech)",
+      "source": "https://www.speechmatics.com/pricing",
+      "n": {
+        "amount": 1000000,
+        "unit": "characters",
+        "per": "once"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Credit expiry",
+      "value": "12 months",
+      "quote": "Sign-up bonus, credit-pack credits and annual subscription credits last 12 months",
+      "source": "https://www.speechmatics.com/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Real-time concurrency (Free)",
+      "value": "2 sessions",
+      "quote": "Self-serve plans support 50 concurrent Real-time sessions (2 on Free)",
+      "source": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "what": "Free plan card",
+      "value": "No payment card needed on Free",
+      "quote": "Get started with a $100 credit grant at no cost, with no payment card required.",
+      "source": "https://docs.speechmatics.com/administration/plans",
+      "kind": "limit"
+    },
+    {
+      "what": "At the free limit",
+      "value": "API access is paused once the credits run out",
+      "quote": "If you’re on the free tier, your API access will be paused once your credits run out.",
+      "source": "https://speechmatics.com/pricing",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Pre-recorded job submissions per second",
+      "value": "10 new jobs a second (recommended maximum)",
+      "quote": "10 new jobs per second (POST API calls)",
+      "source": "https://docs.speechmatics.com/speech-to-text/batch/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "jobs",
+        "per": "second"
+      }
+    },
+    {
+      "what": "Rate-limit response (pre-recorded)",
+      "value": "Excess requests may fail with HTTP 429",
+      "quote": "some of these requests may fail with the response HTTP 429 - Rate Limited",
+      "source": "https://docs.speechmatics.com/speech-to-text/batch/limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Data retention (pre-recorded)",
+      "value": "Audio, transcripts and config kept 7 days, then 404 expired",
+      "quote": "Audio files, transcripts, and configuration data are stored in the Speechmatics Batch SaaS for 7 days.",
+      "source": "https://docs.speechmatics.com/speech-to-text/batch/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Max file size in request body",
+      "value": "Under 1 GB (use a URL for larger files)",
+      "quote": "the file must be less than 1 GB in size or the job will be rejected.",
+      "source": "https://docs.speechmatics.com/speech-to-text/batch/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Pay as you go after credits (Pro)",
+      "value": "Add a card; usage charged monthly after granted credits",
+      "quote": "Once your granted credits are used up, further usage is charged to your payment card on the first of each month for the previous month's usage.",
+      "source": "https://docs.speechmatics.com/administration/plans",
+      "kind": "paid"
+    },
+    {
+      "what": "Text to speech after the free million",
+      "value": "$0.011 per 1,000 characters",
+      "quote": "$0.011per 1,000 characters",
+      "source": "https://speechmatics.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Training data only if you opt in",
+      "value": "Real-time data not stored; pre-recorded auto-deleted after 7 days; not used for training unless you opt in",
+      "quote": "Pre-recorded data auto-deletes after 7 days or sooner via the API, and your data is never used to improve our models.",
+      "source": "https://speechmatics.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Older accounts: transition credit",
+      "value": "Accounts created before 1 August 2026 get a one-time $25 credit",
+      "quote": "Accounts created before 1 August 2026 receive a one-time $25 transition credit.",
+      "source": "https://docs.speechmatics.com/administration/plans",
+      "kind": "eligibility",
+      "n": {
+        "amount": 25,
+        "unit": "credits_usd",
+        "per": "once",
+        "scope": "older-accounts"
+      }
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://portal.speechmatics.com/settings/api-keys/",
+    "docs_url": "https://docs.speechmatics.com/api-ref/batch/create-a-new-job",
+    "key_env": "SPEECHMATICS_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Submit a local audio file as a batch job (EU endpoint).\ncurl -L -X POST \"https://eu1.asr.api.speechmatics.com/v2/jobs\" \\\n  -H \"Authorization: Bearer $SPEECHMATICS_API_KEY\" \\\n  -F data_file=@audio.wav \\\n  -F config='{\"type\": \"transcription\", \"transcription_config\": {\"language\": \"en\"}}'",
+    "base_url_quote": "https://eu1.asr.api.speechmatics.com/v2/jobs",
+    "base_url_source": "https://docs.speechmatics.com/api-ref/batch/create-a-new-job"
+  },
+  "sources": [
+    {
+      "url": "https://www.speechmatics.com/pricing",
+      "title": "Speechmatics pricing"
+    },
+    {
+      "url": "https://docs.speechmatics.com/administration/plans",
+      "title": "Speechmatics docs"
+    },
+    {
+      "url": "https://speechmatics.com/pricing",
+      "title": "Speechmatics pricing"
+    },
+    {
+      "url": "https://docs.speechmatics.com/speech-to-text/batch/limits",
+      "title": "Speechmatics docs"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Get started with a $100 credit grant at no cost, with no payment card required.",
+      "source": "https://docs.speechmatics.com/administration/plans"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

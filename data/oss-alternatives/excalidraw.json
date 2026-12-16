@@ -1,0 +1,57 @@
+{
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "url": "https://github.com/excalidraw/excalidraw",
+  "summary": "Open-source virtual whiteboard with a hand-drawn style; use it at excalidraw.com, self-host it or embed it. MIT.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "MIT",
+      "quote": "Free and open source**: MIT licensed",
+      "source": "https://raw.githubusercontent.com/excalidraw/excalidraw/master/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Excalidraw CLI",
+      "value": "Free, no account needed",
+      "quote": "free and without an account",
+      "source": "https://github.com/excalidraw/excalidraw",
+      "kind": "limit"
+    },
+    {
+      "what": "Excalidraw+ trial",
+      "value": "14-day free trial of the paid Excalidraw+ workspace",
+      "quote": "Try Excalidraw+ free for 14 days",
+      "source": "https://github.com/excalidraw/excalidraw",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/master/README.md",
+      "title": "Excalidraw README"
+    },
+    {
+      "url": "https://github.com/excalidraw/excalidraw",
+      "title": "Excalidraw docs"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "zed",
+  "name": "Zed",
+  "url": "https://zed.dev/",
+  "summary": "The Personal plan is free forever, with unlimited use of your own API keys or external agents. Zed-hosted AI needs Pro.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Editor (Personal)",
+      "value": "Free forever",
+      "quote": "The next-generation code editor. Free forever.",
+      "source": "https://zed.dev/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "AI with your own keys (Personal)",
+      "value": "Unlimited with your API keys or external agents",
+      "quote": "Unlimited use with your API keys or external agents like Claude Agent, Codex CLI, and more",
+      "source": "https://zed.dev/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Pro trial",
+      "value": "14 days, $5 of usage, no card",
+      "quote": "We offer a 14-day free trial of Pro with $5 of GPT-6 Luna usage and unlimited accepted edit predictions. No credit card is required.",
+      "source": "https://zed.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$5 of tokens included, usage-based billing beyond $5",
+      "quote": "Unlimited edit predictions * $5 of tokens included * Usage-based billing beyond $5",
+      "source": "https://zed.dev/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://zed.dev/pricing",
+      "title": "Zed pricing"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

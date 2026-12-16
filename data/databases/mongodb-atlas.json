@@ -1,0 +1,153 @@
+{
+  "id": "mongodb-atlas",
+  "name": "MongoDB Atlas M0",
+  "url": "https://www.mongodb.com/atlas",
+  "summary": "Free-forever M0 cluster: 512 MB storage, up to 100 operations a second. No backups on the free tier.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Storage (M0)",
+      "value": "512 MB",
+      "quote": "Atlas’s free tier includes 512 MB of storage, 32MB of sort memory, and up to 100 operations per second",
+      "source": "https://www.mongodb.com/pricing",
+      "n": {
+        "amount": 0.512,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Backups",
+      "value": "Not on the free tier",
+      "quote": "Note that backup services are not available for the Free tier",
+      "source": "https://www.mongodb.com/pricing"
+    },
+    {
+      "what": "Data transfer (Free)",
+      "value": "10 GB in and 10 GB out per rolling 7 days",
+      "quote": "Free clusters: 10 GB in and 10 GB out per period",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Connections (Free)",
+      "value": "500 at most",
+      "quote": "Free clusters can only have a maximum of 500 connections.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "limit"
+    },
+    {
+      "what": "Databases and collections (Free)",
+      "value": "100 databases and 500 collections",
+      "quote": "Free clusters can have a maximum of 100 databases and 500 collections total.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "limit"
+    },
+    {
+      "what": "Free clusters per project",
+      "value": "One",
+      "quote": "You can deploy at most one Free cluster per Atlas project.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "limit"
+    },
+    {
+      "what": "Sort in memory (Free)",
+      "value": "32 MB",
+      "quote": "Free clusters sort in memory limit is 32 MB.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "limit"
+    },
+    {
+      "what": "Backups (Free)",
+      "value": "Daily snapshot, up to four kept, as a private preview feature only",
+      "quote": "When you enable Free cluster backups, Atlas takes a daily snapshot and retains up to four snapshots.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "limit"
+    },
+    {
+      "what": "At the throughput or transfer limit (Free)",
+      "value": "Atlas throttles network speed and queues operations; no error or charge stated",
+      "quote": "Atlas throttles the network speed of the cluster.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "overage",
+      "outcome": "slowed"
+    },
+    {
+      "what": "Flex cluster",
+      "value": "$0.011 an hour, up to $30 a month, 5 GB storage",
+      "quote": "Flex $0.011/hour Build a PrototypeUp to $30/month",
+      "source": "https://www.mongodb.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Idle pause",
+      "value": "Free clusters auto-pause after 30 days with zero connections",
+      "quote": "Atlas automatically pauses Free clusters after 30 days of inactivity where there are zero connections to the cluster.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "watch"
+    },
+    {
+      "what": "Paused cluster may not resume",
+      "value": "A paused cluster on an old version may not be restorable; export your data first",
+      "quote": "You can resume the cluster at any time unless the paused cluster was running on an old version that Atlas can't restore to the current version.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "watch"
+    },
+    {
+      "what": "Limited regions",
+      "value": "Free clusters only in a subset of AWS, Google Cloud and Azure regions",
+      "quote": "You can deploy Free clusters only in a subset of regions on AWS, Google Cloud, and Azure.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "watch"
+    },
+    {
+      "what": "No log downloads",
+      "value": "Database logs cannot be downloaded",
+      "quote": "Free clusters don't allow you to download logs.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "watch"
+    },
+    {
+      "what": "Backups in preview",
+      "value": "Free cluster backups exist only as a private preview feature",
+      "quote": "Free cluster backups are only available as a private preview feature.",
+      "source": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mongodb.com/pricing",
+      "title": "MongoDB pricing"
+    },
+    {
+      "url": "https://mongodb.com/docs/atlas/reference/free-shared-limitations",
+      "title": "MongoDB Atlas M0 docs"
+    },
+    {
+      "url": "https://www.mongodb.com/faq",
+      "title": "MongoDB Atlas M0 sign-up terms"
+    }
+  ],
+  "category": "databases",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "It scales from a free tier (no credit card required) to global clusters.",
+      "source": "https://www.mongodb.com/faq"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

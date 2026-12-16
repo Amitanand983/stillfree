@@ -1,0 +1,93 @@
+{
+  "id": "exchangerate-api",
+  "name": "ExchangeRate-API",
+  "url": "https://www.exchangerate-api.com/",
+  "summary": "Currency exchange rates. Free plan: 1.5K requests a month, data updated once a day. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Requests (Free)",
+      "value": "1.5K a month",
+      "quote": "1.5K API Requests p/m",
+      "source": "https://www.exchangerate-api.com/",
+      "n": {
+        "amount": 1500,
+        "unit": "requests",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Freshness (Free)",
+      "value": "Updated once every 24 hours",
+      "quote": "Our free exchange rate data is updated once every 24 hours",
+      "source": "https://www.exchangerate-api.com/",
+      "highlight": 2
+    },
+    {
+      "what": "At the quota",
+      "value": "A little extra room past 100% of quota",
+      "quote": "We softcap at 100% so you'll have a little extra room in the event you reach your plan limit",
+      "source": "https://www.exchangerate-api.com/",
+      "kind": "overage"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$10 a month",
+      "quote": "Pro is only $10 p/m!",
+      "source": "https://www.exchangerate-api.com/",
+      "kind": "paid",
+      "price": {
+        "amount": 10,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Indicative rates",
+      "value": "Indicative midpoint rates, not for trading",
+      "quote": "Our exchange rates are classed as indicative midpoint rates",
+      "source": "https://www.exchangerate-api.com/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card details required for Free plan",
+      "source": "https://www.exchangerate-api.com/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://app.exchangerate-api.com/sign-up",
+    "docs_url": "https://www.exchangerate-api.com/docs/standard-requests",
+    "key_env": "EXCHANGERATE_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Latest rates against USD (free data updates once a day).\ncurl \"https://v6.exchangerate-api.com/v6/$EXCHANGERATE_API_KEY/latest/USD\"",
+    "base_url_quote": "https://v6.exchangerate-api.com/v6/",
+    "base_url_source": "https://www.exchangerate-api.com/docs/standard-requests"
+  },
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://www.exchangerate-api.com/",
+      "title": "ExchangeRate-API"
+    }
+  ],
+  "category": "public-apis",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

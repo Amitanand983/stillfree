@@ -1,0 +1,111 @@
+{
+  "id": "tinyfish",
+  "name": "TinyFish (TinySearch and TinyFetch)",
+  "url": "https://www.tinyfish.ai/",
+  "summary": "Web search and URL-to-markdown fetch APIs, both free with rate limits: search 30 requests a minute, fetch 1,000 URLs a day. Fetch renders JavaScript pages. No card to start.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "TinySearch rate limit",
+      "value": "30 requests a minute, 500 an hour",
+      "quote": "30 requests / min 500 requests / hour",
+      "source": "https://www.tinyfish.ai/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 500,
+        "unit": "searches",
+        "per": "hour"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "TinyFetch rate limit",
+      "value": "150 URLs a minute, 1,000 a day",
+      "quote": "150 urls / min 1,000 urls / day",
+      "source": "https://www.tinyfish.ai/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "pages",
+        "per": "day"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Free on any balance",
+      "value": "Search and fetch stay free with an empty wallet",
+      "quote": "TinySearch and TinyFetch free at any Wallet balance",
+      "source": "https://www.tinyfish.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "TinyAgent (paid)",
+      "value": "$0.016 per step, from wallet funds",
+      "quote": "TinyAgent $0.016 per step",
+      "source": "https://www.tinyfish.ai/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "TinyBrowser (paid)",
+      "value": "$0.002 per minute from wallet funds, 5 concurrent sessions",
+      "quote": "TinyBrowser $0.002 per minute",
+      "source": "https://www.tinyfish.ai/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Failed fetches are free",
+      "value": "Failed URLs do not count against the fetch quota",
+      "quote": "Failed URLs don't count against your quota.",
+      "source": "https://www.tinyfish.ai/blog/search-and-fetch-are-now-free-for-every-agent-everywhere",
+      "kind": "limit"
+    },
+    {
+      "what": "Startup programme, Tier 1",
+      "value": "Free search and fetch at 4x rate limits for 6 months, plus $100 wallet a month; independent pre-production teams",
+      "quote": "Free TinySearch and TinyFetch with 4x rate limits for 6 months.",
+      "source": "https://tinyfish.ai/blog/tinyfish-for-startups",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Startup programme, Tier 2",
+      "value": "4x rate limits for 12 months and $500 wallet; startups backed by an accelerator, VC or angels",
+      "quote": "Tier 2 (up to $12,000) for startups backed by an accelerator, VC or angels.",
+      "source": "https://tinyfish.ai/blog/tinyfish-for-startups",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.tinyfish.ai/pricing",
+      "title": "TinyFish pricing"
+    },
+    {
+      "url": "https://www.tinyfish.ai/blog/search-and-fetch-are-now-free-for-every-agent-everywhere",
+      "title": "TinyFish (TinySearch and TinyFetch) docs"
+    },
+    {
+      "url": "https://tinyfish.ai/blog/tinyfish-for-startups",
+      "title": "TinyFish (TinySearch and TinyFetch) docs"
+    }
+  ],
+  "category": "search-scrape",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No card required",
+      "source": "https://www.tinyfish.ai/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

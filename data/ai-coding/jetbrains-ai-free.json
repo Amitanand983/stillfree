@@ -1,0 +1,67 @@
+{
+  "id": "jetbrains-ai-free",
+  "name": "JetBrains AI Free",
+  "url": "https://www.jetbrains.com/ai/",
+  "summary": "The AI Free plan has unlimited AI completion in JetBrains IDEs and three AI credits every 30 days.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Completion (AI Free)",
+      "value": "Unlimited",
+      "quote": "Unlimited AI completion in JetBrains IDEs 3 monthly AI credits Free",
+      "source": "https://www.jetbrains.com/ai-ides/buy/",
+      "highlight": 1
+    },
+    {
+      "what": "AI credits (AI Free)",
+      "value": "3 every 30 days",
+      "quote": "Individual users can use the AI Free plan, which includes three AI credits every 30 days.",
+      "source": "https://www.jetbrains.com/ai-ides/buy/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Credit value",
+      "value": "One AI credit is USD 1.00 of AI use",
+      "quote": "One AI credit equals USD 1.00 of AI use",
+      "source": "https://www.jetbrains.com/ai-ides/buy/",
+      "kind": "limit"
+    },
+    {
+      "what": "Not in every IDE",
+      "value": "Not available in IntelliJ IDEA without Ultimate, PyCharm without Pro, or Android Studio",
+      "quote": "AI Free isn't available in IntelliJ IDEA without Ultimate subscription and in PyCharm without Pro subscription, and Android Studio.",
+      "source": "https://www.jetbrains.com/ai-ides/buy/",
+      "kind": "watch"
+    },
+    {
+      "what": "Credits do not roll over",
+      "value": "Unused credits expire",
+      "quote": "Unused credits don't roll over.",
+      "source": "https://www.jetbrains.com/ai-ides/buy/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.jetbrains.com/ai-ides/buy/",
+      "title": "JetBrains AI plans"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

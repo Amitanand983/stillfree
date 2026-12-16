@@ -1,0 +1,118 @@
+{
+  "id": "deepgram",
+  "name": "Deepgram",
+  "url": "https://deepgram.com/",
+  "summary": "$200 of free credit for speech to text, text to speech and voice agents. It does not expire and needs no card.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Sign-up credit",
+      "value": "$200, one-off",
+      "quote": "Free $200 credit then pay-as-you-go",
+      "source": "https://deepgram.com/pricing",
+      "n": {
+        "amount": 200,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "What it covers",
+      "value": "About 43,000 minutes of Nova-3 transcription",
+      "quote": "Roughly 43,000 minutes, over 700 hours, of Nova-3 transcription",
+      "source": "https://deepgram.com/pricing",
+      "highlight": 2
+    },
+    {
+      "what": "Expiry",
+      "value": "Does not expire",
+      "quote": "It does not expire, so you can prototype without a clock running",
+      "source": "https://deepgram.com/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Concurrent streaming speech to text (Pay as you go)",
+      "value": "150 connections",
+      "quote": "Pay as you go allows 150 concurrent streaming speech-to-text connections and Growth 225",
+      "source": "https://deepgram.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Extra projects",
+      "value": "Secondary projects on a self-serve account are limited to one concurrent stream",
+      "quote": "Secondary projects created on a self-serve account are limited to a single concurrent stream by design.",
+      "source": "https://developers.deepgram.com/reference/api-rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Spreading traffic across projects",
+      "value": "Not allowed; rate limits apply per project",
+      "quote": "Bypassing rate limits by spreading traffic across multiple projects violates our Terms of Service.",
+      "source": "https://developers.deepgram.com/reference/api-rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Above the concurrency limit",
+      "value": "Requests are queued or rejected",
+      "quote": "Requests beyond your limit are queued or rejected.",
+      "source": "https://deepgram.com/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Nova-3 monolingual (Pay as you go)",
+      "value": "$0.0048 a minute (promo price)",
+      "quote": "Nova-3 Monolingual $0.0048 was $0.0077 / min",
+      "source": "https://deepgram.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Growth plan",
+      "value": "From $4,000 a year in pre-paid credits, up to 20% off",
+      "quote": "Growth starts at $4,000 a year in pre-paid annual credits for up to 20% off and higher streaming concurrency.",
+      "source": "https://deepgram.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card is required to start",
+      "source": "https://deepgram.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://console.deepgram.com/signup",
+    "docs_url": "https://developers.deepgram.com/docs/pre-recorded-audio",
+    "key_env": "DEEPGRAM_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Transcribe an audio file by URL.\ncurl -X POST \"https://api.deepgram.com/v1/listen?model=nova-3&smart_format=true\" \\\n  -H \"Authorization: Token $DEEPGRAM_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://your-host/audio.wav\"}'",
+    "base_url_quote": "https://api.deepgram.com/v1/listen",
+    "base_url_source": "https://developers.deepgram.com/docs/pre-recorded-audio"
+  },
+  "sources": [
+    {
+      "url": "https://deepgram.com/pricing",
+      "title": "Deepgram pricing"
+    },
+    {
+      "url": "https://developers.deepgram.com/reference/api-rate-limits",
+      "title": "Deepgram docs"
+    }
+  ],
+  "category": "voice",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

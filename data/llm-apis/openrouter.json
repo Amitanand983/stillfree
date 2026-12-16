@@ -1,0 +1,187 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "category": "llm-apis",
+  "url": "https://openrouter.ai/",
+  "summary": "Free model variants (IDs ending in :free): 20 requests/min, 50 requests/day (1,000/day after buying at least 10 credits).",
+  "free_type": "free-models",
+  "limits": [
+    {
+      "what": "Requests per minute (:free models)",
+      "value": "20",
+      "quote": "Less than 10 20 50",
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "n": {
+        "amount": 20,
+        "unit": "requests",
+        "per": "minute"
+      },
+      "highlight": 2,
+      "quote_context": "Free usage limits table. Columns: Credits purchased (all time), Requests per minute, Requests per day"
+    },
+    {
+      "what": "Requests per day (:free models, under 10 credits purchased)",
+      "value": "50",
+      "quote": "Less than 10 20 50",
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "n": {
+        "amount": 50,
+        "unit": "requests",
+        "per": "day"
+      },
+      "highlight": 1,
+      "quote_context": "Free usage limits table. Columns: Credits purchased (all time), Requests per minute, Requests per day"
+    },
+    {
+      "what": "Requests per day (:free models, at least 10 credits purchased)",
+      "value": "1000",
+      "quote": "At least 10 20 1000",
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "day",
+        "scope": "with-credits"
+      },
+      "quote_context": "Free usage limits table. Columns: Credits purchased (all time), Requests per minute, Requests per day"
+    },
+    {
+      "what": "Negative balance",
+      "value": "Free models can return 402 errors",
+      "quote": "If your account has a negative credit balance, you may see 402 errors, including for free models.",
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "highlight": 3
+    },
+    {
+      "what": "Free models available",
+      "value": "25+ free models from 4 free providers",
+      "quote": "25+ free models",
+      "source": "https://openrouter.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Failed requests count",
+      "value": "Failed attempts count toward the daily cap",
+      "quote": "Failed attempts count toward that daily cap",
+      "source": "https://openrouter.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Extra accounts or keys",
+      "value": "Do not raise your limits; capacity is governed globally",
+      "quote": "Making additional accounts or API keys will not affect your rate limits, as we govern capacity globally.",
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Workspaces (Free)",
+      "value": "5",
+      "quote": "5 workspaces on Free and Standard, 1,000 on Business.",
+      "source": "https://openrouter.ai/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "At the limit (free models)",
+      "value": "Requests return 429 Rate limit exceeded",
+      "quote": "\"message\": \"Rate limit exceeded\"",
+      "source": "https://openrouter.ai/docs/api_reference/limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Negative balance",
+      "value": "A negative balance blocks free models until you add credits",
+      "quote": "a negative balance blocks free models until you add credits",
+      "source": "https://openrouter.ai/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Standard pay-as-you-go",
+      "value": "No markup on inference; 5.5% fee when you buy credits",
+      "quote": "OpenRouter's fee is charged when you buy credits, 5.5% on Standard and 8% on Business, never on individual requests.",
+      "source": "https://openrouter.ai/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Paid models",
+      "value": "No plan-based rate limit on paid models",
+      "quote": "OpenRouter sets no plan-based rate limit on paid models.",
+      "source": "https://openrouter.ai/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Free models in production",
+      "value": "Low limits; usually not suitable for production use",
+      "quote": "and are usually not suitable for production use.",
+      "source": "https://openrouter.ai/docs/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Fallbacks are billed",
+      "value": "A paid model in a fallback list is charged even if the first model was :free",
+      "quote": "a fallback to a paid model incurs charges even though the first model was `:free`",
+      "source": "https://openrouter.ai/docs/guides/routing/model-variants/free",
+      "kind": "watch"
+    },
+    {
+      "what": "Credits can expire",
+      "value": "OpenRouter may expire unused credits after one year",
+      "quote": "we reserve the right to expire unused credits after one year of purchase.",
+      "source": "https://openrouter.ai/docs/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Free variants differ",
+      "value": "Free variants may have different rate limits or availability than paid ones",
+      "quote": "Free variants provide access to models without cost, but may have different rate limits or availability compared to paid versions.",
+      "source": "https://openrouter.ai/docs/guides/routing/model-variants/free",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://openrouter.ai/settings/keys",
+    "docs_url": "https://openrouter.ai/docs/quickstart",
+    "key_env": "OPENROUTER_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://openrouter.ai/api/v1\",\n    api_key=os.environ[\"OPENROUTER_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"<model-id>:free\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "https://openrouter.ai/api/v1",
+    "base_url_source": "https://openrouter.ai/docs/quickstart",
+    "label": "Python, OpenAI-compatible"
+  },
+  "sources": [
+    {
+      "url": "https://openrouter.ai/docs/api_reference/limits",
+      "title": "API rate limits"
+    },
+    {
+      "url": "https://openrouter.ai/docs/faq",
+      "title": "FAQ"
+    },
+    {
+      "url": "https://openrouter.ai/pricing",
+      "title": "OpenRouter pricing"
+    },
+    {
+      "url": "https://openrouter.ai/docs/guides/routing/model-variants/free",
+      "title": "OpenRouter docs"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

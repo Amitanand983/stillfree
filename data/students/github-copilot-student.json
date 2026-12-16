@@ -1,0 +1,82 @@
+{
+  "id": "github-copilot-student",
+  "name": "GitHub Copilot Student",
+  "url": "https://github.com/settings/education/benefits",
+  "summary": "Free Copilot Student plan for students verified through GitHub Education: unlimited code completions, an allowance of AI credits, limited chat and agent use. Eligibility is re-checked every month.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Who gets it",
+      "value": "Verified students on GitHub Education",
+      "quote": "Verified students on GitHub Education get free access to Copilot's features",
+      "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students",
+      "highlight": 3
+    },
+    {
+      "what": "What's included",
+      "value": "Unlimited completions, AI credit allowance, limited chat and agents",
+      "quote": "The plan includes unlimited code completions and an allowance of GitHub AI Credits, plus limited chat and agent usage",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "How long",
+      "value": "Re-checked every month while you're a student",
+      "quote": "GitHub reevaluates your eligibility every month.",
+      "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students",
+      "highlight": 2
+    },
+    {
+      "what": "Models for chat and agents",
+      "value": "Models available through auto model selection only",
+      "quote": "with models available through auto model selection only",
+      "source": "https://education.github.com/pack",
+      "kind": "watch"
+    },
+    {
+      "what": "Activation delay",
+      "value": "Can take several days after verification",
+      "quote": "The student benefit can take several days to finish applying after verification",
+      "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students",
+      "kind": "watch"
+    },
+    {
+      "what": "Copilot Pro price",
+      "value": "$10 USD a month (Copilot Pro)",
+      "quote": "Copilot Pro $10 USD per month",
+      "source": "https://docs.github.com/en/copilot/get-started/plans",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students",
+      "title": "Set up Copilot for students"
+    },
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/get-started/plans",
+      "title": "GitHub Copilot Student docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

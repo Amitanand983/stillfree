@@ -1,0 +1,130 @@
+{
+  "id": "azure-pipelines",
+  "name": "Azure Pipelines",
+  "url": "https://azure.microsoft.com/products/devops/pipelines",
+  "summary": "Free tier for private projects: one Microsoft-hosted job, up to 60 minutes per run and 1,800 minutes a month. Public projects are being retired.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Hosted minutes (Free)",
+      "value": "1,800 a month (30 hours)",
+      "quote": "1,800 minutes (30 hours) per month",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "n": {
+        "amount": 1800,
+        "unit": "build_minutes",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Job length",
+      "value": "Up to 60 minutes per run",
+      "quote": "One free job that can run up to 60 minutes each time",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "highlight": 2
+    },
+    {
+      "what": "Public projects",
+      "value": "Retired; convert to private from 2027",
+      "quote": "Public projects in Azure DevOps are retired",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs"
+    },
+    {
+      "what": "Self-hosted jobs (Free)",
+      "value": "One self-hosted concurrent job",
+      "quote": "One self-hosted CI/CD concurrent job",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/organizations/billing/overview?view=azure-devops",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "jobs",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Users",
+      "value": "No per-user charge; unlimited users",
+      "quote": "You can have as many users as you want when you're using Azure Pipelines.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "limit"
+    },
+    {
+      "what": "Pipelines",
+      "value": "Create as many as you like for free",
+      "quote": "You can create hundreds or even thousands of pipelines for no charge.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "limit"
+    },
+    {
+      "what": "Enable the free tier",
+      "value": "Microsoft-hosted free tier must be switched on; self-hosted is automatic",
+      "quote": "The self-hosted free tier is automatically granted, but you must enable the Microsoft-hosted free tier.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "watch"
+    },
+    {
+      "what": "Azure subscription",
+      "value": "Link the organization to a valid Azure subscription to get the free grant",
+      "quote": "To receive the free grant of parallel jobs, link your Azure DevOps organization to a valid Azure subscription.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "watch"
+    },
+    {
+      "what": "At the limit",
+      "value": "Extra jobs queue until a parallel job is free",
+      "quote": "As the number of queued pipelines exceeds the number of parallel jobs you have, your pipeline queues grow longer.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "overage",
+      "outcome": "slowed"
+    },
+    {
+      "what": "Over 60 minutes",
+      "value": "Split the pipeline into multiple jobs",
+      "quote": "If your pipeline exceeds the maximum job time limit, try splitting your pipeline into multiple jobs.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "overage"
+    },
+    {
+      "what": "Paid tier",
+      "value": "360 minutes per job, no monthly limit (price not on this page)",
+      "quote": "Paid tier 360 minutes per job No monthly limit",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "paid"
+    },
+    {
+      "what": "First paid job",
+      "value": "Buying your first parallel job only removes the time limits; you stay at one job",
+      "quote": "The first purchase only removes the time limits on the first job.",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs",
+      "title": "Azure Pipelines concurrent jobs"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/billing/overview?view=azure-devops",
+      "title": "Azure Pipelines docs"
+    }
+  ],
+  "category": "ci-cd",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

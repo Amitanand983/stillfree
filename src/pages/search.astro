@@ -1,0 +1,87 @@
+---
+// /search?q=…: word matches first (instant), then entries related by meaning, then ones similar to the top match.
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Search free tiers | stillfree.dev" description="Search every checked free tier by name, model, category or what you want to build.">
+  <main class="mx-auto max-w-4xl px-5 pt-8 pb-12 sm:px-8">
+    <h1 class="text-[clamp(2.1rem,5vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Search</h1>
+    <form action="/search" method="get" role="search" class="mt-5">
+      <label for="q" class="sr-only">Search free tiers</label>
+      <input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Try “free postgres” or “GPU”"
+        class="w-full rounded-xl border border-line bg-sheet px-4 py-3.5 text-lg focus:border-free focus:outline-none" />
+    </form>
+    <p data-status class="mt-3 min-h-5 text-sm text-muted" aria-live="polite"></p>
+    <div data-out class="mt-4"></div>
+  </main>
+</Layout>
+
+<script>
+  import { loadIndex, meaning, pickCurrent, esc, type IndexDoc } from '../lib/search-client';
+  const input = document.getElementById('q') as HTMLInputElement;
+  const out = document.querySelector<HTMLElement>('[data-out]')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+
+  const row = (d: IndexDoc) => `<li><a href="${d.url}" class="flex gap-3 rounded-xl border border-line bg-sheet p-4 hover:border-free focus:border-free focus:outline-none">
+    ${d.logo ? `<img src="${esc(d.logo)}" alt="" class="size-9 shrink-0 rounded-[28%] border border-line bg-white object-contain p-1" loading="lazy">` : `<span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-[28%] border border-line bg-paper text-xs font-semibold">${esc(d.mark)}</span>`}
+    <span class="min-w-0"><span class="flex flex-wrap items-baseline gap-x-2"><span class="font-medium">${esc(d.name)}</span><span class="text-sm text-muted">${esc(d.cn)}</span></span>
+    <span class="mt-0.5 block text-sm text-ink/75">${esc(d.s)}</span></span></a></li>`;
+  const section = (title: string, docs: IndexDoc[], note = '') => docs.length
+    ? `<section class="mb-8"><h2 class="text-base font-semibold">${title}</h2>${note ? `<p class="mt-0.5 text-sm text-muted">${note}</p>` : ''}<ul class="mt-3 space-y-2">${docs.map(row).join('')}</ul></section>` : '';
+
+  let run = 0;
+  // While the box holds text the results below don't answer yet, they are dimmed and can't be clicked.
+  const stale = (on: boolean) => { out.inert = on; out.style.opacity = on ? '0.5' : ''; };
+  async function render() {
+    const q = input.value.trim();
+    const me = ++run;
+    history.replaceState(null, '', q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+    document.title = q ? `“${q}”: search free tiers | stillfree.dev` : 'Search free tiers | stillfree.dev';
+    if (!q) { out.innerHTML = ''; stale(false); status.textContent = 'Search by name, model, category, or what you want to build.'; return; }
+    let idx: Awaited<ReturnType<typeof loadIndex>>;
+    try { idx = await loadIndex(); } catch {
+      if (me === run && input.value.trim() === q) showError();
+      return;
+    }
+    if (me !== run || input.value.trim() !== q) return;
+    const words = idx.words(q, 30).map((h) => idx.byId.get(h.id)!);
+    const paint = (byMeaning: IndexDoc[] | null) => {
+      if (me !== run) return;
+      const seen = new Set(words.map((d) => d.id));
+      const extra = (byMeaning ?? []).filter((d) => !seen.has(d.id)).slice(0, 8);
+      extra.forEach((d) => seen.add(d.id));
+      const top = words[0] ?? byMeaning?.[0];
+      const similar = top && words.length + extra.length < 6 ? top.sim.map((id) => idx.byId.get(id)!).filter((d) => d && !seen.has(d.id)) : [];
+      const n = words.length + extra.length;
+      status.textContent = n ? `${n} ${n === 1 ? 'result' : 'results'} for “${q}”.` : `Nothing matches “${q}” yet.`;
+      stale(false);
+      out.innerHTML = section('Matches', words)
+        + section(words.length ? 'Related by meaning' : 'Closest by meaning', extra, words.length ? 'These don’t use your words but do the same kind of job.' : '')
+        + section(top ? `Similar to ${esc(top.name)}` : '', similar)
+        + (n ? '' : `<p class="text-sm text-muted">Try a provider (groq), a model (gpt-oss), a job (send email, host postgres) or <a class="tap-zone underline decoration-line underline-offset-4 hover:text-ink" href="/#categories">browse the categories</a>.</p>`);
+    };
+    paint(null);
+    const ids = await meaning(q);
+    if (ids) paint(ids.map((id) => idx.byId.get(id)!).filter(Boolean));
+  }
+
+  function showError() {
+    status.textContent = 'Search failed to load.';
+    out.innerHTML = '<button type="button" data-retry class="min-h-11 rounded-lg border border-line px-4 text-sm hover:bg-paper">Retry</button>';
+    stale(false);
+  }
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-retry]')) render(); });
+  let t = 0;
+  input.addEventListener('input', () => { ++run; stale(true); clearTimeout(t); t = window.setTimeout(render, 180); });
+  input.form!.addEventListener('submit', async (e) => {
+    e.preventDefault(); clearTimeout(t); ++run;
+    const q = input.value;
+    if (!q.trim()) { render(); return; }
+    try {
+      const first = await pickCurrent(q, () => input.value);
+      if (first && input.value === q) location.href = first.url;
+      else if (input.value === q) render();
+    } catch { if (input.value === q) showError(); }
+  });
+  render();
+</script>

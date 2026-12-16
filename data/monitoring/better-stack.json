@@ -1,0 +1,116 @@
+{
+  "id": "better-stack",
+  "name": "Better Stack",
+  "url": "https://betterstack.com/",
+  "summary": "Uptime monitoring and logs. Free plan includes 10 monitors and heartbeats and 1 status page.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monitors (Free)",
+      "value": "10 monitors and heartbeats, 1 status page",
+      "quote": "10 monitors & heartbeats, 1 status page",
+      "source": "https://betterstack.com/pricing",
+      "n": {
+        "amount": 10,
+        "unit": "monitors",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Exceptions (Free)",
+      "value": "100,000 a month",
+      "quote": "100,000 exceptions per month",
+      "source": "https://betterstack.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 100000,
+        "unit": "errors",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Session replays (Free)",
+      "value": "5,000",
+      "quote": "5,000 session replays",
+      "source": "https://betterstack.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Logs (Free)",
+      "value": "3 GB retained for 3 days",
+      "quote": "3 GB logs retained for 3 days",
+      "source": "https://betterstack.com/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Traces (Free)",
+      "value": "3 GB retained for 3 days",
+      "quote": "3 GB traces retained for 3 days",
+      "source": "https://betterstack.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Metrics (Free)",
+      "value": "30 GB",
+      "quote": "30 GB metrics",
+      "source": "https://betterstack.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 30,
+        "unit": "gb_storage",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Alert channels (Free)",
+      "value": "Slack and e-mail",
+      "quote": "Slack & e-mail alerts",
+      "source": "https://betterstack.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Extra monitors",
+      "value": "$25 a month for 50 more monitors",
+      "quote": "Additional 50 monitors $25 per month",
+      "source": "https://betterstack.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Incident management (Responder)",
+      "value": "$34 a month per license ($29 billed yearly)",
+      "quote": "Responder $34 per license per month",
+      "source": "https://betterstack.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://betterstack.com/users/sign-up",
+    "docs_url": "https://betterstack.com/docs/uptime/start/"
+  },
+  "sources": [
+    {
+      "url": "https://betterstack.com/pricing",
+      "title": "Better Stack pricing"
+    }
+  ],
+  "category": "monitoring",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

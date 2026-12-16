@@ -1,0 +1,163 @@
+{
+  "id": "fly-io",
+  "name": "Fly.io",
+  "url": "https://fly.io/",
+  "summary": "Run apps and databases close to users. New accounts get $1 of credit without a card, and $5 of usage every month once a card is added.",
+  "conflict": "the pricing page offers $1 of credit without a card, and also says organizations (except Linked Organizations) need a card on file.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "$1 credit without a card; $5 a month with a card",
+      "quote": "You get $1 of credit with no credit card, and $5 of usage every month once you add a card",
+      "source": "https://docs.fly.io/about/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Machines (Free)",
+      "value": "Up to 3",
+      "quote": "The Free plan has limits, such as up to 3 Machines",
+      "source": "https://docs.fly.io/about/pricing",
+      "highlight": 2
+    },
+    {
+      "what": "Free plan: members",
+      "value": "1; you can't invite others",
+      "quote": "Members: 1. You can’t invite other members.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "users",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Free plan: Machines",
+      "value": "Up to 3, no performance Machines",
+      "quote": "Machines: up to 3, with no performance Machines.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Free plan: volumes",
+      "value": "Up to 5GB each",
+      "quote": "Volumes: up to 5GB each.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Free plan: Sprites",
+      "value": "Up to 3",
+      "quote": "Sprites: up to 3.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Free plan: Managed Postgres",
+      "value": "1 cluster, on the Developer plan ($4 a month, counts toward the $5)",
+      "quote": "Managed Postgres: 1 cluster, on the Developer plan.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "Free plan: support",
+      "value": "Community support",
+      "quote": "Support: community support.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit"
+    },
+    {
+      "what": "$1 credit",
+      "value": "One-time, expires after 7 days, without a card",
+      "quote": "It’s a one-time credit, and it expires after 7 days.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "When the $1 runs out",
+      "value": "You can't create new resources until you add a card",
+      "quote": "When the $1 is used up, or after 7 days, you can’t create new resources, and we email you to let you know.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "When the $5 runs out",
+      "value": "Organization moves to Pay As You Go automatically; the whole month is billed at standard rates, not just usage above $5",
+      "quote": "When you use up the $5, your organization moves to Pay As You Go automatically, so nothing stops.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "overage"
+    },
+    {
+      "what": "Pay As You Go",
+      "value": "No monthly platform fee; you pay for resources used",
+      "quote": "Pay As You Go has no monthly fee: you pay for the resources and services you use at the prices on this page.",
+      "source": "https://docs.fly.io/about/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Outbound data transfer",
+      "value": "$0.02/GB in North America and Europe, higher elsewhere",
+      "quote": "Outbound data transfer is billed at $0.02/GB in North America and Europe",
+      "source": "https://docs.fly.io/about/cost-management",
+      "kind": "paid"
+    },
+    {
+      "what": "Default deploy",
+      "value": "fly deploy creates 2 Machines per app by default, so with 3 Machines you get 1 app unless you use --ha=false",
+      "quote": "`fly deploy` creates 2 Machines per app by default.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "watch"
+    },
+    {
+      "what": "One card, one Free org",
+      "value": "Each card can be on only one organization's Free plan; only the personal organization can be on the Free plan",
+      "quote": "Each card can be on only one organization’s Free plan.",
+      "source": "https://docs.fly.io/about/free-plan",
+      "kind": "watch"
+    },
+    {
+      "what": "Card on file elsewhere",
+      "value": "The pricing page says all organizations except Linked Organizations require a card on file",
+      "quote": "All organizations (except for Linked Organizations) require a credit card on file.",
+      "source": "https://docs.fly.io/about/pricing",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Yes. Every new account starts on the Free plan, with $1 of credit and no credit card needed. Add a card to get $5 of usage every month.",
+      "source": "https://docs.fly.io/about/free-plan"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "$1 of credit needs no card; the $5 monthly usage needs a card on file."
+  },
+  "sources": [
+    {
+      "url": "https://docs.fly.io/about/pricing",
+      "title": "Fly.io pricing"
+    },
+    {
+      "url": "https://docs.fly.io/about/free-plan",
+      "title": "Fly.io docs"
+    },
+    {
+      "url": "https://docs.fly.io/about/cost-management",
+      "title": "Fly.io docs"
+    }
+  ],
+  "category": "hosting",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-15"
+}

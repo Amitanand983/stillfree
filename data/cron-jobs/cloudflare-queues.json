@@ -1,0 +1,89 @@
+{
+  "id": "cloudflare-queues",
+  "name": "Cloudflare Queues",
+  "category": "cron-jobs",
+  "url": "https://developers.cloudflare.com/queues/",
+  "summary": "Message queue for Workers. Workers Free includes 10,000 operations a day, up to 10,000 queues per account, and keeps messages for 24 hours.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Operations per day (Workers Free)",
+      "value": "10,000 operations/day included",
+      "quote": "10,000 operations/day included",
+      "source": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "n": { "amount": 10000, "unit": "operations", "per": "day" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Message retention (Workers Free)",
+      "value": "24 hours, not configurable",
+      "quote": "Message retention 24 hours (non-configurable)",
+      "source": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Queues per account (Workers Free)",
+      "value": "10,000",
+      "quote": "Queues per account 10,000",
+      "source": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "What counts as an operation",
+      "value": "Each 64 KB written, read, or deleted",
+      "quote": "An operation is counted for each 64 KB of data that is written, read, or deleted.",
+      "source": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Operations per message",
+      "value": "Usually 3 (write, read, delete)",
+      "quote": "In most cases, it takes 3 operations to deliver a message: 1 write, 1 read, and 1 delete.",
+      "source": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Operations on Workers Paid",
+      "value": "1,000,000 a month included, then $0.40 per million",
+      "quote": "1,000,000 operations/month included + $0.40/million operations",
+      "source": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Workers Paid plan",
+      "value": "From $5 USD per month for an account",
+      "quote": "a minimum charge of $5 USD per month for an account",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "title": "Queues pricing"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Workers pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

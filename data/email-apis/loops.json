@@ -1,0 +1,144 @@
+{
+  "id": "loops",
+  "name": "Loops",
+  "url": "https://loops.so/",
+  "summary": "Email for SaaS (marketing and transactional). Free plan: 4,000 sends per rolling 30 days to your first 1,000 contacts.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Sends (Free)",
+      "value": "4,000 per rolling 30 days, to the first 1,000 contacts",
+      "quote": "Free stores unlimited contacts and includes 4,000 total marketing and transactional sends per rolling 30 days to your first 1,000",
+      "source": "https://loops.so/pricing",
+      "n": {
+        "amount": 4000,
+        "unit": "emails",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Sending rate (Free)",
+      "value": "Up to 10 emails per second",
+      "quote": "Free accounts can send up to 10 emails per second.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "emails",
+        "per": "second"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Over the sending rate",
+      "value": "Extra emails are queued until they can be sent",
+      "quote": "Emails over the limit stay queued until they can be sent.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "overage",
+      "outcome": "slowed"
+    },
+    {
+      "what": "Contacts stored (Free)",
+      "value": "Unlimited stored; sends go to the first 1,000 subscribed",
+      "quote": "Every plan, including Free, lets you upload as many contacts as you’d like.",
+      "source": "https://loops.so/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Over 1,000 subscribed contacts",
+      "value": "Your account is not locked, but new contacts beyond 1,000 get no campaign or workflow emails",
+      "quote": "Passing 1,000 subscribed contacts does not lock your account or stop you from adding new contacts.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "overage"
+    },
+    {
+      "what": "Over 1,000 contacts: what is skipped",
+      "value": "Contacts beyond 1,000 do not receive campaign or workflow emails",
+      "quote": "new contacts added beyond the 1,000 limit will not receive campaign or workflow emails, but they will still be entered into the workflows that they qualify for.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "overage"
+    },
+    {
+      "what": "Transactional sends over 1,000 contacts",
+      "value": "Keep sending, and still count toward the 4,000 limit",
+      "quote": "Transactional sends are unrelated to your subscribed contact count, and will continue to send even if you exceed the 1,000 subscribed contact limit.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "overage"
+    },
+    {
+      "what": "Team seats (Free)",
+      "value": "No seat fees",
+      "quote": "No, Loops does not charge for team seats.",
+      "source": "https://loops.so/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Growth plan",
+      "value": "$49 a month, priced by subscribed contacts, unlimited sends, no Loops branding",
+      "quote": "Paid plans are priced by subscribed contacts and start at $49 a month, with unlimited sends and no Loops branding.",
+      "source": "https://loops.so/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Loops branding",
+      "value": "Free emails carry a Loops branding footer",
+      "quote": "Loops branding is placed at the bottom of your emails.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "watch"
+    },
+    {
+      "what": "Team limit",
+      "value": "You cannot create a new team while all your teams are Free and you are in 3 or more",
+      "quote": "You can’t create a new team while all of your teams are on the free plan and you are in 3 or more of them.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "watch"
+    },
+    {
+      "what": "Free plan duration",
+      "value": "No expiry",
+      "quote": "You can stay on the free plan indefinitely.",
+      "source": "https://loops.so/docs/account/billing",
+      "kind": "limit"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://app.loops.so/settings",
+    "docs_url": "https://loops.so/docs/api-reference/send-transactional-email",
+    "key_env": "LOOPS_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Sends a transactional email you designed in Loops (use its transactional id).\ncurl -X POST https://app.loops.so/api/v1/transactional \\\n  -H \"Authorization: Bearer $LOOPS_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"transactionalId\": \"YOUR_TRANSACTIONAL_ID\", \"email\": \"someone@your-domain\"}'",
+    "base_url_quote": "https://app.loops.so/api/v1/transactional",
+    "base_url_source": "https://loops.so/docs/api-reference/send-transactional-email"
+  },
+  "sources": [
+    {
+      "url": "https://loops.so/pricing",
+      "title": "Loops pricing"
+    },
+    {
+      "url": "https://loops.so/docs/account/billing",
+      "title": "Loops docs"
+    }
+  ],
+  "category": "email-apis",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

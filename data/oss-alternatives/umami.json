@@ -1,0 +1,67 @@
+{
+  "id": "umami",
+  "name": "Umami",
+  "url": "https://github.com/umami-software/umami",
+  "summary": "Open-source web and product analytics without cookies, self-hosted or in the cloud. MIT licence.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "What it is",
+      "value": "Privacy-first analytics, self-hosted",
+      "quote": "no cookies, self-hosted or in the cloud",
+      "source": "https://raw.githubusercontent.com/umami-software/umami/master/README.md"
+    },
+    {
+      "what": "Licence",
+      "value": "MIT",
+      "quote": "MIT License",
+      "source": "https://raw.githubusercontent.com/umami-software/umami/master/LICENSE",
+      "highlight": 1
+    },
+    {
+      "what": "Default login",
+      "value": "Change the default admin password after first sign-in",
+      "quote": "You will be required to change this password after signing in.",
+      "source": "https://github.com/umami-software/umami",
+      "kind": "watch"
+    },
+    {
+      "what": "Two-factor sign-in",
+      "value": "Needs TWO_FACTOR_ENCRYPTION_KEY set",
+      "quote": "Two-factor authentication is unavailable and cannot be required until this key is set.",
+      "source": "https://raw.githubusercontent.com/umami-software/umami/master/README.md",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/umami-software/umami/master/README.md",
+      "title": "Umami README"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/umami-software/umami/master/LICENSE",
+      "title": "Umami licence"
+    },
+    {
+      "url": "https://github.com/umami-software/umami",
+      "title": "Umami docs"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

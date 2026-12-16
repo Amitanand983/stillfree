@@ -1,0 +1,46 @@
+{
+  "name": "Kilo Code",
+  "url": "https://kilo.ai/",
+  "summary": "An open source (MIT) AI coding agent for VS Code, JetBrains and the CLI. You pay the model provider's rate with no markup, and no API keys are needed to start.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "MIT, free to use and modify",
+      "quote": "MIT. You're free to use, modify, and distribute this code, including commercially",
+      "source": "https://github.com/Kilo-Org/kilocode",
+      "highlight": 1
+    },
+    {
+      "what": "Pricing",
+      "value": "Provider rate, no markup; no API keys needed to start",
+      "quote": "You pick from 500+ models, switch between them mid-task, and pay the model provider's rate with zero markup. No API keys required to start.",
+      "source": "https://github.com/Kilo-Org/kilocode",
+      "kind": "limit",
+      "highlight": 2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/Kilo-Org/kilocode",
+      "title": "Kilo Code on GitHub"
+    }
+  ],
+  "id": "kilo-code",
+  "category": "ai-coding",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

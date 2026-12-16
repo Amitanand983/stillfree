@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ShareRow from '../../components/ShareRow.astro';
+import { CHANGE_RECORDS, ENTRIES, GRAVEYARD, categoryName, formatDate, host, shareText } from '../../lib/data';
+export function getStaticPaths() { return CHANGE_RECORDS.map(change => ({ params: { id: change.id }, props: { change } })); }
+const { change: c } = Astro.props;
+const entry = ENTRIES.find(e => e.id === c.entryId && e.category === c.category);
+const ended = GRAVEYARD.find(g => g.id === c.entryId);
+---
+<Layout title={`${c.provider}: ${c.fact} | stillfree.dev`} description={shareText(c)} image={`/og/changes/${c.id}.png`}>
+  <main class="mx-auto max-w-3xl px-5 pt-8 pb-16 sm:px-8">
+    <a href="/changes/" class="tap-zone text-sm text-free underline">← All changes</a>
+    <p class="mt-6 text-sm text-muted"><time datetime={c.date}>{formatDate(c.date)}</time> · {categoryName(c.category)} · {c.type.replaceAll('-', ' ')}</p>
+    <h1 class="mt-2 text-4xl font-semibold tracking-tight">{c.provider}: {c.fact}</h1>
+    <p class="mt-3 text-sm text-muted">Recorded on this date; the change may have taken effect earlier.</p>
+    <div class="mt-7 space-y-4">
+      <section class="rounded-2xl border border-line bg-sheet p-5">
+        <h2 class="font-semibold">Before</h2>
+        <p class="mt-2">{c.old.value || 'Not recorded'}</p>
+        {c.old.quote && c.old.quote !== c.old.value && <p class="mt-2 text-sm text-muted">“{c.old.quote}”</p>}
+        {c.old.quote && <a class="tap-zone text-sm text-free underline" href={c.oldSource ?? c.source} rel="noopener" target="_blank">Original source (may have changed)</a>}
+      </section>
+      <section class="rounded-2xl border border-line bg-sheet p-5"><h2 class="font-semibold">Now</h2><p class="mt-2">{c.new.value}</p><p class="mt-3 border-t border-line pt-2 text-sm text-muted">{c.new.quote !== c.new.value && <>“{c.new.quote}” </>}<a href={c.source} target="_blank" rel="noopener" class="tap-zone underline decoration-line underline-offset-2 hover:text-free">{host(c.source)}</a></p></section>
+    </div>
+    <p class="mt-5 flex gap-4 text-sm">{entry && <a href={`/${entry.category}/${entry.id}/`} class="tap-zone text-free underline">Provider page →</a>}{c.type === 'ended' && <a href={`/no-longer-free/#${ended?.id ?? c.entryId}`} class="tap-zone text-free underline">No longer free →</a>}</p>
+    <ShareRow class="mt-6" path={`/changes/${c.id}/`} text={shareText(c)} />
+  </main>
+</Layout>

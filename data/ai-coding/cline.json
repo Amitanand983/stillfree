@@ -1,0 +1,68 @@
+{
+  "name": "Cline",
+  "url": "https://cline.bot/",
+  "summary": "An open source AI coding agent for VS Code, JetBrains and the terminal. The extension is free for individuals; you pay only for model usage, or use rotating free models.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Extension (individuals)",
+      "value": "Free for individual developers",
+      "quote": "The Cline open source extension is completely free for individual developers.",
+      "source": "https://cline.bot/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Free model promotions",
+      "value": "Rotating, limited-time free models up to a usage quota",
+      "quote": "Cline periodically offers free model promotions that let you try select models at no cost, up to a limited usage quota.",
+      "source": "https://docs.cline.bot/getting-started/free-models",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Bring your own keys",
+      "value": "Use your own API keys",
+      "quote": "You can bring your own API keys from providers like OpenAI, Anthropic, Google, and others.",
+      "source": "https://cline.bot/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "ClinePass",
+      "value": "$9.99/month",
+      "quote": "Flat $9.99/month subscription that offers 2-5x the usage on popular open coding models compared to standard API rate.",
+      "source": "https://docs.cline.bot/cline-overview",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cline.bot/pricing",
+      "title": "Cline pricing"
+    },
+    {
+      "url": "https://docs.cline.bot/getting-started/free-models",
+      "title": "Cline free models"
+    },
+    {
+      "url": "https://docs.cline.bot/cline-overview",
+      "title": "Cline overview"
+    }
+  ],
+  "id": "cline",
+  "category": "ai-coding",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

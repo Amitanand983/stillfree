@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import MacScene from '../components/MacScene.astro';
+import Categories from '../components/Categories.astro';
+import ShortlistWall from '../components/ShortlistWall.astro';
+import StacksTeaser from '../components/StacksTeaser.astro';
+import FAQ from '../components/FAQ.astro';
+import GlobeFooter from '../components/GlobeFooter.astro';
+import Spotlight from '../components/Spotlight.astro';
+---
+<Layout image="/og/index.png" footer={false} jsonld={{ "@context": "https://schema.org", "@type": "WebSite", name: "stillfree.dev", url: "https://stillfree.dev/", description: "Free tiers for developers, every limit quoted from the provider’s own page." }}>
+  <main>
+    <Spotlight />
+    <Hero />
+    <div class="mt-14"><MacScene /></div>
+    <Categories />
+    <StacksTeaser />
+    <ShortlistWall />
+    <FAQ />
+  </main>
+  <GlobeFooter />
+</Layout>

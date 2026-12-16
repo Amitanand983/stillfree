@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ChangeCard from '../../components/ChangeCard.astro';
+import { CHANGE_RECORDS, CATEGORIES } from '../../lib/data';
+const types = ['ended', 'reduced', 'increased', 'new-card-requirement', 'moved'];
+---
+<Layout title="What changed | stillfree.dev" description="Confirmed changes to free developer tools, with source evidence." image="/og/pages/changes.png">
+  <main class="mx-auto max-w-4xl px-5 pt-8 pb-16 sm:px-8">
+    <h1 class="text-4xl font-semibold tracking-tight">What changed</h1>
+    <p class="mt-3 text-muted">Changes to free developer tools, with the provider’s words. Dates show when the change was recorded, not necessarily when it took effect.</p>
+    <p class="mt-3 text-sm"><a href="/changes.xml" class="tap-zone text-free underline">Follow by RSS</a> · <a href="/no-longer-free/" class="tap-zone text-free underline">No longer free</a></p>
+    <form data-change-filters class="mt-7 flex flex-wrap items-end gap-4">
+      <label class="grid gap-1 text-sm">Category <select name="category" class="rounded-lg border border-line bg-sheet p-2"><option value="">All categories</option>{CATEGORIES.map(c => <option value={c.id}>{c.name}</option>)}</select></label>
+      <label class="grid gap-1 text-sm">Type <select name="type" class="rounded-lg border border-line bg-sheet p-2"><option value="">All types</option>{types.map(t => <option value={t}>{t.replaceAll('-', ' ')}</option>)}</select></label>
+      <label class="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" name="last30" /> Last 30 days</label>
+      <button type="reset" class="rounded-lg border border-line px-3 py-2 text-sm">Reset filters</button>
+    </form>
+    <p data-empty hidden class="mt-6 text-muted">No changes match these filters. Reset filters to see all changes.</p>
+    <ol class="mt-6 space-y-4">{CHANGE_RECORDS.map(c => <li data-change data-category={c.category} data-type={c.type} data-date={c.date}><ChangeCard change={c} /></li>)}</ol>
+    {CHANGE_RECORDS.length === 0 && <p class="mt-6 text-muted">No changes recorded yet.</p>}
+  </main>
+</Layout>
+<script>
+  import { filterChanges } from '../../lib/change-feed';
+  const form = document.querySelector<HTMLFormElement>('[data-change-filters]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-change]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  function apply() {
+    if (!form || !empty) return;
+    const data = new FormData(form);
+    const rows = cards.map(card => ({ card, category: card.dataset.category!, type: card.dataset.type!, date: card.dataset.date! }));
+    const matches = new Set(filterChanges(rows, { category: String(data.get('category') || ''), type: String(data.get('type') || ''), last30: data.has('last30') }, new Date().toISOString().slice(0, 10)).map(row => row.card));
+    cards.forEach(card => { card.hidden = !matches.has(card); });
+    empty.hidden = matches.size !== 0;
+  }
+  form?.addEventListener('change', apply);
+  form?.addEventListener('reset', () => setTimeout(apply, 0));
+</script>

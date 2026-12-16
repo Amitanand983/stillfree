@@ -1,0 +1,89 @@
+{
+  "id": "hunyuanvideo",
+  "name": "HunyuanVideo",
+  "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+  "summary": "Open-weight video model from Tencent under the Tencent Hunyuan Community License, which does not apply in the EU, UK and South Korea.",
+  "free_type": "open-weights",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Tencent Hunyuan Community License",
+      "quote": "TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+      "highlight": 1
+    },
+    {
+      "what": "GPU memory (minimum)",
+      "value": "60GB at 720x1280 129 frames, 45GB at 544x960 129 frames",
+      "quote": "The minimum GPU memory required is 60GB for 720px1280px129f and 45G for 544px960px129f.",
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "GPU memory (recommended)",
+      "value": "80GB GPU recommended",
+      "quote": "We recommend using a GPU with 80GB of memory for better generation quality.",
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Use only inside the Territory",
+      "value": "Use outside the licensed territory is unlicensed",
+      "quote": "Any such use outside the Territory is unlicensed and unauthorized under this Agreement.",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+      "kind": "watch"
+    },
+    {
+      "what": "Over 100 million users",
+      "value": "Companies with more than 100 million monthly active users must ask Tencent for a licence",
+      "quote": "the monthly active users of all products or services made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar month, You must request a license from Tencent",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+      "kind": "watch"
+    },
+    {
+      "what": "No training other models",
+      "value": "Outputs cannot be used to improve other AI models",
+      "quote": "You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to improve any other AI model",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+      "kind": "watch"
+    },
+    {
+      "what": "Acceptable use policy",
+      "value": "Use must follow the Acceptable Use Policy and applicable laws",
+      "quote": "adhere to the Acceptable Use Policy for the Tencent Hunyuan Works",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+      "kind": "watch"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": true,
+      "quote": "THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+      "title": "HunyuanVideo licence"
+    },
+    {
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "title": "HunyuanVideo docs"
+    }
+  ],
+  "category": "ai-image-video",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

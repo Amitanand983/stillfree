@@ -1,0 +1,178 @@
+{
+  "id": "cloudflare-workers-ai",
+  "name": "Cloudflare Workers AI",
+  "category": "llm-apis",
+  "url": "https://developers.cloudflare.com/workers-ai/",
+  "summary": "10,000 Neurons per day free on the Workers Free plan, shared across models; some models need a paid plan.",
+  "free_type": "free-tier",
+  "models": [
+    "@cf/meta/llama-3.1-8b-instruct"
+  ],
+  "limits": [
+    {
+      "what": "Free allocation (account-wide)",
+      "value": "10,000 Neurons per day",
+      "quote": "Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "n": {
+        "amount": 10000,
+        "unit": "neurons",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Daily reset",
+      "value": "00:00 UTC",
+      "quote": "All limits reset daily at 00:00 UTC.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    },
+    {
+      "what": "Model availability",
+      "value": "Some models need a paid billing method",
+      "quote": "Some models require a paid billing method.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "eligibility",
+      "highlight": 2
+    },
+    {
+      "what": "Overage price (Workers Paid)",
+      "value": "$0.011 per 1,000 Neurons above the free 10,000 a day",
+      "quote": "On Workers Paid, you will be charged at $0.011 / 1,000 Neurons for any usage above the free allocation of 10,000 Neurons per day.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "paid",
+      "price": {
+        "amount": 0.011,
+        "currency": "USD",
+        "per": 1000,
+        "unit": "neurons"
+      }
+    },
+    {
+      "what": "Workers Paid plan",
+      "value": "$5 a month minimum for the Workers Paid plan",
+      "quote": "The Workers Paid plan includes Workers, Pages Functions, Workers KV, Hyperdrive, and Durable Objects usage for a minimum charge of $5 USD per month for an account.",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "paid",
+      "price": {
+        "amount": 5,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "minimum, per account"
+      }
+    },
+    {
+      "what": "At the limit",
+      "value": "Further operations fail with an error until the daily reset",
+      "quote": "If you exceed any one of the above limits, further operations will fail with an error.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Going over on the free plan",
+      "value": "Need Workers Paid to use more than 10,000 Neurons a day",
+      "quote": "To use more than 10,000 Neurons per day, you need to sign up for the Workers Paid plan.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Plans that include Workers AI",
+      "value": "Included on both Workers Free and Workers Paid",
+      "quote": "Workers AI is included in both the Free and Paid Workers plans",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Free allocation on Workers Free",
+      "value": "10,000 Neurons per day",
+      "quote": "Workers Free 10,000 Neurons per day N/A - Upgrade to Workers Paid",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 10000,
+        "unit": "neurons",
+        "per": "day",
+        "scope": "workers-free"
+      }
+    },
+    {
+      "what": "Neuron cost example: gpt-oss-120b",
+      "value": "31,818 Neurons per million input tokens and 68,182 per million output tokens",
+      "quote": "@cf/openai/gpt-oss-120b $0.350 per M input tokens $0.750 per M output tokens 31818 neurons per M input tokens 68182 neurons per M output tokens",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Neuron cost example: llama-3.1-8b-instruct-fp8-fast",
+      "value": "4,119 Neurons per million input tokens and 34,868 per million output tokens",
+      "quote": "@cf/meta/llama-3.1-8b-instruct-fp8-fast $0.045 per M input tokens $0.384 per M output tokens 4119 neurons per M input tokens 34868 neurons per M output tokens",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Prepaid AI Gateway credits",
+      "value": "Credits can pay for Workers AI; frontier models paid with credits get higher rate limits",
+      "quote": "Requests to frontier models that use prepaid credits receive higher rate limits.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Neurons vary by model",
+      "value": "Neurons measure GPU compute, so the same 10,000 buys different token counts per model",
+      "quote": "Neurons are our way of measuring AI outputs across different models, representing the GPU compute needed to perform your request.",
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://dash.cloudflare.com/profile/api-tokens",
+    "docs_url": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/",
+    "key_env": "CLOUDFLARE_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1\",\n    api_key=os.environ[\"CLOUDFLARE_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"@cf/meta/llama-3.1-8b-instruct\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "/ai/v1",
+    "base_url_source": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/",
+    "label": "Python, OpenAI-compatible"
+  },
+  "worth": [
+    {
+      "free": "Free allocation (account-wide)",
+      "price": "Overage price (Workers Paid)"
+    }
+  ],
+  "next_plan": "Workers Paid plan",
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "title": "Workers AI pricing"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/",
+      "title": "OpenAI compatibility"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Cloudflare Workers AI pricing"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "apify",
+  "name": "Apify",
+  "url": "https://apify.com/",
+  "summary": "Scraping and automation platform with ready-made scrapers. Free plan with most features and usage limits; at the limit you are blocked until the next billing cycle. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "Most platform features, with limits",
+      "quote": "We offer a free plan that lets you use most of the features of the Apify platform, but with certain limits",
+      "source": "https://apify.com/pricing"
+    },
+    {
+      "what": "At the limit",
+      "value": "Blocked until the next billing cycle",
+      "quote": "If you're on the free plan, you'll be blocked until the next billing cycle",
+      "source": "https://apify.com/pricing"
+    },
+    {
+      "what": "Included usage (Free)",
+      "value": "$5 a month to spend in Apify Store or on your own Actors",
+      "quote": "Free $0 $5 to spend in Apify Store or on your own Actors",
+      "source": "https://apify.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 5,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Max RAM and concurrent runs (Free)",
+      "value": "16 GB RAM per run, 5 concurrent runs",
+      "quote": "Free $0.2 / CU 16 GB 5",
+      "source": "https://apify.com/pricing.md",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Actor runs table, Free row. Columns: Plan, CU price, Max RAM, Max concurrent runs"
+    },
+    {
+      "what": "Datacenter proxy (Free)",
+      "value": "5 IPs included",
+      "quote": "Free $8 / GB 5 IPs included",
+      "source": "https://apify.com/pricing.md",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Proxy table, Free row. Columns: Plan, Residential proxy, Datacenter proxy, SERPs proxy, Unblocker"
+    },
+    {
+      "what": "At the limit: no top-up",
+      "value": "Free plan can't raise its limit beyond the free $5",
+      "quote": "Free plan: You can’t increase your platform limit beyond the free $5 credits.",
+      "source": "https://help.apify.com/en/articles/11079614-reaching-platform-limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Credits expire",
+      "value": "Unused usage credits do not roll over; they expire at the end of the billing cycle",
+      "quote": "Note that unused usage credits are not rolled over to the next billing cycle, and they expire at the end of the billing cycle.",
+      "source": "https://apify.com/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Proxy",
+      "value": "Apify Proxy on the free plan works only inside the platform, not for external clients",
+      "quote": "The free plan includes Apify Proxy, which is limited to use within the platform and does not extend to external clients.",
+      "source": "https://apify.com/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Starter plan",
+      "value": "$19 a month plus pay as you go",
+      "quote": "Starter $19 / month + pay as you go",
+      "source": "https://apify.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 19,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "plus pay as you go"
+      }
+    },
+    {
+      "what": "Creator offer",
+      "value": "$500 of free usage for 6 months when building your own Actors and AI agents",
+      "quote": "Enjoy $500 worth of free usage to build your own Actors and AI agents along with other benefits for 6 months.",
+      "source": "https://apify.com/pricing",
+      "kind": "eligibility"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card is required",
+      "source": "https://apify.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Apify shows two versions of its pricing page; both state a $5 monthly allowance in different words, so it is left out of the quotes."
+  },
+  "quickstart": {
+    "signup_url": "https://console.apify.com/settings/integrations",
+    "docs_url": "https://docs.apify.com/api/v2",
+    "key_env": "APIFY_TOKEN"
+  },
+  "next_plan": "Starter plan",
+  "sources": [
+    {
+      "url": "https://apify.com/pricing",
+      "title": "Apify pricing"
+    },
+    {
+      "url": "https://apify.com/pricing.md",
+      "title": "Apify pricing"
+    },
+    {
+      "url": "https://help.apify.com/en/articles/11079614-reaching-platform-limits",
+      "title": "Apify docs"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-14"
+}

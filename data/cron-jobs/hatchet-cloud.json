@@ -1,0 +1,58 @@
+{
+  "id": "hatchet-cloud",
+  "name": "Hatchet Cloud",
+  "category": "cron-jobs",
+  "url": "https://hatchet.run/pricing",
+  "summary": "Task queue and workflow engine with cron jobs. 1M runs and 1M events are free every month; past that, $30 per million runs and $5 per million events.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free runs and events",
+      "value": "1M runs and 1M events free every month",
+      "quote": "1M runs and 1M events free, every month",
+      "source": "https://hatchet.run/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Over the free limit",
+      "value": "Tasks get dropped and creating new tasks errors",
+      "quote": "If you exceed your limit, tasks will get dropped and you will see errors when trying to create new tasks.",
+      "source": "https://hatchet.run/pricing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Beyond the included runs and events",
+      "value": "$30 per million runs, $5 per million events",
+      "quote": "Then $30 per million runs, $5 per million events",
+      "source": "https://hatchet.run/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "Add a card and your first 1 million task runs and 1 million events each month are free",
+      "source": "https://hatchet.run/announcement/pay-as-you-go-pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    { "url": "https://hatchet.run/announcement/pay-as-you-go-pricing", "title": "Hatchet pay-as-you-go pricing" },
+    {
+      "url": "https://hatchet.run/pricing",
+      "title": "Hatchet pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

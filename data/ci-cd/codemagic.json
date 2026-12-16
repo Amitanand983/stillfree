@@ -1,0 +1,98 @@
+{
+  "id": "codemagic",
+  "name": "Codemagic",
+  "category": "ci-cd",
+  "url": "https://codemagic.io/pricing/",
+  "summary": "Free plan for individuals: 500 free macOS M2 build minutes a month, unlimited applications, 1 parallel build; 120 minute builds.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Build minutes (Free)",
+      "value": "500 free macOS M2 minutes a month",
+      "quote": "500 free macOS M2 minutes / month",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Applications (Free)",
+      "value": "Unlimited, single user",
+      "quote": "Single-user plan with unlimited number of applications",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Parallel builds (Free)",
+      "value": "1",
+      "quote": "Max 1 parallel build",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Build duration (Free)",
+      "value": "120 minutes",
+      "quote": "Build duration limit 120 min",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Cache storage (Free)",
+      "value": "3 GB per build",
+      "quote": "Cache storage 3GB per build",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Build history and artifacts (Free)",
+      "value": "30 days",
+      "quote": "Build history & artifact storage 30 days",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Minutes past 500 (pay as you go)",
+      "value": "Mac mini M2 minutes then cost $0.095 per minute",
+      "quote": "first 500 / month - $0, then $0.095 / minute",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Support (Free)",
+      "value": "Community support",
+      "quote": "Community support",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Pay as you go",
+      "value": "Mac mini M2 $0.095 per minute, billed monthly",
+      "quote": "Only pay for what you use, billed monthly. Mac mini M2 minutes $0.095/minute",
+      "source": "https://codemagic.io/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://codemagic.io/pricing/",
+      "title": "Codemagic pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "forgejo",
+  "name": "Forgejo",
+  "url": "https://codeberg.org/forgejo/forgejo",
+  "summary": "Self-hosted Git forge, an alternative to GitHub or GitLab. GPL-3.0 or later since v9.0 (MIT before).",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "GPL-3.0 or later (v9.0 and later)",
+      "quote": "Forgejo is distributed under the terms of the [GPL version 3.0](LICENSE) or any later version",
+      "source": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Licence before v9.0",
+      "value": "MIT (versions before v9.0)",
+      "quote": "All Forgejo versions before v9.0 are distributed under the MIT license.",
+      "source": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/README.md",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/README.md",
+      "title": "Forgejo README"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

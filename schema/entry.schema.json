@@ -1,0 +1,583 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://stillfree.dev/schema/entry.schema.json",
+  "title": "stillfree.dev entry",
+  "description": "One free developer resource. Every fact carries the exact quote and the official URL it came from. Facts the provider doesn't state are null and shown as not stated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "url",
+    "summary",
+    "free_type",
+    "limits",
+    "signup",
+    "regions",
+    "sources",
+    "verified_by",
+    "last_verified"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Slug; must match the file name."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "llm-apis",
+        "gpus",
+        "voice",
+        "search-scrape",
+        "public-apis",
+        "hosting",
+        "databases",
+        "auth",
+        "templates",
+        "oss-alternatives",
+        "vector-databases",
+        "email-apis",
+        "ai-image-video",
+        "ai-coding",
+        "ci-cd",
+        "monitoring",
+        "cron-jobs",
+        "startup-credits",
+        "students",
+        "networking",
+        "forms-cms"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where a developer signs up or starts."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "What is free, in one line. Must not state anything the facts below do not back."
+    },
+    "free_type": {
+      "enum": [
+        "free-tier",
+        "free-credits",
+        "trial",
+        "free-models",
+        "open-weights",
+        "application",
+        "open-source"
+      ],
+      "description": "free-tier: ongoing free usage; free-credits: recurring or one-off credit; trial: time-limited; free-models: specific models are free; open-weights: self-host. application: free access after you apply and are accepted. open-source: free software or templates under an open licence; you run or copy it yourself."
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Example model ids available free, as written by the provider."
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "what",
+          "value",
+          "quote",
+          "source"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "description": "e.g. 'Requests per day (gemini-2.5-flash)'"
+          },
+          "value": {
+            "type": "string",
+            "description": "As written by the provider, e.g. '250'"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 3
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "n": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "unit",
+              "per"
+            ],
+            "description": "Machine-readable form of this limit for the Will it fit? calculator. Only from the value/quote.",
+            "oneOf": [
+              { "required": ["amount"], "not": { "required": ["unlimited"] } },
+              { "required": ["unlimited"], "not": { "required": ["amount"] } }
+            ],
+            "properties": {
+              "unlimited": { "const": true },
+              "amount": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "requests",
+                  "tokens",
+                  "neurons",
+                  "emails",
+                  "contacts",
+                  "gb_storage",
+                  "gb_transfer",
+                  "gb_ingest",
+                  "build_minutes",
+                  "compute_hours",
+                  "gpu_hours",
+                  "instance_hours",
+                  "users",
+                  "projects",
+                  "databases",
+                  "monitors",
+                  "events",
+                  "errors",
+                  "characters",
+                  "audio_hours",
+                  "credits_usd",
+                  "rows_read",
+                  "operations",
+                  "collections",
+                  "searches",
+                  "pages",
+                  "files",
+                  "builds",
+                  "sites",
+                  "seats",
+                  "jobs",
+                  "vcpu_minutes",
+                  "series"
+                ]
+              },
+              "per": {
+                "enum": [
+                  "second",
+                  "minute",
+                  "hour",
+                  "day",
+                  "week",
+                  "month",
+                  "year",
+                  "once",
+                  "cap"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "description": "Set when this limit belongs to a side product or variant (e.g. kv, origin, rerank). Scoped limits are shown but not used by Will it fit? or sorting, which compare the main product only."
+              }
+            }
+          },
+          "kind": {
+            "enum": [
+              "limit",
+              "overage",
+              "paid",
+              "watch",
+              "eligibility"
+            ],
+            "description": "How the entry page groups this fact: free limit, what happens at the limit, paid plans, catches, or who qualifies. Missing means limit."
+          },
+          "card_unclear": {
+            "type": "string",
+            "description": "Set when the entry's no-card fact doesn't cover this offer. Holds the `what` of the quoted fact in the same entry that shows why, such as a trial tied to a paid plan."
+          },
+          "highlight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "description": "Shown as a big-number tile at the top of the entry, in this order. Only on limit or eligibility facts. Editorial choice of which facts lead; the value itself still comes from the quote."
+          },
+          "outcome": {
+            "enum": [
+              "blocked",
+              "paused",
+              "slowed",
+              "charged",
+              "upgrade"
+            ],
+            "description": "Only on an overage fact: what happens at the free limit, as its quote says. Shown as the 'At the limit' tile."
+          },
+          "quote_context": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Where a table-cell quote comes from: the table and its column headers, in the page's own words. Shown above the quote; the quote itself stays verbatim."
+          },
+          "price": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amount",
+              "currency",
+              "per",
+              "unit"
+            ],
+            "description": "Machine-readable form of a paid price, only from this fact's quote. Used for 'What the free plan is worth'.",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "amount_max": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "When the quote gives a range, e.g. input and output token prices."
+              },
+              "currency": {
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "per": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "How many units the amount buys, e.g. 1000000 for per 1M tokens."
+              },
+              "unit": {
+                "enum": [
+                  "tokens",
+                  "neurons",
+                  "characters",
+                  "minutes",
+                  "hours",
+                  "month",
+                  "cu_hours",
+                  "gb",
+                  "emails",
+                  "operations"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Short label for the price, e.g. 'input to output'."
+              }
+            }
+          }
+        }
+      }
+    },
+    "signup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card_required",
+        "phone_required"
+      ],
+      "properties": {
+        "card_required": {
+          "$ref": "#/definitions/boolFact"
+        },
+        "phone_required": {
+          "$ref": "#/definitions/boolFact"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "regions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "restricted"
+      ],
+      "properties": {
+        "restricted": {
+          "$ref": "#/definitions/boolFact"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "quickstart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "docs_url"
+      ],
+      "description": "How to start: where to sign up, the official docs, and the name we suggest for the key. URLs must be on the provider's own domain.",
+      "properties": {
+        "signup_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Omit when no account is needed."
+        },
+        "docs_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "key_env": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "description": "Environment variable the snippet reads. Omit when no key is needed."
+        },
+        "key_optional": {
+          "type": "boolean",
+          "description": "True when the example works without a key and the sign-up only raises the allowance."
+        }
+      }
+    },
+    "snippet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "code"
+      ],
+      "properties": {
+        "language": {
+          "enum": [
+            "bash",
+            "python",
+            "javascript",
+            "typescript"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "base_url_quote": {
+          "type": "string"
+        },
+        "base_url_source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "label": {
+          "type": "string",
+          "description": "Shown above the code, e.g. 'curl' or 'Python, OpenAI-compatible'."
+        }
+      }
+    },
+    "try_it": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ],
+      "description": "A keyless GET request visitors can run in the browser. {key} in url is replaced by the param value.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "label",
+              "default"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z]+$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "default": {
+                "type": "string"
+              },
+              "raw": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "title"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "partial",
+        "unverified"
+      ],
+      "description": "Optional. Set 'unverified' on an entry nobody has checked yet; otherwise leave it out. The site works the status out from the facts (src/lib/status.ts): verified when every stated fact has a quote and source and a person reviewed it, else partial. Null facts (not stated by the provider) don't count against it."
+    },
+    "verified_by": {
+      "enum": [
+        "manual",
+        "agent+review",
+        "agent"
+      ]
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "change"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "change": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "ends": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "quote",
+        "source"
+      ],
+      "description": "For limited-time offers: the last day, quoted from the provider's own page.",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 3
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "use": {
+      "enum": [
+        "personal"
+      ],
+      "description": "Set to \"personal\" when the provider's terms limit the free plan to personal or non-commercial use. A limit fact of kind watch or eligibility must quote that restriction. These entries are listed in their own section on category pages."
+    },
+    "conflict": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Optional. Our short note that the provider's own pages disagree about something that matters, such as whether a card is needed. Agents see it before the limits."
+    },
+    "added_by": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$",
+      "description": "Optional. GitHub username (no @) of the person who added the entry. Shown on the entry page with a link to their profile, and in the README."
+    },
+    "worth": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Pairs a recurring free limit (by its 'what') with the provider's own paid price for the same thing (by its 'what'). The site shows the free usage's value at that price.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "free",
+          "price"
+        ],
+        "properties": {
+          "free": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "next_plan": {
+      "type": "string",
+      "description": "The 'what' of a paid fact with a monthly price: the cheapest flat plan, shown as 'Next plan from $X a month'."
+    }
+  },
+  "definitions": {
+    "boolFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "null = not stated on any official page."
+        },
+        "quote": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "quote",
+          "source"
+        ]
+      }
+    }
+  }
+}

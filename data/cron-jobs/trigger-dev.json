@@ -1,0 +1,93 @@
+{
+  "id": "trigger-dev",
+  "name": "Trigger.dev",
+  "category": "cron-jobs",
+  "url": "https://trigger.dev/pricing",
+  "summary": "Background tasks and cron schedules. Free plan: $5 of compute credits a month, 20 concurrent runs, 10 schedules per project, 1 day log retention, no credit card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Compute credits (Free)",
+      "value": "$5 a month",
+      "quote": "The Free plan includes $5 of usage credits every month and 20 concurrent runs.",
+      "source": "https://trigger.dev/pricing",
+      "n": { "amount": 5, "unit": "credits_usd", "per": "month" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Concurrent runs (Free)",
+      "value": "20",
+      "quote": "20 concurrent runs",
+      "source": "https://trigger.dev/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Schedules per project (Free)",
+      "value": "10",
+      "quote": "Pricing tier Limit Free 10 per project",
+      "source": "https://trigger.dev/docs/limits",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Schedules table, columns Pricing tier and Limit"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "1 day",
+      "quote": "1 day log retention",
+      "source": "https://trigger.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Over the free credits",
+      "value": "Upgrade needed to keep running tasks",
+      "quote": "Once those credits are used, you'll need to upgrade to keep running tasks.",
+      "source": "https://trigger.dev/pricing",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Runs in the DEV environment",
+      "value": "Not charged",
+      "quote": "Runs in the DEV environment are not charged for.",
+      "source": "https://trigger.dev/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$10 a month",
+      "quote": "Hobby $10 /month",
+      "source": "https://trigger.dev/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://trigger.dev/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://trigger.dev/pricing",
+      "title": "Trigger.dev pricing"
+    },
+    {
+      "url": "https://trigger.dev/docs/limits",
+      "title": "Trigger.dev limits"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

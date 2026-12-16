@@ -1,0 +1,57 @@
+---
+// "What the free plan is worth": the recurring free amount priced at the provider's own paid rate,
+// with the sum written out so anyone can redo it. Flat-priced plans get "Next plan from $X a month".
+// Every number comes from a quoted fact (see src/lib/worth.ts); nothing is estimated.
+import type { Entry } from '../lib/data';
+import { host } from '../lib/data';
+import { worth, nextPlan, money, unitMoney, moneyRange, compact, unitWord, perText } from '../lib/worth';
+interface Props { entry: Entry; heading?: 'h2' | 'h3' | 'h4' }
+const { entry: e, heading = 'h2' } = Astro.props;
+const H = heading;
+const w = worth(e);
+const np = nextPlan(e);
+const PER: Record<string, string> = { day: 'a day', month: 'a month' };
+const priceUnit = (u: string) => unitWord(u);
+const qty = (v: number, u: string) => `${compact(v)} ${v === 1 && u !== 'gb' ? unitWord(u).replace(/s$/, '') : unitWord(u)}`;
+---
+{w && (
+  <section class="mt-4 rounded-xl border border-free/25 bg-free-soft/50 px-4 py-3.5" aria-label="What the free plan is worth">
+    <H class="text-sm font-semibold">What the free plan is worth</H>
+    <p class="mt-1 leading-tight">
+      <span class="whitespace-nowrap text-[clamp(1.5rem,3vw,1.9rem)] font-semibold tracking-tight tabular-nums text-free">{moneyRange(w.low, w.high, w.currency)}</span>
+      <span class="text-sm text-ink/80"> a month, at {e.name}’s own pay-as-you-go rate</span>
+    </p>
+    <ul class:list={['mt-3 space-y-2.5 border-t border-free/20 pt-3 text-sm leading-relaxed', w.rows.length > 1 && 'sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-3 sm:space-y-0']}>
+      {w.rows.map((r) => {
+        const p = r.price.price!;
+        const n = r.free.n!;
+        return (
+          <li>
+            <span class="block text-muted">{r.free.what}</span>
+            <span class="block tabular-nums">
+              {qty(n.amount, n.unit === 'audio_hours' ? 'hours' : p.unit)} {PER[n.per]}{n.per === 'day' && <> × 30 days</>}{(n.per === 'day' || n.unit === 'audio_hours') && <> = {compact(r.monthly)} {priceUnit(p.unit)}</>}
+            </span>
+            <span class="block tabular-nums">
+              × <span class="whitespace-nowrap">{p.amount_max ? `${unitMoney(p.amount, p.currency)}–${unitMoney(p.amount_max, p.currency)}` : unitMoney(p.amount, p.currency)}</span> {perText(p)}{p.note && <span class="text-muted"> ({p.note})</span>}
+            </span>
+            <span class="block">
+              = <span class="whitespace-nowrap font-semibold tabular-nums">{moneyRange(r.low, r.high, r.currency)}</span>
+              <a href={r.price.source} rel="noopener" target="_blank" class="tap-zone ml-1.5 text-xs [overflow-wrap:anywhere] text-muted underline decoration-line underline-offset-2 hover:text-ink" title={`“${r.price.quote}”`}>price from {host(r.price.source)}</a>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="mt-3 text-xs leading-relaxed text-muted">
+      The whole free amount, priced at the rate {e.name} charges for paid usage. Counted over 30 days.
+      {w.low !== w.high && ' A range means the price depends on the kind of usage, for example input or output tokens.'}
+    </p>
+  </section>
+)}
+{np && (
+  <p class="mt-4 text-sm">
+    <span class="font-semibold">Next plan from {unitMoney(np.price.amount, np.price.currency)} a month</span>
+    {np.price.note && <span class="text-muted"> ({np.price.note})</span>}
+    <a href={np.fact.source} rel="noopener" target="_blank" class="tap-zone ml-1 text-xs text-muted underline decoration-line underline-offset-2 hover:text-ink" title={`“${np.fact.quote}”`}>{host(np.fact.source)}</a>
+  </p>
+)}

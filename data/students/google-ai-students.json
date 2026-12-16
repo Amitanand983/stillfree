@@ -1,0 +1,102 @@
+{
+  "id": "google-ai-students",
+  "name": "Google AI Plus for students",
+  "url": "https://one.google.com/about/google-ai-plans/",
+  "summary": "Eligible students get 12 months of Google AI Plus with 400 GB. The US is excluded. SheerID, a personal Google Account and a qualifying form of payment are required.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Google AI Plus at no cost for 12 months",
+      "quote": "Eligible students can get a 12-month Google AI Plus (400 GB) student trial plan at no cost.",
+      "source": "https://support.google.com/googleone/answer/17422238?hl=en",
+      "highlight": 2
+    },
+    {
+      "what": "Earlier Google AI Pro trial",
+      "value": "Offered in 2025 and early 2026; existing trial holders may qualify for a limited-time discount when their trial ends",
+      "quote": "In 2025 and early 2026, Google One offered a Google AI Pro student trial. If you currently have a Google AI Pro student trial, you may be eligible for a limited-time discount on regular Google AI plans when your 12-month trial ends.",
+      "source": "https://support.google.com/googleone/answer/17422238?hl=en",
+      "kind": "watch"
+    },
+    {
+      "what": "How to qualify",
+      "value": "SheerID verification at sign-up",
+      "quote": "Verification via SheerID required upon sign-up.",
+      "source": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
+      "what": "Watch out",
+      "value": "May auto-renew at the standard price after student status ends",
+      "quote": "Student offers are valid for up to four years and may automatically renew at the standard monthly price once student status concludes.",
+      "source": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
+      "what": "Accounts",
+      "value": "Not on school-issued accounts",
+      "quote": "Not available on school-issued accounts.",
+      "source": "https://one.google.com/about/google-ai-plans/"
+    },
+    {
+      "what": "Storage on Google AI Plus",
+      "value": "400 GB of cloud storage",
+      "quote": "Google AI Plus gives you 400 GB of cloud storage",
+      "source": "https://one.google.com/about/articles/google-ai-for-students/",
+      "kind": "limit",
+      "n": {
+        "amount": 400,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Payment at signup",
+      "value": "A qualifying form of payment is required; the page does not specify a credit card",
+      "quote": "Have a Google Payments account with a qualifying form of payment at sign-up.",
+      "source": "https://support.google.com/googleone/answer/17422238?hl=en",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Where the Plus trial is available",
+      "value": "Students at a higher education institution where Google AI Plus is available, excluding Hong Kong, Macau, Tunisia and the United States",
+      "quote": "Be a student at a higher education institution in a country or region where Google AI Plus is available (excluding Hong Kong, Macau, Tunisia, and the United States).",
+      "source": "https://support.google.com/googleone/answer/17422238?hl=en",
+      "kind": "eligibility",
+      "highlight": 3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "title": "Google AI plans"
+    },
+    {
+      "url": "https://one.google.com/about/articles/google-ai-for-students/",
+      "title": "Google AI Plus for students docs"
+    },
+    {
+      "url": "https://support.google.com/googleone/answer/17422238?hl=en",
+      "title": "Google AI Plus for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": true,
+      "quote": "excluding Hong Kong, Macau, Tunisia, and the United States",
+      "source": "https://support.google.com/googleone/answer/17422238?hl=en"
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-08"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "frontend-masters-students",
+  "name": "Frontend Masters for students",
+  "url": "https://frontendmasters.com",
+  "summary": "Six months of every Frontend Masters course and workshop, free through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "6 months of all courses",
+      "quote": "Free 6-months access to all courses and workshops.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "highlight": 2
+    },
+    {
+      "what": "Not a free trial",
+      "value": "Free trials are not available; the student access is 6 months",
+      "quote": "Free trials are not available at this time",
+      "source": "https://frontendmasters.com/faq/join",
+      "kind": "watch"
+    },
+    {
+      "what": "Progress after 6 months",
+      "value": "Course progress, notes and bookmarks are kept after the trial",
+      "quote": "All of your course progress, notes and bookmarks will be saved",
+      "source": "https://frontendmasters.com/welcome/github-student-developers",
+      "kind": "watch"
+    },
+    {
+      "what": "Who qualifies (offer page)",
+      "value": "Must have joined the GitHub Student Developer Pack",
+      "quote": "To take advantage of our student offer, make sure you have joined the GitHub Student Developer Pack",
+      "source": "https://frontendmasters.com/welcome/github-student-developers",
+      "kind": "eligibility",
+      "highlight": 3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://frontendmasters.com/faq/join",
+      "title": "Frontend Masters for students docs"
+    },
+    {
+      "url": "https://frontendmasters.com/welcome/github-student-developers",
+      "title": "Frontend Masters for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Registration is FREE, and no Credit Card is required",
+      "source": "https://frontendmasters.com/welcome/github-student-developers"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

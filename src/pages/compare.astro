@@ -1,0 +1,114 @@
+---
+// Compare up to three entries side by side. State lives in the URL: /compare?ids=groq,cerebras
+import Layout from '../layouts/Layout.astro';
+import ShareRow from '../components/ShareRow.astro';
+import { LIVE, byCategory } from '../lib/data';
+---
+<Layout image="/og/pages/compare.png" title="Compare free tiers side by side | stillfree.dev" description="Pick up to three free developer tools and compare their limits, sign-up rules and sources side by side.">
+  <main class="mx-auto max-w-6xl px-5 pt-8 pb-10 sm:px-8">
+    <h1 class="text-[clamp(2.1rem,5vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Compare side by side</h1>
+    <p class="mt-3 max-w-[56ch] text-lg text-muted">Pick up to three. Every value comes with the line from the provider’s page that states it.</p>
+    <ShareRow class="mt-5" path="/compare/" live text="Compare free developer tiers side by side, every limit quoted from the provider’s own page." />
+
+    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
+      {[0, 1, 2].map((i) => (
+        <label class="block">
+          <span class="sr-only">Provider {i + 1}</span>
+          <select data-pick={i} class="w-full btn-glass-select rounded-lg border border-line px-3 py-2.5 focus:border-free focus:outline-none">
+            <option value="">{i === 0 ? 'Choose a provider' : 'Add another (optional)'}</option>
+            {LIVE.map((c) => (
+              <optgroup label={c.name}>
+                {byCategory(c.id).map((e) => <option value={e.id}>{e.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+
+    <div data-compare class="mt-8 snap-x snap-mandatory overflow-x-auto overscroll-x-contain glass-panel rounded-2xl border border-line sm:snap-none"></div>
+    <p data-empty class="mt-8 rounded-2xl border border-dashed border-line p-8 text-center text-muted">Choose a provider above to start. Tip: pick two from the same category, like Groq and Cerebras, or Neon and Supabase.</p>
+  </main>
+</Layout>
+
+<script is:inline>
+  // The entries load from /api/compare.json (cached separately), not from the page itself.
+  fetch('/api/compare.json').then((r) => r.json()).then((data) => {
+  const byId = Object.fromEntries(data.map((e) => [e.id, e]));
+  const picks = [...document.querySelectorAll('[data-pick]')];
+  const out = document.querySelector('[data-compare]');
+  const empty = document.querySelector('[data-empty]');
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function quoteLine(q, src) {
+    const p = el('p', 'mt-1 text-sm leading-relaxed text-ink/75');
+    p.append(el('span', 'evidence', q));
+    if (src) { const a = el('a', 'text-muted underline decoration-line underline-offset-2 hover:text-ink', new URL(src).hostname.replace(/^www\./, '')); a.href = src; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
+    return p;
+  }
+  function render() {
+    const ids = picks.map((s) => s.value).filter(Boolean);
+    const url = new URL(location.href);
+    if (ids.length) url.searchParams.set('ids', ids.join(',')); else url.searchParams.delete('ids');
+    history.replaceState(null, '', url);
+    // Share text names the picked tools, so a shared comparison says what it compares.
+    const share = document.querySelector('[data-share]');
+    if (share) share.dataset.text = ids.length > 1 ? `${ids.map((id) => byId[id].name).join(' vs ')}: free tiers side by side, every limit quoted from the source.` : ids.length ? `${byId[ids[0]].name} free tier, every limit quoted from the source.` : 'Compare free developer tiers side by side, every limit quoted from the provider’s own page.';
+    out.replaceChildren(); out.hidden = !ids.length; empty.hidden = !!ids.length;
+    if (!ids.length) return;
+    const list = ids.map((id) => byId[id]);
+    // Phones: no label column (each cell carries its label) and one provider per screen width, swiped sideways.
+    const table = el('table', 'table-fixed border-collapse text-left align-top sm:w-full sm:min-w-[40rem]');
+    if (matchMedia('(max-width: 639px)').matches) table.style.width = list.length > 1 ? `calc(${list.length} * (100vw - 5.5rem))` : '100%';
+    const head = el('tr');
+    head.append(el('th', 'hidden w-36 border-b border-line p-4 text-sm font-medium text-muted sm:table-cell', ''));
+    list.forEach((e, i) => {
+      const th = el('th', `snap-start border-b border-line p-4 align-top ${i ? 'border-l' : 'sm:border-l'}`);
+      const top = el('div', 'flex items-center gap-3');
+      const tile = el('span', 'logo-tile grid size-10 shrink-0 place-items-center overflow-hidden rounded-[28%] border border-line bg-sheet');
+      if (e.logo) { const img = el('img', 'size-[62%] object-contain'); img.src = e.logo; img.alt = ''; tile.append(img); } else { const mark = el('span', 'text-xs font-semibold', e.mark); mark.setAttribute('aria-hidden', 'true'); tile.append(mark); }
+      const name = el('div', 'min-w-0');
+      const a = el('a', 'block truncate font-semibold hover:underline underline-offset-4', e.name); a.href = `/${e.cat}/${e.id}`;
+      name.append(a, el('span', 'block text-xs font-normal text-muted', `${e.catName}, ${e.type}`));
+      top.append(tile, name); th.append(top);
+      if (e.use === 'personal') th.append(el('p', 'mt-2 text-xs font-medium text-ink', 'Personal or non-commercial use only'));
+      head.append(th);
+    });
+    table.append(head);
+    const row = (label, cell) => {
+      const tr = el('tr');
+      tr.append(el('th', 'hidden border-b border-line p-4 text-sm font-medium text-muted align-top sm:table-cell', label));
+      list.forEach((e, i) => {
+        const td = el('td', `border-b border-line p-4 align-top ${i ? 'border-l' : 'sm:border-l'}`);
+        td.append(el('p', 'mb-2 text-xs font-medium tracking-wide text-muted sm:hidden', label));
+        cell(e, td); tr.append(td);
+      });
+      table.append(tr);
+    };
+    for (const [label, kind] of [['Free limits', 'limit'], ['Who can use it', 'eligibility'], ['Catches', 'watch'], ['At the limit', 'overage'], ['Paid plans', 'paid']]) {
+      if (!list.some((e) => e.limits.some((l) => l.kind === kind))) continue;
+      row(label, (e, td) => {
+        const facts = e.limits.filter((l) => l.kind === kind);
+        if (!facts.length) td.append(el('p', 'text-sm text-muted', 'Nothing quoted'));
+        for (const l of facts) {
+          const d = el('div', 'mb-4 last:mb-0');
+          d.append(el('p', 'text-xs text-muted', l.what), el('p', 'font-semibold leading-snug', l.value), quoteLine(l.quote, l.source));
+          if (l.quote_context) d.append(el('p', 'mt-1.5 text-xs text-muted', l.quote_context));
+          td.append(d);
+        }
+      });
+    }
+    for (const [label, key] of [['Card', 'card'], ['Phone', 'phone'], ['Regions', 'regions']]) {
+      row(label, (e, td) => { td.append(el('p', 'font-medium', e[key].text)); if (e[key].quote) td.append(quoteLine(e[key].quote, e[key].source)); });
+    }
+    row('Checked', (e, td) => td.append(el('p', 'text-sm', e.checked)));
+    row('Website', (e, td) => { const a = el('a', 'text-sm text-free underline underline-offset-4', e.host); a.href = e.url; a.target = '_blank'; a.rel = 'noopener'; td.append(a); });
+    out.append(table);
+  }
+  const start = (new URL(location.href).searchParams.get('ids') || '').split(',').filter((id) => byId[id]).slice(0, 3);
+  start.forEach((id, i) => { picks[i].value = id; });
+  picks.forEach((s) => s.addEventListener('change', render));
+  matchMedia('(max-width: 639px)').addEventListener('change', render);
+  render();
+  });
+</script>

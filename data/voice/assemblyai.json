@@ -1,0 +1,137 @@
+{
+  "id": "assemblyai",
+  "name": "AssemblyAI",
+  "url": "https://www.assemblyai.com/",
+  "summary": "Free tier for speech to text: up to 185 hours of pre-recorded and 333 hours of streaming transcription, no card needed.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Pre-recorded transcription",
+      "value": "Up to 185 hours",
+      "quote": "The free tier includes up to 185 hours of pre-recorded transcription",
+      "source": "https://www.assemblyai.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Streaming transcription",
+      "value": "Up to 333 hours",
+      "quote": "up to 333 hours of streaming transcription",
+      "source": "https://www.assemblyai.com/pricing",
+      "highlight": 2
+    },
+    {
+      "what": "Streaming connections (Free)",
+      "value": "5 new per minute",
+      "quote": "On the free plan, you can open up to 5 new streaming connections per minute",
+      "source": "https://www.assemblyai.com/pricing"
+    },
+    {
+      "what": "Free credits (new accounts)",
+      "value": "$50, one-off",
+      "quote": "New accounts receive $50 in free credits for Pre-recorded STT, Real-time STT, Speech Understanding, and Streaming TTS.",
+      "source": "https://assemblyai.com/docs/billing-and-pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 50,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Credit expiry",
+      "value": "Credits do not expire; unused credits carry over if you upgrade",
+      "quote": "Credits do not expire, and any unused credits are retained on your account when you upgrade by adding a credit card.",
+      "source": "https://assemblyai.com/docs/billing-and-pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Not covered by free credits",
+      "value": "LLM Gateway is not included in the free tier",
+      "quote": "LLM Gateway is not included in the free tier.",
+      "source": "https://assemblyai.com/docs/billing-and-pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "At the limit",
+      "value": "With auto-pay off, API access is paused at $0 until you top up",
+      "quote": "If your balance reaches $0 without auto-pay enabled, API access is paused until you top up.",
+      "source": "https://assemblyai.com/docs/billing-and-pricing",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Error when credits run out",
+      "value": "Requests fail with a negative-balance error",
+      "quote": "Your current account balance is negative. Please top up to continue using the API.",
+      "source": "https://support.assemblyai.com/articles/5370767329-can-i-sign-up-for-free",
+      "kind": "overage"
+    },
+    {
+      "what": "Pre-recorded, Universal-2 (pay as you go)",
+      "value": "$0.15 an hour",
+      "quote": "Supports 99 languages. Exceptional accuracy at a lower price. $0.15 /hr",
+      "source": "https://www.assemblyai.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Streaming billing",
+      "value": "Billed for the whole time the WebSocket is open, including idle time",
+      "quote": "You’re charged for the entire session — including any time the connection is idle with no audio flowing",
+      "source": "https://assemblyai.com/docs/billing-and-pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Unclosed streaming sessions",
+      "value": "Auto-close after 3 hours and bill the full 3 hours",
+      "quote": "If a session is not closed, it will automatically close after 3 hours — and you’ll be billed for the full 3 hours of session time, regardless of how much audio was actually streamed.",
+      "source": "https://assemblyai.com/docs/billing-and-pricing",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "start transcribing immediately with no credit card required",
+      "source": "https://www.assemblyai.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://www.assemblyai.com/dashboard/signup",
+    "docs_url": "https://www.assemblyai.com/docs/pre-recorded-audio/getting-started/transcribe-an-audio-file",
+    "key_env": "ASSEMBLYAI_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Start a transcription job; the response has an id.\ncurl -s -X POST https://api.assemblyai.com/v2/transcript \\\n  -H \"authorization: $ASSEMBLYAI_API_KEY\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"audio_url\": \"https://your-host/audio.mp3\"}'\n# Then poll it until \"status\" is \"completed\":\n# curl -H \"authorization: $ASSEMBLYAI_API_KEY\" https://api.assemblyai.com/v2/transcript/<id>",
+    "base_url_quote": "https://api.assemblyai.com/v2/transcript",
+    "base_url_source": "https://www.assemblyai.com/docs/pre-recorded-audio/getting-started/transcribe-an-audio-file"
+  },
+  "sources": [
+    {
+      "url": "https://www.assemblyai.com/pricing",
+      "title": "AssemblyAI pricing"
+    },
+    {
+      "url": "https://assemblyai.com/docs/billing-and-pricing",
+      "title": "AssemblyAI pricing"
+    },
+    {
+      "url": "https://support.assemblyai.com/articles/5370767329-can-i-sign-up-for-free",
+      "title": "AssemblyAI docs"
+    }
+  ],
+  "category": "voice",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

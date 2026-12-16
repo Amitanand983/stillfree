@@ -1,0 +1,88 @@
+{
+  "id": "cron-job-org",
+  "name": "cron-job.org",
+  "category": "cron-jobs",
+  "url": "https://cron-job.org/en/",
+  "summary": "Free HTTP cron service run on donations: no limit on the number of cronjobs per account, fair usage expected, jobs as often as once per minute.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Execution frequency",
+      "value": "Up to once per minute",
+      "quote": "Jobs can be executed with frequencies up to once per minute.",
+      "source": "https://cron-job.org/en/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Number of cronjobs",
+      "value": "No limit per account; fair usage expected",
+      "quote": "We do not limit the number of cronjobs per account, but we expect fair usage of our services.",
+      "source": "https://cron-job.org/en/faq/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Price",
+      "value": "Free, financed by voluntary donations",
+      "quote": "Our service is absolutely free and financed entirely by voluntary donations.",
+      "source": "https://cron-job.org/en/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Request timeout",
+      "value": "30 seconds",
+      "quote": "If your URL/script does not finish after 30 seconds, it will timeout",
+      "source": "https://cron-job.org/en/faq/",
+      "kind": "limit"
+    },
+    {
+      "what": "Execution history",
+      "value": "Last 50 executions; response data kept 2 days",
+      "quote": "We store response headers and bodies for 2 days.",
+      "source": "https://cron-job.org/en/faq/",
+      "kind": "limit"
+    },
+    {
+      "what": "Auto-deactivation",
+      "value": "Job disabled after more than 25 failures in a row",
+      "quote": "we disable your cronjob automatically, e.g. when it subsequently fails more than 25 times",
+      "source": "https://cron-job.org/en/faq/",
+      "kind": "watch"
+    },
+    {
+      "what": "Abusive or excessive use",
+      "value": "Accounts may be deleted",
+      "quote": "We reserve the right to delete accounts which use our service for abusive or excessive purposes.",
+      "source": "https://cron-job.org/en/faq/",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://cron-job.org/en/",
+      "title": "cron-job.org home"
+    },
+    {
+      "url": "https://cron-job.org/en/faq/",
+      "title": "cron-job.org FAQ"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

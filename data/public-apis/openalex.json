@@ -1,0 +1,126 @@
+{
+  "id": "openalex",
+  "name": "OpenAlex",
+  "url": "https://openalex.org/",
+  "summary": "Open data on scholarly works, authors and institutions. Basic use needs no key; a free key raises the daily budget 10×.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Without a key",
+      "value": "Basic queries free",
+      "quote": "you can make basic queries with no key at all",
+      "source": "https://help.openalex.org/api/authentication/"
+    },
+    {
+      "what": "Free API key",
+      "value": "10× the keyless budget",
+      "quote": "a free key gives you 10× the keyless budget",
+      "source": "https://help.openalex.org/api/authentication/",
+      "highlight": 2
+    },
+    {
+      "what": "Daily budget (free account or key)",
+      "value": "$1 of usage a day",
+      "quote": "Every account gets $1 of API usage per day for free",
+      "source": "https://help.openalex.org/access/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "credits_usd",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "At the daily limit",
+      "value": "Rate-limit error until the budget resets at midnight UTC",
+      "quote": "API requests return a rate-limit error until your budget resets at midnight UTC",
+      "source": "https://help.openalex.org/access/buying-and-renewing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Prepaid usage",
+      "value": "Pay as you go in $1 increments",
+      "quote": "add prepaid usage in $1 increments, self-serve, on the pricing page",
+      "source": "https://help.openalex.org/access/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Prepaid usage expires",
+      "value": "Expires 3 months after the most recent purchase",
+      "quote": "it expires 3 months after your most recent purchase",
+      "source": "https://help.openalex.org/access/buying-and-renewing",
+      "kind": "watch"
+    },
+    {
+      "what": "New accounts paced",
+      "value": "First $1 is spent at up to $0.10 every 5 minutes",
+      "quote": "A new account spends its first $1 a little more slowly, at up to $0.10 every 5 minutes",
+      "source": "https://help.openalex.org/access/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "One app, one free key",
+      "value": "Free keys driven by one app share one free day",
+      "quote": "free keys driven by one app count as one client and share one free day",
+      "source": "https://help.openalex.org/api/authentication/",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://openalex.org/settings/api",
+    "docs_url": "https://help.openalex.org/api/",
+    "key_optional": true
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Search scholarly works. Works without a key; a free key (sign-up link above)\n# raises your budget: add &api_key=$OPENALEX_API_KEY.\ncurl \"https://api.openalex.org/works?search=large%20language%20models&per-page=1\"",
+    "base_url_quote": "https://api.openalex.org/works",
+    "base_url_source": "https://help.openalex.org/api/"
+  },
+  "try_it": {
+    "url": "https://api.openalex.org/works?search={q}&per-page=1",
+    "params": [
+      {
+        "key": "q",
+        "label": "Search",
+        "default": "large language models"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://help.openalex.org/api/authentication/",
+      "title": "OpenAlex rate limits"
+    },
+    {
+      "url": "https://help.openalex.org/access/pricing",
+      "title": "OpenAlex pricing"
+    },
+    {
+      "url": "https://help.openalex.org/access/buying-and-renewing",
+      "title": "OpenAlex docs"
+    }
+  ],
+  "category": "public-apis",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "no payment method required",
+      "source": "https://help.openalex.org/access/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

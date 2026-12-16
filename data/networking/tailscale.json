@@ -1,0 +1,93 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale",
+  "category": "networking",
+  "url": "https://tailscale.com/pricing",
+  "summary": "Free Personal plan: unlimited user devices, up to 6 users, 3 ACL groups, only for non-commercial use. Standard is $8 per user per month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Devices (Personal)",
+      "value": "Unlimited user devices",
+      "quote": "Unlimited user devices",
+      "source": "https://tailscale.com/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Users (Personal)",
+      "value": "Up to 6",
+      "quote": "Up to 6 users",
+      "n": { "amount": 6, "unit": "users", "per": "cap" },
+      "source": "https://tailscale.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "ACL groups (Personal)",
+      "value": "Up to 3",
+      "quote": "Up to 3 ACL groups",
+      "source": "https://tailscale.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Tagged resources (Personal)",
+      "value": "Up to 50 to start",
+      "quote": "Up to 50 tagged resources to start",
+      "source": "https://tailscale.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Ephemeral resources (Personal)",
+      "value": "1,000 minutes per month",
+      "quote": "1,000 mins per month for ephemeral resources",
+      "source": "https://tailscale.com/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Non-commercial use only",
+      "value": "Personal plan is only suitable for non-commercial use",
+      "quote": "This is a free plan and is only suitable for non-commercial use of Tailscale.",
+      "source": "https://tailscale.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Custom domain tailnets",
+      "value": "Treated as business use and started on a free trial",
+      "quote": "If you create a tailnet with a custom domain, it’s considered business use, and you’ll be automatically enrolled in a free trial.",
+      "source": "https://tailscale.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Standard plan",
+      "value": "$8 per user per month",
+      "quote": "$8 Per user, per month",
+      "source": "https://tailscale.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://tailscale.com/pricing",
+      "title": "Tailscale pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

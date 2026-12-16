@@ -1,0 +1,37 @@
+{
+  "name": "stillfree",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/logo-map.mjs && astro dev",
+    "build": "node scripts/validate.ts && node scripts/logo-map.mjs && astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.ts scripts/*.test.mjs mcp/contracts.test.mjs",
+    "astro": "astro",
+    "validate": "node scripts/validate.ts",
+    "draft-posts": "node scripts/draft-posts.ts",
+    "check-quotes": "node scripts/check-quotes.ts",
+    "new-entry": "node scripts/new-entry.ts",
+    "contributors": "node scripts/contributors.ts",
+    "probe": "node scripts/probe.ts",
+    "embed": "node scripts/embed.ts",
+    "optimize-logos": "node scripts/optimize-logos.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@fontsource/host-grotesk": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "satori": "^0.64.3",
+    "simple-icons": "^16.40.0"
+  }
+}

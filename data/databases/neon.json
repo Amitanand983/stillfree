@@ -1,0 +1,163 @@
+{
+  "id": "neon",
+  "name": "Neon",
+  "url": "https://neon.com/",
+  "summary": "Serverless Postgres. Free: 100 projects, 100 CU-hours per project per month, and 1 GB storage per project (20 GB total). No time limit or credit card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Projects (Free)",
+      "value": "100",
+      "quote": "100 projects",
+      "source": "https://neon.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Compute (Free)",
+      "value": "100 CU-hours a month per project",
+      "quote": "100 CU-hrs monthly per project",
+      "source": "https://neon.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "compute_hours",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "1 GB per project",
+      "quote": "1 GB of storage per project",
+      "source": "https://neon.com/pricing",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Egress (Free)",
+      "value": "5 GB per project per month",
+      "quote": "5 GB of public network transfer per project per month",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Branches (Free)",
+      "value": "10 per project",
+      "quote": "Branches 10 per project",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Autoscaling (Free)",
+      "value": "Up to 2 CU (about 8 GB RAM)",
+      "quote": "Autoscaling Up to 2 CU (≈8 GB RAM)",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Total storage across projects (Free)",
+      "value": "20 GB",
+      "quote": "1 GB per project, 20 GB across all projects",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "limit",
+      "n": {
+        "amount": 20,
+        "unit": "gb_storage",
+        "per": "cap",
+        "scope": "account-total"
+      }
+    },
+    {
+      "what": "Instant restore history (Free)",
+      "value": "6 hours, capped at 1 GB of change history",
+      "quote": "Instant restore history 6 hours, capped at 1 GB of change history",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "At the compute or egress limit (Free)",
+      "value": "Compute is suspended until the next billing period or an upgrade; connections drop; you are not charged",
+      "quote": "the project's compute is suspended until the next billing period or until you upgrade.",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "At the storage limit (Free)",
+      "value": "Writes that grow storage fail until you free space or upgrade; no overage billing",
+      "quote": "Neon does not bill overages on the Free plan.",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "overage"
+    },
+    {
+      "what": "Launch plan",
+      "value": "Pay as you go, no monthly minimum: $0.106 per CU-hour and $0.35 per GB-month",
+      "quote": "The Launch plan has no monthly minimum. You pay $0.106 per CU-hour and $0.35 per GB-month for what you use.",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "paid",
+      "price": {
+        "currency": "USD",
+        "amount": 0.106,
+        "per": 1,
+        "unit": "cu_hours",
+        "note": "the free amount is per project"
+      }
+    },
+    {
+      "what": "Scale to zero cannot be turned off (Free)",
+      "value": "Computes suspend after 5 minutes idle",
+      "quote": "Scale to zero After 5 min inactivity, cannot be disabled",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "watch"
+    },
+    {
+      "what": "Limits do not delete data",
+      "value": "Suspended or blocked projects keep their data",
+      "quote": "None of these limits delete your data.",
+      "source": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Build and learn free with no time limits and no credit card required",
+      "source": "https://neon.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "worth": [
+    {
+      "free": "Compute (Free)",
+      "price": "Launch plan"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://neon.com/pricing",
+      "title": "Neon pricing"
+    },
+    {
+      "url": "https://neon.com/faqs/free-plan-limits-and-quotas",
+      "title": "Neon docs"
+    }
+  ],
+  "category": "databases",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

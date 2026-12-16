@@ -1,0 +1,137 @@
+{
+  "id": "mailjet",
+  "name": "Mailjet",
+  "url": "https://www.mailjet.com/",
+  "summary": "Email API and marketing. Free plan: 6,000 emails a month, at most 200 a day. No card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "6,000 emails a month, 200 a day",
+      "quote": "You can send up to 6,000 emails per month (with a sending maximum of 200 emails per day)",
+      "source": "https://www.mailjet.com/pricing/",
+      "highlight": 1,
+      "n": {
+        "amount": 6000,
+        "unit": "emails",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Contacts stored (Free)",
+      "value": "1,000",
+      "quote": "Stored contacts 1,000 contacts",
+      "source": "https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "contacts",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Over the daily limit",
+      "value": "Extra emails are queued and sent when capacity is free, typically the next day",
+      "quote": "If you exceed this limit, additional emails are placed in a queue and sent when sending capacity becomes available, typically the following day.",
+      "source": "https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits",
+      "kind": "overage",
+      "outcome": "slowed"
+    },
+    {
+      "what": "Over 1,000 contacts",
+      "value": "Sending is put on hold until you delete contacts",
+      "quote": "exceeding the contact limit places a sending hold on your account.",
+      "source": "https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Campaign size (Free editor)",
+      "value": "Up to 200 addresses per campaign",
+      "quote": "you can send a campaign to a maximum of 200 email addresses.",
+      "source": "https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits",
+      "kind": "limit",
+      "n": {
+        "amount": 200,
+        "unit": "emails",
+        "per": "once",
+        "scope": "campaign"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Support (Free)",
+      "value": "Ticket support for the first 30 days",
+      "quote": "You’ll also receive free ticket support for the first 30 days as you start to get set up with the platform.",
+      "source": "https://documentation.mailjet.com/hc/en-us/articles/8625025643803-Mailjet-Subscription-Management",
+      "kind": "limit"
+    },
+    {
+      "what": "Starter plan",
+      "value": "$8.10 a month billed annually, 8,000 emails a month, no daily limit",
+      "quote": "Starter $8.10/month Billed annually 8,000 emails/month",
+      "source": "https://www.mailjet.com/pricing/",
+      "kind": "paid",
+      "price": {
+        "amount": 8.1,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "billed yearly"
+      }
+    },
+    {
+      "what": "Essential plan",
+      "value": "$17.10 a month billed annually, 15,000 emails a month, no Mailjet logo",
+      "quote": "Essential $17.10/month Billed annually 15,000 emails/month",
+      "source": "https://www.mailjet.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No, there is no credit card required for the free plan at sign up",
+      "source": "https://www.mailjet.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://app.mailjet.com/account/apikeys",
+    "docs_url": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-basic-email",
+    "key_env": "MJ_APIKEY_PRIVATE"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Mailjet uses a key pair: set MJ_APIKEY_PUBLIC as well.\ncurl -s -X POST https://api.mailjet.com/v3.1/send \\\n  --user \"$MJ_APIKEY_PUBLIC:$MJ_APIKEY_PRIVATE\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"Messages\": [{\"From\": {\"Email\": \"you@your-domain\"}, \"To\": [{\"Email\": \"someone@your-domain\"}], \"Subject\": \"Hello\", \"TextPart\": \"It works\"}]}'",
+    "base_url_quote": "https://api.mailjet.com/v3.1/send",
+    "base_url_source": "https://dev.mailjet.com/docs/email-api/send-api-v31/send-basic-email"
+  },
+  "next_plan": "Starter plan",
+  "sources": [
+    {
+      "url": "https://www.mailjet.com/pricing/",
+      "title": "Mailjet pricing"
+    },
+    {
+      "url": "https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits",
+      "title": "Mailjet docs"
+    },
+    {
+      "url": "https://documentation.mailjet.com/hc/en-us/articles/8625025643803-Mailjet-Subscription-Management",
+      "title": "Mailjet docs"
+    }
+  ],
+  "category": "email-apis",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

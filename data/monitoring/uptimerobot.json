@@ -1,0 +1,109 @@
+{
+  "id": "uptimerobot",
+  "name": "UptimeRobot",
+  "category": "monitoring",
+  "url": "https://uptimerobot.com/",
+  "summary": "Uptime monitoring with a free plan: 50 monitors at a 5 minute interval, no credit card required, listed as good for personal and commercial projects.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monitors (Free)",
+      "value": "50 monitors",
+      "quote": "Free $ 0 /month Good for personal and commercial projects. No credit card required! Register now 50 monitors",
+      "source": "https://uptimerobot.com/pricing/",
+      "n": { "amount": 50, "unit": "monitors", "per": "cap" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Monitoring interval (Free)",
+      "value": "5 minutes",
+      "quote": "5 min. monitoring interval",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Commercial use",
+      "value": "Free plan is described as good for personal and commercial projects",
+      "quote": "Good for personal and commercial projects.",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Card at sign-up",
+      "value": "No credit card required",
+      "quote": "No credit card required!",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Monitor types (Free)",
+      "value": "HTTP, port, ping and keyword monitoring; API, UDP and DNS are added on Solo",
+      "quote": "Solo adds 60-second checks and broader monitoring options, including API, multi-location, slow-response, UDP, and DNS monitoring, along with additional integrations.",
+      "source": "https://uptimerobot.com/pricing/",
+      "quote_context": "The Free column in the feature comparison shows HTTP(S), keyword, ping and port checks, but not API, UDP or DNS monitoring.",
+      "kind": "limit"
+    },
+    {
+      "what": "Integrations (Free)",
+      "value": "Only 5 integrations",
+      "quote": "Only 5 integrations",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "SSL monitoring",
+      "value": "Included only in paid plans",
+      "quote": "SSL monitoring is included only in paid plans.",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Seats (Free)",
+      "value": "Notify seats unavailable; no login seats available",
+      "quote": "Notify seats unavailable No login seats available",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Data retention (Free)",
+      "value": "3 months",
+      "quote": "Data retention We save your logs even for response times. 3 months",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "watch",
+      "quote_context": "Feature comparison table, Free column first"
+    },
+    {
+      "what": "Solo plan (cheapest paid)",
+      "value": "From $108 a year; 60-second interval",
+      "quote": "Solo Starts at $ 108 /y",
+      "source": "https://uptimerobot.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://uptimerobot.com/pricing/",
+      "title": "UptimeRobot pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required!",
+      "source": "https://uptimerobot.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-13"
+}

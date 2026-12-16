@@ -1,0 +1,135 @@
+{
+  "id": "qdrant",
+  "name": "Qdrant",
+  "url": "https://qdrant.tech/",
+  "summary": "Vector search engine. Qdrant Cloud has a free-forever cluster (0.5 vCPU, 1 GB RAM, 4 GB disk); the engine itself is Apache 2.0 for self-hosting.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Cloud free tier",
+      "value": "Free forever",
+      "quote": "Free forever",
+      "source": "https://qdrant.tech/pricing/",
+      "highlight": 3
+    },
+    {
+      "what": "Cluster size",
+      "value": "0.5 vCPU, 1 GB RAM, 4 GB disk",
+      "quote": "0.5 vCPU / 1GB RAM/ 4 GB Disk",
+      "source": "https://qdrant.tech/pricing/",
+      "highlight": 2
+    },
+    {
+      "what": "Licence (self-host)",
+      "value": "Apache 2.0",
+      "quote": "Qdrant is licensed under the Apache License, Version 2.0",
+      "source": "https://raw.githubusercontent.com/qdrant/qdrant/master/README.md"
+    },
+    {
+      "what": "Idle clusters",
+      "value": "Free clusters are suspended after 1 week unused and deleted after 4 weeks of inactivity",
+      "quote": "If unused, free tier clusters are automatically suspended after 1 week, and deleted after 4 weeks of inactivity if not reactivated.",
+      "source": "https://qdrant.tech/documentation/cloud/create-cluster/",
+      "kind": "watch"
+    },
+    {
+      "what": "Capacity (Free cluster)",
+      "value": "About 1 million 768-dimension vectors",
+      "quote": "This configuration supports serving about 1 M vectors of 768 dimensions.",
+      "source": "https://qdrant.tech/documentation/cloud/create-cluster/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Cloud Inference (Free)",
+      "value": "Qdrant-hosted inference is free; Free-tier clusters can use only a subset of models",
+      "quote": "Qdrant-hosted models are free to use on every Managed Cloud cluster. Free-tier clusters can only use a subset of the models.",
+      "source": "https://qdrant.tech/documentation/cloud/inference/",
+      "kind": "limit"
+    },
+    {
+      "what": "No dedicated resources",
+      "value": "Free cluster runs on shared resources",
+      "quote": "No dedicated resources",
+      "source": "https://qdrant.tech/documentation/cloud/create-cluster/",
+      "kind": "watch"
+    },
+    {
+      "what": "Snapshots (Free cluster)",
+      "value": "Manual snapshots and restores through the API only",
+      "quote": "Manual snapshots and restores through the API only",
+      "source": "https://qdrant.tech/documentation/cloud/create-cluster/",
+      "kind": "limit"
+    },
+    {
+      "what": "Provider and region choice",
+      "value": "Cloud providers and regions are limited on the free tier",
+      "quote": "The choice of cloud providers and regions is limited.",
+      "source": "https://qdrant.tech/documentation/cloud/create-cluster/",
+      "kind": "watch"
+    },
+    {
+      "what": "No high availability",
+      "value": "Free tier has no high availability",
+      "quote": "being limited to 1GB RAM and 4GB disk without high availability.",
+      "source": "https://qdrant.tech/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "At the limit",
+      "value": "If you outgrow the free limits you upgrade to a Standard cluster",
+      "quote": "If your data size growth exceeds the Free Tier limits (1GB RAM and 4GB disk), you can easily upgrade to a Standard Tier and scale up your cluster.",
+      "source": "https://qdrant.tech/pricing/",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Standard billing",
+      "value": "Usage-based: billed hourly for vCPU, memory and storage used",
+      "quote": "Usage is billed hourly, and you can monitor it through the Qdrant Cloud dashboard.",
+      "source": "https://qdrant.tech/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://cloud.qdrant.io/signup",
+    "docs_url": "https://qdrant.tech/documentation/cloud-quickstart/"
+  },
+  "sources": [
+    {
+      "url": "https://qdrant.tech/pricing/",
+      "title": "Qdrant pricing"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/qdrant/qdrant/master/README.md",
+      "title": "Qdrant README"
+    },
+    {
+      "url": "https://qdrant.tech/documentation/cloud/create-cluster/",
+      "title": "Qdrant docs"
+    },
+    {
+      "url": "https://qdrant.tech/documentation/cloud/inference/",
+      "title": "Qdrant Cloud Inference documentation"
+    }
+  ],
+  "category": "vector-databases",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Free clusters need no credit card.",
+      "source": "https://qdrant.tech/documentation/cloud-pricing-payments/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-14"
+}

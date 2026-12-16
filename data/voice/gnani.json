@@ -1,0 +1,84 @@
+{
+  "id": "gnani",
+  "name": "Gnani AI",
+  "url": "https://www.gnani.ai/",
+  "summary": "Text to speech and speech to text for Indian languages. ₹5,000 in free credits on sign-up (about 15,000 STT minutes or 27.8 lakh TTS characters), no card needed.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Free credits to start",
+      "value": "₹5,000 in credits",
+      "quote": "Claim ₹5,000 in free credits and hear the difference yourself.",
+      "source": "https://x.com/ganeshgo/status/2130835944974725605",
+      "highlight": 1,
+      "quote_context": "Post by Gnani's co-founder and CEO, 10 Dec 2026; the sign-up link in his reply is app.gnani.ai."
+    },
+    {
+      "what": "What the free credits buy",
+      "value": "About 15,000 minutes of speech to text or about 27.8 lakh characters of text to speech",
+      "quote": "~15k mins of STT or ~27.8L Chars of TTS",
+      "source": "https://app.gnani.ai/voice/billing",
+      "kind": "limit",
+      "quote_context": "Gnani's billing page after sign-up and email check (sign-in needed), under Credits Left: 5,000. Seen 10 Dec 2026."
+    },
+    {
+      "what": "Free minutes to start",
+      "value": "2,500 TTS minutes",
+      "quote": "Start with 2,500 free TTS minutes. No card needed.",
+      "source": "https://www.gnani.ai/resources/timbre-v3",
+      "highlight": 2
+    },
+    {
+      "what": "Languages and voices",
+      "value": "10 languages (9 Indian, plus English), 13 voices",
+      "quote": "It ships with 13 voices.",
+      "source": "https://www.gnani.ai/resources/timbre-v3",
+      "kind": "limit",
+      "quote_context": "FAQ answer. The page lists 10 languages: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Punjabi, Bengali, Marathi, Gujarati."
+    },
+    {
+      "what": "Commercial use",
+      "value": "Allowed under your Gnani plan's commercial terms",
+      "quote": "Yes, under the commercial terms of your Gnani plan, including YouTube, podcasts, audiobooks and ads.",
+      "source": "https://www.gnani.ai/resources/timbre-v3",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://app.gnani.ai/voice/text-to-speech",
+    "docs_url": "https://docs.gnani.ai/api/TTS/available-voices"
+  },
+  "sources": [
+    {
+      "url": "https://www.gnani.ai/resources/timbre-v3",
+      "title": "Gnani Timbre v3.0"
+    },
+    {
+      "url": "https://x.com/ganeshgo/status/2130835944974725605",
+      "title": "Announcement by Gnani's CEO on X"
+    },
+    {
+      "url": "https://app.gnani.ai/voice/billing",
+      "title": "Gnani billing page (sign-in needed)"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start with 2,500 free TTS minutes. No card needed.",
+      "source": "https://www.gnani.ai/resources/timbre-v3"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-13"
+}

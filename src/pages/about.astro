@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ENTRIES, LIVE, REPO, OPEN_SOURCE, LATEST, formatDate } from '../lib/data';
+import { STACKS } from '../lib/stacks';
+const sec = 'mt-12 scroll-mt-6';
+const h2 = 'text-xl font-semibold tracking-tight';
+const p = 'mt-3 max-w-[64ch] leading-relaxed text-ink/85';
+const a = 'tap-zone underline decoration-line underline-offset-4 hover:text-free';
+---
+<Layout image="/og/pages/about.png" title="About stillfree.dev" description="Who runs stillfree.dev, how entries are checked, why nothing is paid placement, and how to use the open data.">
+  <main class="mx-auto max-w-3xl px-5 pt-6 pb-10 sm:px-8">
+    <h1 class="mt-6 text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]">About stillfree.dev</h1>
+    <p class="mt-4 max-w-[60ch] text-lg text-muted">A directory of free tiers, credits and open tools for developers: {ENTRIES.length} entries in {LIVE.length} categories, last checked {formatDate(LATEST)}.</p>
+
+    <section class={sec}>
+      <h2 class={h2}>How entries are checked</h2>
+      <p class={p}>Every limit on the site is quoted word for word from the provider’s own pricing page, docs or licence, with a link to that page and the date we checked it. A script confirms each quote is still on the page, and runs again every day. When a quote stops matching, the entry is checked again by hand or taken down. If a provider doesn’t state something, we say “not stated” rather than guess. <a href="/how-we-check" class={a}>More on how we check</a>.</p>
+    </section>
+
+    <section class={sec}>
+      <h2 class={h2}>Independent, and not for sale</h2>
+      <p class={p}>stillfree.dev is not affiliated with, endorsed by or sponsored by any provider listed. Product names and logos belong to their owners and are shown only to identify each service. No listing, ranking or wording is paid for, and sponsorship, if it ever comes, will never change that. The picks in <a href="/stacks" class={a}>free stacks</a> are our own opinion.</p>
+      <p class={p}>Free tiers change without notice. Always confirm the terms on the provider’s page before you rely on them; nothing here is legal or financial advice.</p>
+    </section>
+
+    <section id="data" class={sec}>
+      <h2 class={h2}>Open data</h2>
+      <p class={p}>The data is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" class={a}>CC BY 4.0</a>: credit “stillfree.dev” with a link. The code is MIT licensed.</p>
+      <ul class="mt-4 space-y-3 text-base">
+        <li><a href="/api/entries.json" class={a}>/api/entries.json</a> <span class="block text-sm text-muted">all {ENTRIES.length} entries with limits, quotes, sources and check dates</span></li>
+        <li><a href="/api/stacks.json" class={a}>/api/stacks.json</a> <span class="block text-sm text-muted">the {STACKS.length} free stacks</span></li>
+        <li><a href="/api/no-longer-free.json" class={a}>/api/no-longer-free.json</a> <span class="block text-sm text-muted">offers that ended, with the provider’s words</span></li>
+        <li><a href="/changes.xml" class={a}>/changes.xml</a> <span class="block text-sm text-muted">RSS feed of free tiers that changed or ended</span></li>
+        <li><a href="/llms.txt" class={a}>/llms.txt</a> <span class="block text-sm text-muted">a plain-text map of every entry for AI assistants</span></li>
+        <li>{OPEN_SOURCE ? <a href={`${REPO}/tree/main/mcp`} class={a}>MCP server</a> : <>MCP server <span class="text-sm text-muted">(coming soon)</span></>} <span class="block text-sm text-muted">ask your coding agent (Claude Code, Cursor and others) for checked free tiers, with quotes</span></li>
+        <li>{OPEN_SOURCE ? <a href={REPO} class={a}>GitHub repository</a> : <>GitHub repository <span class="text-sm text-muted">(coming soon)</span></>} <span class="block text-sm text-muted">the same JSON files, one per entry, with full history</span></li>
+      </ul>
+    </section>
+
+    <section class={sec}>
+      <h2 class={h2}>Who runs it</h2>
+      <p class={p}>Built in public by <a href="https://x.com/meowsbyamit" class={a}>@meowsbyamit</a>. Updates go out on <a href="https://x.com/stillfreedev" class={a}>@stillfreedev</a>. Found something wrong or missing? Message <a href="https://x.com/meowsbyamit" class={a}>@meowsbyamit</a> on X, use the “Report outdated” link on any entry, or see <a href="/contribute" class={a}>how to help</a>.</p>
+    </section>
+  </main>
+</Layout>

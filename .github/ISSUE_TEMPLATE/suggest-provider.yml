@@ -1,0 +1,74 @@
+name: Suggest a free resource
+description: Suggest a provider or resource to add to stillfree.
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Every entry needs the provider's own page and an exact quote, so please fill in those two fields carefully.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The provider or resource name.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - llm-apis
+        - gpus
+        - voice
+        - search-scrape
+        - hosting
+        - databases
+        - auth
+        - oss-alternatives
+        - templates
+        - vector-databases
+        - email-apis
+        - ai-image-video
+        - ai-coding
+        - ci-cd
+        - monitoring
+        - cron-jobs
+        - networking
+        - forms-cms
+        - public-apis
+        - startup-credits
+        - students
+        - Other / new category
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official URL that states the free offer
+      description: The provider's own pricing or docs page, not a blog or another list.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Exact sentence(s) from that page that state the limits
+      description: Copy and paste word for word. Do not paraphrase.
+    validations:
+      required: true
+  - type: dropdown
+    id: card
+    attributes:
+      label: Is a credit card required?
+      options:
+        - "No"
+        - "Yes"
+        - Page doesn't say
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Region limits, phone verification, conflicts of interest (for example, if you work for the provider), and so on.

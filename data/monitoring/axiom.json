@@ -1,0 +1,113 @@
+{
+  "id": "axiom",
+  "name": "Axiom",
+  "url": "https://axiom.co/",
+  "summary": "Logs and event data. Personal plan: 500 GB of data loading compute per month and 25 GB storage. No credit card required.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Personal plan",
+      "value": "500 GB data loading, 10 GB-hours query, 25 GB storage",
+      "quote": "500 GB/mo data loading compute → 10 GB-hours query compute → 25 GB storage",
+      "source": "https://axiom.co/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Data retention (Personal)",
+      "value": "30 days",
+      "quote": "30-day retention",
+      "source": "https://axiom.co/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Datasets (Personal)",
+      "value": "3",
+      "quote": "Datasets 3 100",
+      "source": "https://axiom.co/docs/reference/limits",
+      "kind": "limit",
+      "quote_context": "Plan limits table, row ‘Datasets’. Columns: Personal, Axiom Cloud (Personal is first)"
+    },
+    {
+      "what": "Users (Personal)",
+      "value": "1",
+      "quote": "Users 1 1,000",
+      "source": "https://axiom.co/docs/reference/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "users",
+        "per": "cap"
+      },
+      "highlight": 2,
+      "quote_context": "Plan limits table, row ‘Users’. Columns: Personal, Axiom Cloud (Personal is first)"
+    },
+    {
+      "what": "Monitors (Personal)",
+      "value": "3",
+      "quote": "Monitors 3 500",
+      "source": "https://axiom.co/docs/reference/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 3,
+        "unit": "monitors",
+        "per": "cap"
+      },
+      "quote_context": "Plan limits table, row ‘Monitors’. Columns: Personal, Axiom Cloud (Personal is first)"
+    },
+    {
+      "what": "Notification channels (Personal)",
+      "value": "Email and Discord only",
+      "quote": "Notifiers Email, Discord All supported",
+      "source": "https://axiom.co/docs/reference/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Axiom Cloud plan",
+      "value": "$25 a month platform fee plus usage",
+      "quote": "$25 / mo platform fee + usage",
+      "source": "https://axiom.co/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Temporary send restrictions",
+      "value": "Heavy bursts of data or API requests can be temporarily restricted or disabled",
+      "quote": "Axiom may temporarily restrict or disable your ability to send data to Axiom.",
+      "source": "https://axiom.co/docs/reference/limits",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Permanent. No credit card required",
+      "source": "https://axiom.co/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://app.axiom.co/register",
+    "docs_url": "https://axiom.co/docs/getting-started"
+  },
+  "sources": [
+    {
+      "url": "https://axiom.co/pricing",
+      "title": "Axiom pricing"
+    },
+    {
+      "url": "https://axiom.co/docs/reference/limits",
+      "title": "Axiom docs"
+    }
+  ],
+  "category": "monitoring",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

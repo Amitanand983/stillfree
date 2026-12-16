@@ -1,0 +1,50 @@
+---
+// Half globe of connected nodes. Markers are providers we checked; green signals mark the latest check.
+import { monogram, logo, LATEST, type Entry } from '../lib/data';
+interface Props { entries?: Entry[]; class?: string }
+const { entries = [], class: cls = '' } = Astro.props;
+---
+<div data-globe class:list={['relative overflow-hidden', cls]}>
+  <canvas aria-hidden="true" class="globe-canvas absolute inset-0 size-full cursor-grab touch-pan-y active:cursor-grabbing"></canvas>
+  {entries.map((e) => (
+    <a data-marker data-fresh={String(e.last_verified === LATEST)} href={`/${e.category}/${e.id}`} hidden class="globe-marker" aria-label={e.name}>
+      {logo(e.id) ? <img src={logo(e.id)} alt="" class="size-[58%] object-contain" loading="lazy" /> : <span aria-hidden="true" class="text-xs font-semibold">{monogram(e.id, e.name)}</span>}
+      <span class="globe-name" aria-hidden="true">{e.name}</span>
+    </a>
+  ))}
+</div>
+<style>
+  .globe-canvas { mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgb(0 0 0 / 50%) 74%, transparent 100%); }
+  .globe-marker {
+    --marker-scale: 1;
+    position: absolute; z-index: 2; top: 0; left: 0;
+    display: grid; width: 2.9rem; height: 2.9rem; place-items: center;
+    transform: translate(-50%, -50%) scale(var(--marker-scale));
+    border: 1px solid var(--color-line); border-radius: 33%;
+    background: var(--color-sheet); color: var(--color-ink);
+    box-shadow: 0 1px 2px rgb(35 33 29 / 8%), 0 5px 14px rgb(35 33 29 / 9%);
+  }
+  @media (max-width: 639px) { .globe-marker { width: 2.4rem; height: 2.4rem; } }
+  .globe-marker[hidden] { display: none; }
+  .globe-marker[data-fresh="true"] { color: var(--color-free); }
+  .globe-marker:hover, .globe-marker:focus-visible { z-index: 4; outline: none; box-shadow: 0 0 0 2px var(--color-free), 0 6px 16px rgb(31 111 84 / 18%); }
+  .globe-name {
+    pointer-events: none; position: absolute; top: calc(100% + 0.6rem); left: 50%;
+    width: max-content; max-width: 11em; transform: translateX(-50%);
+    border: 1px solid var(--color-line); border-radius: 0.42rem; padding: 0.28rem 0.5rem;
+    background: var(--color-sheet); font-size: 0.76rem; opacity: 0; transition: opacity 120ms;
+  }
+  .globe-marker:hover .globe-name, .globe-marker:focus-visible .globe-name { opacity: 1; }
+</style>
+<script>
+  // Load the globe code only when a globe is near view.
+  for (const stage of document.querySelectorAll<HTMLElement>('[data-globe]')) {
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const { mountGlobe } = await import('../scripts/globe');
+      mountGlobe(stage);
+    }, { rootMargin: '400px' });
+    io.observe(stage);
+  }
+</script>

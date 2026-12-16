@@ -1,0 +1,240 @@
+{
+  "id": "vercel",
+  "name": "Vercel Hobby",
+  "url": "https://vercel.com/",
+  "summary": "Hobby plan for personal, non-commercial web apps: 100 GB of fast data transfer a month. Usage is capped; you cannot buy more on Hobby.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Fast Data Transfer (Hobby)",
+      "value": "100 GB a month",
+      "quote": "100 GB / month included",
+      "source": "https://vercel.com/pricing",
+      "n": {
+        "amount": 100,
+        "unit": "gb_transfer",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Going over",
+      "value": "Capped; no extra usage on Hobby",
+      "quote": "If you have a free Hobby account, you are limited to the usage caps and cannot purchase additional usage",
+      "source": "https://vercel.com/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Projects (Hobby)",
+      "value": "200 projects",
+      "quote": "Projects 200 Unlimited",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "limit",
+      "n": {
+        "amount": 200,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Deployments per day (Hobby)",
+      "value": "100 a day",
+      "quote": "You are able to deploy 100 times every 86400 seconds (1 day).",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Build time (Hobby)",
+      "value": "45 minutes per deployment",
+      "quote": "The maximum duration of the Build Step is 45 minutes.",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 45,
+        "unit": "build_minutes",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Concurrent deployments (Hobby)",
+      "value": "1 at a time",
+      "quote": "Concurrent Deployments 1 Up to 500",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "limit",
+      "quote_context": "Plan limits, row ‘Concurrent Deployments’. Columns: Hobby, Pro, Enterprise (Hobby is first)"
+    },
+    {
+      "what": "Function invocations (Hobby)",
+      "value": "1,000,000 a month",
+      "quote": "Function Invocations First 1,000,000",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "limit",
+      "n": {
+        "amount": 1000000,
+        "unit": "requests",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "CDN requests (Hobby)",
+      "value": "1,000,000 a month",
+      "quote": "CDN Requests First 1,000,000",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "limit",
+      "n": {
+        "amount": 1000000,
+        "unit": "requests",
+        "per": "month",
+        "scope": "cdn"
+      }
+    },
+    {
+      "what": "Active CPU (Hobby)",
+      "value": "4 CPU-hours a month",
+      "quote": "Active CPU 4 CPU-hrs",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "limit",
+      "n": {
+        "amount": 4,
+        "unit": "compute_hours",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Fast Origin Transfer (Hobby)",
+      "value": "10 GB a month",
+      "quote": "Fast Origin Transfer First 10 GB",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "limit",
+      "n": {
+        "amount": 10,
+        "unit": "gb_transfer",
+        "per": "month",
+        "scope": "origin"
+      }
+    },
+    {
+      "what": "Function duration (Hobby)",
+      "value": "300 seconds (5 minutes) maximum",
+      "quote": "Maximum duration 300s (5 minutes) default and max",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Function memory (Hobby)",
+      "value": "2 GB / 1 vCPU maximum",
+      "quote": "Memory and CPU 2 GB / 1 vCPU default and max",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Runtime logs (Hobby)",
+      "value": "1 hour of logs",
+      "quote": "Runtime logs are stored for 1 hour on Hobby, 1 day on Pro",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Domains per project (Hobby)",
+      "value": "50",
+      "quote": "Domains per project 50 Unlimited",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "limit"
+    },
+    {
+      "what": "Seats (Hobby)",
+      "value": "1 developer seat",
+      "quote": "Developer seat 1 $20 / month",
+      "source": "https://vercel.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "seats",
+        "per": "cap"
+      },
+      "quote_context": "Plan comparison, Team Seats, row ‘Developer seat’. Columns: Hobby, Pro, Enterprise (Hobby is first)"
+    },
+    {
+      "what": "After the usage limit",
+      "value": "Wait about 30 days to use that feature again",
+      "quote": "if you exceed your usage limits on the Hobby plan, you will have to wait until 30 days have passed before you can use the feature again.",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$20 a month, includes $20 of usage credit",
+      "quote": "Pro Popular $20/mo.",
+      "source": "https://vercel.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 20,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "includes $20 of usage credit"
+      }
+    },
+    {
+      "what": "Extra Pro developer seats",
+      "value": "$20 per user a month (viewer seats free)",
+      "quote": "Developer seats cost $20 per user / month, while Viewer seats are free",
+      "source": "https://vercel.com/docs/plans/hobby",
+      "kind": "paid"
+    },
+    {
+      "what": "Personal, non-commercial use only",
+      "value": "Vercel's terms limit the Hobby plan to personal or non-commercial use. A product that makes money needs Pro.",
+      "quote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+      "source": "https://vercel.com/legal/terms",
+      "kind": "watch"
+    },
+    {
+      "what": "Git organizations",
+      "value": "Hobby cannot connect repos owned by Git organizations",
+      "quote": "Vercel does not support connecting a project on your Hobby team to Git repositories owned by Git organizations.",
+      "source": "https://vercel.com/docs/limits",
+      "kind": "watch"
+    }
+  ],
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://vercel.com/pricing",
+      "title": "Vercel pricing"
+    },
+    {
+      "url": "https://vercel.com/docs/plans/hobby",
+      "title": "Vercel Hobby docs"
+    },
+    {
+      "url": "https://vercel.com/docs/limits",
+      "title": "Vercel Hobby docs"
+    },
+    {
+      "url": "https://vercel.com/legal/terms",
+      "title": "Vercel Terms of Service"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

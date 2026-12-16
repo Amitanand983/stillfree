@@ -1,0 +1,110 @@
+{
+  "id": "monid",
+  "name": "Monid",
+  "url": "https://monid.ai/",
+  "summary": "One key and prepaid balance for 4,400+ paid data tools, including Reddit and other social data. $1 free credit once, no card; then pay per call, Reddit from $0.00015.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Starting credit",
+      "value": "$1, once",
+      "quote": "Start with $1 in free credit",
+      "source": "https://monid.ai/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Cheapest Reddit calls",
+      "value": "$0.00015 a call (about 6,600 calls on the free $1)",
+      "quote": "Search public Reddit posts by keywords, sort order, and time range. | $0.00015 per call",
+      "source": "https://monid.ai/tools/reddit.md",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Catalogue search and price checks",
+      "value": "Free; only runs are billed",
+      "quote": "Only `monid run` is billed, from one Monid balance.",
+      "source": "https://monid.ai/tools/reddit.md",
+      "kind": "limit"
+    },
+    {
+      "what": "File storage",
+      "value": "1 GB free, with shareable file links",
+      "quote": "Free, 1 GB included. Files are never auto-deleted.",
+      "source": "https://monid.ai/tools/sfs.md",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Failed calls",
+      "value": "Not charged",
+      "quote": "We only charge when the request actually delivers results to your agent",
+      "source": "https://monid.ai/",
+      "kind": "limit"
+    },
+    {
+      "what": "Many endpoints marked free",
+      "value": "Mostly helper calls (list, cancel, status). Some are billed elsewhere: TinyFish's remote browser is charged per minute while open",
+      "quote": "billed per minute while the session is alive",
+      "source": "https://monid.ai/tools/tinyfish.md",
+      "kind": "watch"
+    },
+    {
+      "what": "When the credit runs out",
+      "value": "Top up the prepaid balance; no subscription",
+      "quote": "**Top up:** add credit anytime at https://app.monid.ai.",
+      "source": "https://monid.ai/llms.txt",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Pricing",
+      "value": "Per call, per result or per unit, varies by endpoint; most endpoints add no markup over the provider's rate",
+      "quote": "most endpoints carry 0 Markup: you pay the provider's standard rate, with no platform fee on top.",
+      "source": "https://monid.ai/llms.txt",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://monid.ai/",
+      "title": "Monid"
+    },
+    {
+      "url": "https://monid.ai/llms.txt",
+      "title": "Monid llms.txt (pricing section)"
+    },
+    {
+      "url": "https://monid.ai/tools/reddit.md",
+      "title": "Monid Reddit endpoints and prices"
+    },
+    {
+      "url": "https://monid.ai/tools/sfs.md",
+      "title": "Monid Simple File System"
+    },
+    {
+      "url": "https://monid.ai/tools/tinyfish.md",
+      "title": "Monid TinyFish endpoints"
+    }
+  ],
+  "category": "search-scrape",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "every account starts with free credit, no card required.",
+      "source": "https://monid.ai/llms.txt"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

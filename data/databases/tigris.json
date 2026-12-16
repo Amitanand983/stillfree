@@ -1,0 +1,103 @@
+{
+  "id": "tigris",
+  "name": "Tigris",
+  "category": "databases",
+  "url": "https://www.tigrisdata.com/pricing/",
+  "summary": "S3-compatible object storage with a monthly free allowance: 5 GB of Standard storage and free egress. No card to start.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Storage (Free)",
+      "value": "5 GB data storage per month, standard tier",
+      "quote": "5 GB data storage per month, standard tier",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "n": { "amount": 5, "unit": "gb_storage", "per": "month", "scope": "standard" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Write and list requests (Free)",
+      "value": "10,000 PUT, COPY, POST and LIST requests per month",
+      "quote": "10,000 PUT, COPY, POST and LIST requests per month",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "n": { "amount": 10000, "unit": "requests", "per": "month", "scope": "write-list" },
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Read requests (Free)",
+      "value": "100,000 GET, SELECT and all other requests per month",
+      "quote": "100,000 GET, SELECT and all other requests per month",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "n": { "amount": 100000, "unit": "requests", "per": "month", "scope": "read" },
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Card at sign-up",
+      "value": "No card to start",
+      "quote": "No card to start.",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Egress",
+      "value": "Free; reads from any region, any cloud or the internet cost nothing",
+      "quote": "reads from any region, any cloud, or the open internet cost the same as reads from next door, which is nothing.",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Allowance resets monthly",
+      "value": "Resets monthly and applies before anything is metered",
+      "quote": "The allowance below resets monthly and applies before anything is metered.",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Free storage covers Standard tier only",
+      "value": "First 5 GB of Standard storage free",
+      "quote": "First 5 GB of Standard storage free.",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Unexpected traffic",
+      "value": "Refund can be discussed after an attack that causes a large bill",
+      "quote": "We are happy to discuss a refund if you experience unexpected traffic due to an attack that results in a surprisingly large bill.",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Standard tier rates after the allowance",
+      "value": "$0.02/GB/month storage; $0.005 per 1000 Class A and $0.0005 per 1000 Class B requests",
+      "quote": "Standard Data Storage $0.02/GB/month Class A Requests $0.005/1000 requests Class B Requests $0.0005/1000 requests",
+      "source": "https://www.tigrisdata.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.tigrisdata.com/pricing/",
+      "title": "Tigris pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No card to start.",
+      "source": "https://www.tigrisdata.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

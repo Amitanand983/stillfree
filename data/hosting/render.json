@@ -1,0 +1,232 @@
+{
+  "id": "render",
+  "name": "Render",
+  "url": "https://render.com/",
+  "summary": "Free web services with 750 instance hours a month per workspace. They spin down after 15 minutes idle; free Postgres expires after 30 days.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Instance hours",
+      "value": "750 a month per workspace",
+      "quote": "Render grants 750 Free instance hours to each workspace per calendar month",
+      "source": "https://render.com/docs/free",
+      "n": {
+        "amount": 750,
+        "unit": "instance_hours",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Idle",
+      "value": "Spins down after 15 minutes",
+      "quote": "Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic",
+      "source": "https://render.com/docs/free"
+    },
+    {
+      "what": "Free Postgres",
+      "value": "Expires after 30 days",
+      "quote": "Free Render Postgres databases expire 30 days after creation",
+      "source": "https://render.com/docs/free",
+      "highlight": 3
+    },
+    {
+      "what": "Free Postgres storage",
+      "value": "1 GB",
+      "quote": "Free Render Postgres databases have a fixed storage capacity of 1 GB.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Free Postgres per workspace",
+      "value": "1 active database",
+      "quote": "Only one Free Render Postgres database can be active for any given workspace.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "databases",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Free Key Value per workspace",
+      "value": "1 active instance, in memory only",
+      "quote": "Only one Free Key Value instance can be active for any given workspace.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit"
+    },
+    {
+      "what": "Free Key Value persistence",
+      "value": "Data is lost on restart",
+      "quote": "Free Key Value instances do not continually persist their state to disk.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit"
+    },
+    {
+      "what": "Wake-up time",
+      "value": "About one minute to spin back up",
+      "quote": "This process takes about one minute.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit"
+    },
+    {
+      "what": "Bandwidth and build minutes",
+      "value": "Counted against the workspace monthly included amounts",
+      "quote": "Free web services count against your monthly included amounts of outbound bandwidth and build pipeline minutes.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit"
+    },
+    {
+      "what": "Workspace Hobby: bandwidth",
+      "value": "5 GB a month included",
+      "quote": "Bandwidth 5 GB included per month (then $0.15 per GB)",
+      "source": "https://render.com/pricing.md",
+      "kind": "limit",
+      "n": {
+        "amount": 5,
+        "unit": "gb_transfer",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Workspace Hobby: build minutes",
+      "value": "500 pipeline minutes a month included",
+      "quote": "Standard build pipeline 500 mins per month (then $5 per 1K mins)",
+      "source": "https://render.com/pricing.md",
+      "kind": "limit",
+      "n": {
+        "amount": 500,
+        "unit": "build_minutes",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Static sites",
+      "value": "Free to deploy",
+      "quote": "Static sites are free to deploy on Render.",
+      "source": "https://render.com/docs/free",
+      "kind": "limit"
+    },
+    {
+      "what": "Out of instance hours",
+      "value": "Free web services suspended until next month",
+      "quote": "If you consume all of your Free instance hours during a given month, Render suspends all of your Free web services until the start of the next month.",
+      "source": "https://render.com/docs/free",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Out of bandwidth",
+      "value": "Billed extra, or Free services suspended if no payment method",
+      "quote": "If you consume all of your outbound bandwidth during a given month, Render bills you for a supplementary amount.",
+      "source": "https://render.com/docs/free",
+      "kind": "overage"
+    },
+    {
+      "what": "Out of bandwidth: no payment method",
+      "value": "All Free services suspended for the rest of the month",
+      "quote": "If you haven't added a payment method, Render instead suspends all of your Free services for the remainder of the month.",
+      "source": "https://render.com/docs/free",
+      "kind": "overage"
+    },
+    {
+      "what": "Out of build minutes",
+      "value": "New builds disabled for the rest of the month (no payment method or spend limit hit)",
+      "quote": "If you haven't added a payment method or you reach your spend limit, Render instead disables all new builds for your workspace for the remainder of the month.",
+      "source": "https://render.com/docs/free",
+      "kind": "overage"
+    },
+    {
+      "what": "Compute: cheapest paid web service",
+      "value": "$7 a month (512 MB RAM)",
+      "quote": "Less than 1 CPU $7/month 512 MB RAM",
+      "source": "https://render.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 7,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "one web service, 512 MB RAM"
+      }
+    },
+    {
+      "what": "Workspace Pro plan",
+      "value": "$25 a month plus compute",
+      "quote": "Pro $25/month + compute",
+      "source": "https://render.com/pricing.md",
+      "kind": "paid"
+    },
+    {
+      "what": "Not for production",
+      "value": "Free instances are not meant for production",
+      "quote": "Free instances have important limitations, described below. Do not use them for production applications.",
+      "source": "https://render.com/docs/free",
+      "kind": "watch"
+    },
+    {
+      "what": "Postgres deleted",
+      "value": "Expired free database deleted after a 14-day grace period",
+      "quote": "After a Free database expires, you have a grace period of 14 days to upgrade it to a paid compute plan. After the grace period, Render deletes the database (along with all of its data).",
+      "source": "https://render.com/docs/free",
+      "kind": "watch"
+    },
+    {
+      "what": "Ephemeral disk",
+      "value": "Local files lost on redeploy, restart or spin-down",
+      "quote": "any changes to your web service's filesystem (uploaded images, local SQLite databases, etc.) are lost every time the service redeploys, restarts, or spins down.",
+      "source": "https://render.com/docs/free",
+      "kind": "watch"
+    },
+    {
+      "what": "High outbound traffic",
+      "value": "Free service may be suspended for very high service-initiated traffic",
+      "quote": "Render may suspend a Free web service that initiates an uncommonly high volume of traffic over the public internet.",
+      "source": "https://render.com/docs/free",
+      "kind": "watch"
+    }
+  ],
+  "next_plan": "Compute: cheapest paid web service",
+  "sources": [
+    {
+      "url": "https://render.com/docs/free",
+      "title": "Render: Deploy for Free"
+    },
+    {
+      "url": "https://render.com/pricing.md",
+      "title": "Render pricing"
+    },
+    {
+      "url": "https://render.com/pricing",
+      "title": "Render pricing"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "signup_url": "https://dashboard.render.com/register",
+    "docs_url": "https://render.com/docs/free"
+  }
+}

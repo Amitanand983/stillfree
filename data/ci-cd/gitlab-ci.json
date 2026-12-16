@@ -1,0 +1,147 @@
+{
+  "id": "gitlab-ci",
+  "name": "GitLab CI/CD",
+  "url": "https://about.gitlab.com/",
+  "summary": "GitLab's Free tier includes 400 compute minutes per top-level group each month and 10 GiB of storage per project.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Compute minutes (Free)",
+      "value": "400 a month per top-level group",
+      "quote": "400 compute minutes per top-level group per month",
+      "source": "https://about.gitlab.com/pricing/",
+      "n": {
+        "amount": 400,
+        "unit": "build_minutes",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "10 GiB per project",
+      "quote": "10 GiB adjustable storage per project",
+      "source": "https://about.gitlab.com/pricing/",
+      "n": {
+        "amount": 10,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Users per private top-level group (Free)",
+      "value": "Up to 5",
+      "quote": "You can add up to five users to newly created top-level namespaces with private visibility on GitLab.com.",
+      "source": "https://docs.gitlab.com/user/free_user_limit/",
+      "kind": "limit",
+      "n": {
+        "amount": 5,
+        "unit": "users",
+        "per": "cap"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Top-level groups (Free)",
+      "value": "3 for accounts created after January 27, 2026",
+      "quote": "Accounts created after January 27, 2026 on the Free tier are limited to three top-level groups (group namespaces).",
+      "source": "https://docs.gitlab.com/user/free_user_limit/",
+      "kind": "limit"
+    },
+    {
+      "what": "Your own runners",
+      "value": "Unlimited, don't use compute minutes",
+      "quote": "Execution on your own runners will not use your compute minutes and is unlimited.",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Scope of the 5-user limit",
+      "value": "Private top-level groups only",
+      "quote": "The 5-user limit is applicable only to users of the Free tier of the GitLab.com offering in a top-level group with private visibility.",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "At the compute minute limit",
+      "value": "Buy minutes or upgrade; own runners still work",
+      "quote": "If you use all of your compute minutes, you can manage your compute minutes usage, purchase additional compute minutes, or upgrade your account to Premium or Ultimate.",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "Over 5 users",
+      "value": "Namespace becomes read-only",
+      "quote": "Top-level private namespaces with more than five users are placed in a read-only state.",
+      "source": "https://docs.gitlab.com/user/free_user_limit/",
+      "kind": "overage"
+    },
+    {
+      "what": "Card for shared runners",
+      "value": "Card details required to use GitLab.com shared runners (one-dollar authorization, no charge)",
+      "quote": "credit/debit card details are required if you choose to use GitLab.com shared runners.",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Premium plan",
+      "value": "$29 per user a month, billed annually",
+      "quote": "Premium Most popular For scaling organizations seeking enhanced productivity and collaboration $ 29 per user/month, billed annually",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "paid",
+      "price": {
+        "amount": 29,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "per user, billed yearly"
+      }
+    },
+    {
+      "what": "Premium includes",
+      "value": "10,000 compute minutes per top-level group a month",
+      "quote": "Everything from Free, plus: Unlimited licensed users 10,000 compute minutes per top-level group per month",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Free Ultimate programmes",
+      "value": "Open source, education and startups get Ultimate and 50K compute minutes a month",
+      "quote": "We provide free Ultimate licenses, along with 50K compute minutes/month, to qualifying open source projects, educational institutions, and startups.",
+      "source": "https://about.gitlab.com/pricing/",
+      "kind": "eligibility"
+    }
+  ],
+  "next_plan": "Premium plan",
+  "sources": [
+    {
+      "url": "https://about.gitlab.com/pricing/",
+      "title": "GitLab pricing"
+    },
+    {
+      "url": "https://docs.gitlab.com/user/free_user_limit/",
+      "title": "GitLab CI/CD docs"
+    }
+  ],
+  "category": "ci-cd",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "credit/debit card details are required if you choose to use GitLab.com shared runners.",
+      "source": "https://about.gitlab.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

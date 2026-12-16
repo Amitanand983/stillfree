@@ -1,0 +1,84 @@
+---
+import { CATEGORIES, byCategory } from '../lib/data';
+import Illustration from './Illustration.astro';
+import Logo from './Logo.astro';
+// Soft tints rotate across the panels so the grid reads as a set, not fifteen copies.
+const TINTS = ['#e3efe8', '#f5eecb', '#e2eaf1', '#f3e3dc', '#e9e4f1'];
+// Where the floating logo tiles sit around each drawing (percent of the panel, tilt in degrees).
+const SPOTS = [[6, 14, -8], [80, 10, 7], [84, 58, -5]];
+const soon = CATEGORIES.filter((c) => !byCategory(c.id).length);
+// How far each floating logo drifts toward the pointer, in px at the tile's edge (deeper = further).
+const DEPTH = [10, 14, 7];
+const nextUp = CATEGORIES.find((c) => !byCategory(c.id).length)?.id;
+---
+<section id="categories" class="mx-auto max-w-6xl scroll-mt-6 px-5 pt-16 sm:pt-28 sm:px-8">
+  <h2 class="text-3xl font-semibold tracking-tight">Categories</h2>
+  <p class="mt-2 max-w-[56ch] text-muted">Every entry in every category is checked against the provider’s own page.</p>
+  <ul class="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+    {CATEGORIES.map((c, ci) => {
+      const list = byCategory(c.id);
+      return list.length ? (
+        <li data-tilt class="cat-li">
+          <a href={`/${c.id}`} class="group glow-card cat-tile flex h-full flex-row rounded-2xl sm:min-h-0 sm:flex-col border border-line bg-sheet transition-[border-color,box-shadow] duration-200 hover:border-free hover:shadow-[0_18px_40px_-24px_rgba(35,33,29,0.35)]">
+            <div class="cat-panel relative grid w-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-l-2xl border-r border-line px-2 py-3 sm:block sm:w-auto sm:rounded-l-none sm:rounded-t-2xl sm:border-r-0 sm:border-b sm:px-5 sm:py-4" style={`--tint:${TINTS[ci % TINTS.length]}`}>
+              <Illustration id={c.id} class="relative mx-auto h-11 w-auto max-w-full sm:h-[4.5rem] transition-transform duration-500 group-hover:-translate-y-1" />
+              {list.slice(0, 3).map((e, i) => (
+                <span class:list={['float-tile absolute', i === 2 && 'hidden sm:block', i === 1 && 'max-sm:!hidden']} style={`left:${SPOTS[i][0]}%;top:${SPOTS[i][1]}%;--r:${SPOTS[i][2]}deg;--d:${DEPTH[i]}`}>
+                  <Logo id={e.id} name={e.name} class="size-5 shadow-[0_10px_22px_-12px_rgba(35,33,29,0.5)] sm:size-8" />
+                </span>
+              ))}
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center px-3 py-2.5 sm:justify-start sm:px-5 sm:pt-4 sm:pb-5">
+              <span class="flex items-baseline justify-between gap-2"><span class="text-[0.95rem] leading-tight font-semibold group-hover:text-free sm:text-base">{c.name}</span><span class="rounded-full bg-free-soft px-2.5 py-0.5 text-[0.8125rem] sm:text-base font-semibold text-free tabular-nums sm:text-base">{list.length}</span></span>
+              <span class="mt-0.5 line-clamp-2 text-[0.8125rem] leading-snug text-muted sm:mt-1 sm:line-clamp-none sm:text-sm">{c.blurb}</span>
+              {/* Phones show three logos and a count, wide screens four. */}
+              <div class="mt-auto flex items-center gap-1 pt-1.5 sm:gap-1.5 sm:pt-4">
+                {(list.length > 3 ? list.slice(3, 7) : list).map((e, i) => <Logo id={e.id} name={e.name} class:list={['size-6 sm:size-7', i === 3 && 'max-sm:hidden']} />)}
+                {list.length > 6 && <span aria-hidden="true" class="grid size-6 place-items-center rounded-[28%] border border-line bg-paper text-[0.72rem] font-semibold text-muted tabular-nums sm:hidden">+{list.length - 6}</span>}
+                {list.length > 7 && <span aria-hidden="true" class="hidden size-7 place-items-center rounded-[28%] border border-line bg-paper text-xs font-semibold text-muted tabular-nums sm:grid">+{list.length - 7}</span>}
+              </div>
+            </div>
+          </a>
+        </li>
+      ) : (
+        <li class="max-sm:hidden flex flex-col rounded-2xl border border-dashed border-line">
+          <div class="px-5 py-4 opacity-45 grayscale"><Illustration id={c.id} class="mx-auto h-24 w-auto" /></div>
+          <div class="p-5 pt-0">
+            <span class="flex items-baseline justify-between gap-3"><span class="font-medium text-muted">{c.name}</span><span class="shrink-0 text-sm text-muted">{c.id === nextUp ? 'Next up' : 'Soon'}</span></span>
+            <span class="mt-1 block text-sm text-muted/80">{c.blurb}</span>
+          </div>
+        </li>
+      );
+    })}
+    {soon.length > 0 && (
+      <li class="rounded-2xl border border-dashed border-line px-4 py-3.5 sm:hidden">
+        <span class="text-sm font-medium text-muted">More coming</span>
+        <span class="mt-0.5 block text-[0.8125rem] leading-snug text-muted/80">{soon.map((c) => c.name).join(' · ')}</span>
+      </li>
+    )}
+  </ul>
+</section>
+<style>
+  .cat-panel { background: radial-gradient(circle at 1px 1px, rgb(35 33 29 / 9%) 1px, transparent 0) 0 0 / 12px 12px, radial-gradient(60% 80% at 50% 45%, var(--color-sheet) 0%, transparent 70%), linear-gradient(160deg, var(--tint), var(--color-paper) 75%); }
+  .float-tile { transform: rotate(var(--r)); transition: transform 0.5s; }
+  a:hover .float-tile { transform: rotate(0deg) scale(1.06); }
+  /* Touch: no hover, so give a press state and the gradient edge while the finger is down. */
+  .cat-tile { -webkit-tap-highlight-color: transparent; }
+  .cat-tile:active { border-color: var(--color-free); background-color: color-mix(in srgb, var(--color-free) 6%, var(--color-sheet)); }
+  .cat-tile:active::after { opacity: 1; }
+  .cat-tile:active .float-tile { transform: rotate(0deg) scale(1.08) !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-tile { transition: border-color 200ms, box-shadow 200ms, scale 120ms; }
+    .cat-tile:active { scale: 0.985; }
+  }
+  /* Pointer reaction (mouse and touch): tilt the tile toward the pointer, slide the drawing the other way, let the logos drift toward it. Only transform/translate, no layout. The tilt sits on the <li> so the scroll-in animation on the <a> can't override it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-li { transform: perspective(800px) rotateX(calc(var(--py, 0) * -4.5deg)) rotateY(calc(var(--px, 0) * 5deg)); transition: transform 0.6s var(--ease-ui, ease-out); }
+    .cat-li[data-live] { transition: transform 0.12s linear; will-change: transform; }
+    .cat-li :global(.ill) { transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px), 0); transition: transform 0.6s var(--ease-ui, ease-out), translate 0.5s; }
+    .cat-li[data-live] :global(.ill) { transition: transform 0.12s linear, translate 0.5s; }
+    .cat-li .float-tile { translate: calc(var(--px, 0) * var(--d) * 1px) calc(var(--py, 0) * var(--d) * 0.8px); transition: transform 0.5s, translate 0.6s var(--ease-ui, ease-out); }
+    .cat-li[data-live] .float-tile { transition: transform 0.5s, translate 0.12s linear; }
+  }
+  @media (prefers-reduced-motion: reduce) { .float-tile, .ill { transition: none !important; } }
+</style>

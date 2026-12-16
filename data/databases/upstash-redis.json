@@ -1,0 +1,143 @@
+{
+  "id": "upstash-redis",
+  "name": "Upstash Redis",
+  "url": "https://upstash.com/",
+  "summary": "Serverless Redis. Free tier: 250 MB of data and 500K commands a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free tier",
+      "value": "250 MB data, 500K commands a month",
+      "quote": "Free tier includes 250MB data size and 500K commands per month",
+      "source": "https://upstash.com/pricing/redis",
+      "highlight": 1
+    },
+    {
+      "what": "Max bandwidth (Free)",
+      "value": "10 GB",
+      "quote": "Free $0/month - 250 MB 10 GB",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "quote_context": "Plan Overview table, Free row. Columns: Plan, Price, Read Region, Max Data, Max Bandwidth"
+    },
+    {
+      "what": "Max commands per second (Free)",
+      "value": "10,000",
+      "quote": "Max cmd/sec 10000 10000 10000",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Feature Comparison, row ‘Max cmd/sec’. Columns: Free, Pay as You Go, Fixed 250MB, ... (quote shows first three)"
+    },
+    {
+      "what": "Max request size (Free)",
+      "value": "10 MB",
+      "quote": "Max request size 10 MB 10 MB 10 MB",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "quote_context": "Feature Comparison, row ‘Max request size’. Columns: Free, Pay as You Go, Fixed 250MB, ... (quote shows first three)"
+    },
+    {
+      "what": "Max record size (Free)",
+      "value": "100 MB",
+      "quote": "Max record size 100 MB 100 MB 100 MB",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "quote_context": "Feature Comparison, row ‘Max record size’. Columns: Free, Pay as You Go, Fixed 250MB, ... (quote shows first three)"
+    },
+    {
+      "what": "Databases (Free)",
+      "value": "1",
+      "quote": "A free account can have 1 database.",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "databases",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Search indexes (Free)",
+      "value": "1",
+      "quote": "Max index count 1 10 2",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "quote_context": "Feature Comparison, row ‘Max index count’. Columns: Free, Pay as You Go, Fixed 250MB, ... (quote shows first three)"
+    },
+    {
+      "what": "Documents per search index (Free)",
+      "value": "10K",
+      "quote": "Max docs/index 10K 1M 100K",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "limit",
+      "quote_context": "Feature Comparison, row ‘Max docs/index’. Columns: Free, Pay as You Go, Fixed 250MB, ... (quote shows first three)"
+    },
+    {
+      "what": "Pay as You Go plan",
+      "value": "$0.20 per 100K commands, storage $0.25 per GB, no free storage allowance",
+      "quote": "Pay as You Go $0.20 per 100K commands",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "paid"
+    },
+    {
+      "what": "Fixed 250MB plan",
+      "value": "$10 a month, 250 MB data, 50 GB bandwidth, no per-command pricing",
+      "quote": "Fixed 250MB $10/month +$5/region 250 MB 50 GB",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "paid",
+      "quote_context": "Plan Overview table, Fixed 250MB row (paid). Columns: Plan, Price, Read Region, Max Data, Max Bandwidth"
+    },
+    {
+      "what": "No uptime SLA or encryption at rest (Free)",
+      "value": "Uptime SLA and encryption at rest are not on Free; they need the Prod Pack add-on on a paid plan",
+      "quote": "Uptime SLA No Yes (Prod Pack add-on required)",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Paid plans have no free allowance",
+      "value": "Once you upgrade, the first 250 MB and 500K commands are not free",
+      "quote": "No. Once you upgrade to a paid tier, you will be charged for data size and commands according to that plan.",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Upgrading from Free",
+      "value": "Entering a credit card upgrades the database to pay as you go",
+      "quote": "Once you enter your credit card, your database will be upgraded to the pay-as-you-go plan and limits will be updated.",
+      "source": "https://upstash.com/pricing/redis.md",
+      "kind": "overage"
+    }
+  ],
+  "sources": [
+    { "url": "https://upstash.com/docs/redis/overall/billing", "title": "Upstash Redis billing" },
+    {
+      "url": "https://upstash.com/pricing/redis",
+      "title": "Upstash Redis pricing"
+    },
+    {
+      "url": "https://upstash.com/pricing/redis.md",
+      "title": "Upstash Redis pricing"
+    }
+  ],
+  "category": "databases",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Every account starts with a free database. No credit card required.",
+      "source": "https://upstash.com/docs/redis/overall/billing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

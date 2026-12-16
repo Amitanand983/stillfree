@@ -1,0 +1,95 @@
+{
+  "id": "clerk-students",
+  "name": "Clerk for students",
+  "url": "https://clerk.com",
+  "summary": "Clerk's Pro plan free while you're a student, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Pro plan while a student",
+      "quote": "Free Pro plan while you're a student.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "Monthly retained users (Student plan)",
+      "value": "50,000",
+      "quote": "50,000 monthly retained users included",
+      "source": "https://clerk.com/github-student-developer-pack",
+      "kind": "limit",
+      "n": {
+        "amount": 50000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Team dashboard invites",
+      "value": "Up to two other team members",
+      "quote": "Invite up to two other team members to collaborate in the Clerk dashboard",
+      "source": "https://clerk.com/github-student-developer-pack",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "One workspace",
+      "value": "The claim applies to one workspace",
+      "quote": "Claim applies to one workspace",
+      "source": "https://clerk.com/github-student-developer-pack",
+      "kind": "watch"
+    },
+    {
+      "what": "SMS excluded",
+      "value": "SMS authentication is not included on the Student plan",
+      "quote": "SMS authentication is the only feature excluded from the Student plan",
+      "source": "https://clerk.com/github-student-developer-pack",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro plan price",
+      "value": "$240 a year (Pro plan)",
+      "quote": "This $240 annual plan is available to GitHub validated Students at no cost",
+      "source": "https://clerk.com/github-student-developer-pack",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://clerk.com/github-student-developer-pack",
+      "title": "Clerk for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

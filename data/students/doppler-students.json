@@ -1,0 +1,83 @@
+{
+  "id": "doppler-students",
+  "name": "Doppler for students",
+  "url": "https://www.doppler.com",
+  "summary": "Doppler Team plan for secrets management, free while you're an active student, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Team plan while a student",
+      "quote": "Free Doppler Team subscription while the user is an active student.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "Activity logs on the Team plan",
+      "value": "90 days",
+      "quote": "90 Days of activity logs",
+      "source": "https://doppler.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Config syncs on the Team plan",
+      "value": "100",
+      "quote": "Config syncs (100)",
+      "source": "https://doppler.com/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Team plan price",
+      "value": "$21 a month per user",
+      "quote": "$21/mo per user",
+      "source": "https://doppler.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Free only while a student",
+      "value": "Free while you're an active student",
+      "quote": "Free Doppler Team subscription while the user is an active student",
+      "source": "https://education.github.com/pack",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://doppler.com/pricing",
+      "title": "Doppler for students pricing"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

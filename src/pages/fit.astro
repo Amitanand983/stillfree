@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { NEEDS, PRESETS, FIT_DATA } from '../lib/fit';
+import { byCategory, categoryName } from '../lib/data';
+import logos from '../lib/logos.json';
+
+const groups = [...new Set(NEEDS.map((n) => n.group))];
+const cats = [...new Set(NEEDS.flatMap((n) => n.cats))];
+// Hosted entries per category, so we can say how many publish no number we can compare.
+const total = Object.fromEntries(cats.map((c) => [c, byCategory(c).filter((e) => e.free_type !== 'open-source' && e.free_type !== 'open-weights').length]));
+const catNames = Object.fromEntries(cats.map((c) => [c, categoryName(c)]));
+const logoMap = Object.fromEntries(FIT_DATA.map((f) => [f.id, (logos as Record<string, string>)[f.id] ?? null]));
+const needs = NEEDS.map(({ key, label, unit, cats, per, suffix, group }) => ({ key, label, unit, cats, per, suffix, group }));
+---
+<Layout title="Will it fit? Check your project against free tiers | stillfree.dev" description="Enter what your project needs and see which free tiers cover it, and the first limit you would hit, from limits quoted on each provider's own page." image="/og/pages/fit.png">
+  <main class="mx-auto max-w-6xl px-5 pt-6 pb-10 sm:px-8">
+    <h1 class="mt-6 text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Will it fit?</h1>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted">Enter what your project needs. We compare it with each provider’s checked free limits and show the first one you’d hit. Leave a box empty to skip it.</p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-2 text-sm">
+      <span class="text-muted">Start from:</span>
+      {PRESETS.map((p) => <button type="button" data-preset={p.id} aria-pressed="false" class="tap rounded-full border border-line bg-sheet px-3.5 py-1.5 hover:border-free hover:text-free aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{p.label}</button>)}
+      <button type="button" data-clear class="tap rounded-full px-3 py-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">Clear</button>
+    </div>
+
+    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <form id="fit-form" class="space-y-6 lg:sticky lg:top-24 lg:self-start" onsubmit="return false">
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="commercial" /> This is for a commercial product</label>
+        {groups.map((g) => (
+          <details data-need-group={g} open class="glass-panel rounded-2xl border border-line p-4">
+            <summary class="cursor-pointer text-sm font-semibold">{g}</summary>
+            <div class="mt-3 space-y-3">
+              {NEEDS.filter((n) => n.group === g).map((n) => (
+                <label class="grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-x-2 gap-y-1 text-sm">
+                  <span class="col-span-2 text-muted">{n.label}</span>
+                    <input type="number" inputmode="decimal" min="0" step="any" name={n.key} placeholder="0"
+                      class="tap w-full min-w-0 rounded-lg border border-line bg-paper px-2.5 py-1.5 font-mono text-base focus:border-free sm:text-sm focus:outline-none" />
+                    <span class="text-xs text-muted">{n.suffix}</span>
+                </label>
+              ))}
+            </div>
+          </details>
+        ))}
+        <p class="px-4 text-xs leading-relaxed text-muted">How we compare: daily and monthly limits are converted with 30-day months. Per-minute and per-second rate limits are shown but not counted. One-off credits are listed, since they don’t renew. Only the main product’s limits count (Workers requests, not Workers KV writes). Where the main product has two limits of the same kind, such as a daily and a monthly email cap, we use the stricter one.</p>
+      </form>
+
+      <section id="fit-results" aria-live="polite" aria-label="Results" class="scroll-mt-4 lg:pt-2.5">
+        <div id="fit-out" class="tabular-nums"></div>
+        <p id="fit-empty" class="rounded-2xl border border-dashed border-line p-8 text-center text-muted">Pick a starting point above, or fill in any box, to see which free tiers fit.</p>
+      </section>
+    </div>
+    <a id="fit-jump" href="#fit-results" hidden class="fixed inset-x-4 bottom-4 z-20 rounded-full bg-ink px-5 py-3 text-center text-sm font-medium text-paper shadow-lg lg:hidden"></a>
+  </main>
+</Layout>
+
+<div id="fit-data" hidden data-fit={JSON.stringify({ needs, DATA: FIT_DATA, total, catNames, logoMap, PRESETS })}></div>
+<script>
+  import { judgeEntry } from '../lib/fit-judge';
+  const { needs, DATA, total, catNames, logoMap, PRESETS } = JSON.parse(document.getElementById('fit-data').dataset.fit);
+  const form = document.getElementById('fit-form');
+  const out = document.getElementById('fit-out');
+  const empty = document.getElementById('fit-empty');
+  const jump = document.getElementById('fit-jump');
+  const results = document.getElementById('fit-results');
+  const groupNodes = [...document.querySelectorAll('[data-need-group]')];
+  const matchesPreset = (preset, vals) => needs.every((n) => (vals[n.key] ?? 0) === (preset.v[n.key] ?? 0));
+  function syncGroups() {
+    if (!matchMedia('(max-width: 1023px)').matches) return;
+    groupNodes.forEach((group) => { group.open = needs.some((n) => n.group === group.dataset.needGroup && Number(form.elements[n.key].value) > 0); });
+  }
+  // Show the jump only while the results start below the viewport.
+  function updateJump() {
+    jump.hidden = !jump.textContent || !(results.getBoundingClientRect().top >= window.innerHeight);
+  }
+  new IntersectionObserver(updateJump).observe(results);
+  window.addEventListener('scroll', updateJump, { passive: true });
+  window.addEventListener('resize', updateJump);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const fmt = (x) => (x = Number(x), x >= 100) ? Math.round(x).toLocaleString('en-US') : (+x.toFixed(2)).toLocaleString('en-US');
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+
+
+  function render() {
+    const vals = {};
+    for (const n of needs) { const v = parseFloat(form.elements[n.key].value); if (v > 0) vals[n.key] = v; }
+    document.querySelectorAll('[data-preset]').forEach((b) => {
+      const preset = PRESETS.find((p) => p.id === b.dataset.preset);
+      b.setAttribute('aria-pressed', String(!!preset && matchesPreset(preset, vals)));
+    });
+    const params = new URLSearchParams(vals);
+    if (form.elements.commercial.checked) params.set('commercial', '1');
+    const q = params.toString();
+    history.replaceState(null, '', q ? '?' + q : location.pathname);
+    const active = needs.filter((n) => vals[n.key]);
+    empty.hidden = active.length > 0;
+    if (!active.length) { out.innerHTML = ''; jump.textContent = ''; jump.hidden = true; return; }
+    const cats = [...new Set(active.flatMap((n) => n.cats))];
+    let fitAll = 0;
+    out.innerHTML = cats.map((c) => {
+      const cn = active.filter((n) => n.cats.includes(c));
+      const rows = DATA.filter((e) => e.c === c).map((e) => judgeEntry(e, cn, vals, form.elements.commercial.checked)).filter(Boolean);
+      const missing = total[c] - rows.length;
+      const order = { fits: 0, partial: 1, once: 2, unknown: 3, over: 4, personal: 5 };
+      rows.sort((a, b) => order[a.state] - order[b.state] || (b.first?.ratio ?? 0) - (a.first?.ratio ?? 0));
+      const missingText = missing > 0 ? `${missing}${rows.length ? ' more' : ''} ${missing === 1 ? 'doesn’t' : 'don’t'} publish a number we can compare: <a class="tap-zone underline decoration-line underline-offset-4 hover:text-ink" href="/${c}/">see all</a>` : '';
+      const fitN = rows.filter((r) => r.state === 'fits').length;
+      fitAll += fitN;
+      return `<section class="mb-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-semibold">${esc(catNames[c])}</h2>
+          <p class="text-sm text-muted">${fitN} of ${rows.length} fit${missingText ? `. ${missingText}` : ''}</p>
+        </div>
+        ${rows.length ? `<ul class="mt-3 space-y-2">${rows.map(card).join('')}</ul>` : ''}
+      </section>`;
+    }).join('');
+    jump.textContent = `See results: ${fitAll} ${fitAll === 1 ? 'tier fits' : 'tiers fit'}`;
+    updateJump();
+  }
+
+  function card({ e, js, state, first }) {
+    const chip = {
+      fits: `<span class="rounded-full bg-free-soft px-2.5 py-0.5 text-xs font-medium text-free">Fits${first && Number.isFinite(first.ratio) ? first.ratio < 1.1 ? ', right at the limit' : `, ${first.ratio >= 10 ? '10×+' : fmt(first.ratio) + '×'} headroom` : ''}</span>`,
+      partial: `<span class="rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-muted ring-1 ring-line">Partial fit</span>`,
+      personal: `<span class="danger-badge rounded-full px-2.5 py-0.5 text-xs font-medium">Not for commercial use</span>`,
+      over: `<span class="danger-badge rounded-full px-2.5 py-0.5 text-xs font-medium">Over the free limit</span>`,
+      once: `<span class="rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-muted ring-1 ring-line">One-off credit</span>`,
+      unknown: `<span class="rounded-full bg-paper px-2.5 py-0.5 text-xs font-medium text-muted ring-1 ring-line">Can’t tell</span>`,
+    }[state];
+    const lines = js.map((j) => {
+      const want = `${fmt(form.elements[j.need.key].value)} ${j.need.suffix}`;
+      if (j.limit) {
+        const l = j.limit.l;
+        return `<li><span class="text-muted">${esc(j.need.label)}:</span> you need ${esc(want)}, ${l.unlimited ? `Unlimited, per ${esc(e.name)}` : `free limit ${esc(fmt(j.limit.v))} ${esc(j.need.suffix)}`} <span class="${j.state === 'over' ? 'danger-text' : 'text-free'}">(${j.state === 'over' ? 'over' : j.state === 'partial' ? 'other limits apply' : 'fits'})</span>
+          <span class="mt-0.5 block text-xs text-ink/70">${l.qc ? `<span class="text-muted">${esc(l.qc)}:</span> ` : ''}<span class="evidence">${esc(l.q)}</span><a class="tap-zone text-muted underline decoration-line underline-offset-2" target="_blank" rel="noopener" href="${esc(l.s)}">${esc(host(l.s))}</a></span></li>`;
+      }
+      if (j.state === 'once') {
+        const l = j.once[0];
+        return `<li><span class="text-muted">${esc(j.need.label)}:</span> no published number we can compare. One-off allowance: ${esc(l.v)}
+          <span class="mt-0.5 block text-xs text-ink/70">${l.qc ? `<span class="text-muted">${esc(l.qc)}:</span> ` : ''}<span class="evidence">${esc(l.q)}</span><a class="tap-zone text-muted underline decoration-line underline-offset-2" target="_blank" rel="noopener" href="${esc(l.s)}">${esc(host(l.s))}</a></span></li>`;
+      }
+      return `<li><span class="text-muted">${esc(j.need.label)}:</span> no published number we can compare${j.rates.length ? ' (short-term rate below)' : ''}</li>`;
+    }).join('');
+    const rates = [...new Set(js.flatMap((j) => [...j.rates, ...(j.state === 'partial' ? j.once : [])].map((r) => `${r.w}: ${r.v}`)))];
+    const logo = logoMap[e.id] ? `<img src="${esc(logoMap[e.id])}" alt="" class="size-8 rounded-[28%] border border-line bg-white object-contain p-1" loading="lazy">` : `<span class="grid size-8 place-items-center rounded-[28%] border border-line bg-paper text-xs font-semibold">${esc(e.name[0])}</span>`;
+    return `<li class="glass-panel rounded-2xl border border-line p-4 ${state === 'over' ? 'opacity-80' : ''}">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <a href="/${e.c}/${e.id}/" class="flex items-center gap-3 font-medium hover:text-free">${logo}${esc(e.name)}</a>${chip}
+      </div>
+      ${e.use === 'personal' ? `<p class="mt-2 text-sm">Personal or non-commercial use only${e.personalFact ? ` <span class="block text-xs text-ink/70">${e.personalFact.quote_context ? `<span class="text-muted">${esc(e.personalFact.quote_context)}:</span> ` : ''}<span class="evidence">${esc(e.personalFact.quote)}</span><a class="tap-zone text-muted underline decoration-line underline-offset-2" target="_blank" rel="noopener" href="${esc(e.personalFact.source)}">${esc(host(e.personalFact.source))}</a></span>` : ''}</p>` : ''}
+      <ul class="mt-3 space-y-2 text-sm">${lines}</ul>
+      ${e.fairUse.map((l) => `<p class="mt-2 text-xs text-ink/70">${esc(l.value)}: <span class="evidence">${esc(l.quote)}</span><a class="tap-zone underline" target="_blank" rel="noopener" href="${esc(l.source)}">${esc(host(l.source))}</a></p>`).join('')}
+      ${rates.length ? `<p class="mt-2 text-xs text-muted">Rate limits too: ${esc(rates.join('; '))}</p>` : ''}
+      ${e.card === true ? `<p class="mt-1 text-xs text-muted">${esc(e.name)} asks for payment details at sign-up.</p>` : ''}
+    </li>`;
+  }
+
+  // Load from the URL, presets, typing.
+  const params = new URLSearchParams(location.search);
+  form.elements.commercial.checked = params.get('commercial') === '1';
+  for (const n of needs) if (params.get(n.key)) form.elements[n.key].value = params.get(n.key);
+  form.addEventListener('input', render);
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const p = PRESETS.find((x) => x.id === b.dataset.preset);
+    for (const n of needs) form.elements[n.key].value = p.v[n.key] ?? '';
+    syncGroups();
+    render();
+  }));
+  document.querySelector('[data-clear]').addEventListener('click', () => { form.reset(); syncGroups(); render(); });
+  syncGroups();
+  render();
+</script>

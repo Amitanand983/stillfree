@@ -1,0 +1,74 @@
+{
+  "id": "kokoro",
+  "name": "Kokoro-82M",
+  "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "summary": "Small open-weight text-to-speech model (82 million parameters), Apache licensed, usable in commercial projects.",
+  "free_type": "open-weights",
+  "models": [
+    "Kokoro-82M"
+  ],
+  "limits": [
+    {
+      "what": "Model size",
+      "value": "82 million parameters",
+      "quote": "Kokoro is an open-weight TTS model with 82 million parameters",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "highlight": 2
+    },
+    {
+      "what": "Licence",
+      "value": "Apache 2.0",
+      "quote": "This is an Apache-licensed model",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "highlight": 1
+    },
+    {
+      "what": "Commercial and production use",
+      "value": "Allowed (Apache-licensed weights)",
+      "quote": "With Apache-licensed weights, Kokoro can be deployed anywhere from production environments to personal projects.",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Fake Kokoro websites",
+      "value": "Sites with \"kokoro\" in the domain are not affiliated with the model",
+      "quote": "are likely scams masquerading under the banner of a popular model.",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "kind": "watch"
+    },
+    {
+      "what": "Training data",
+      "value": "Permissive and non-copyrighted audio only",
+      "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "title": "Kokoro-82M on Hugging Face"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "quickstart": {
+    "docs_url": "https://github.com/hexgrad/kokoro"
+  }
+}

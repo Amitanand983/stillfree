@@ -1,0 +1,189 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "url": "https://supabase.com/",
+  "summary": "Postgres with auth, storage and APIs. Free plan: 500 MB database, 50,000 monthly active users, 2 projects; paused after a week idle.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Database (Free)",
+      "value": "500 MB",
+      "quote": "500 MB database size",
+      "source": "https://supabase.com/pricing",
+      "n": {
+        "amount": 0.5,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Auth (Free)",
+      "value": "50,000 monthly active users",
+      "quote": "50,000 monthly active users",
+      "source": "https://supabase.com/pricing",
+      "n": {
+        "amount": 50000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Projects (Free)",
+      "value": "2 active",
+      "quote": "Limit of 2 active projects",
+      "source": "https://supabase.com/pricing",
+      "n": {
+        "amount": 2,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Inactivity",
+      "value": "Paused after 1 week",
+      "quote": "Free projects are paused after 1 week of inactivity",
+      "source": "https://supabase.com/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Egress (Free)",
+      "value": "5 GB included",
+      "quote": "Egress 5 GB included 250 GB included, then $0.09 per GB",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit"
+    },
+    {
+      "what": "File storage (Free)",
+      "value": "1 GB",
+      "quote": "Storage 1 GB included 100 GB included",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Storage’. Columns: Feature, Free, Pro, Team, Enterprise (Free is first)"
+    },
+    {
+      "what": "Max file upload size (Free)",
+      "value": "50 MB",
+      "quote": "Max file upload size 50 MB 500 GB",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Edge Function invocations (Free)",
+      "value": "500,000 included",
+      "quote": "Invocations 500,000 included 2 Million included",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Realtime concurrent connections (Free)",
+      "value": "200 included",
+      "quote": "Concurrent Peak Connections 200 included 500 included",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Realtime messages a month (Free)",
+      "value": "2 million included",
+      "quote": "Messages Per Month 2 Million included 5 Million included",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Log retention (Free)",
+      "value": "1 day",
+      "quote": "Log retention (API & Database) 1 day 7 days",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Unlimited API requests",
+      "value": "All plans, Free included",
+      "quote": "All plans include unlimited API requests.",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "limit",
+      "n": { "unlimited": true, "unit": "requests", "per": "cap" }
+    },
+    {
+      "what": "Pro plan",
+      "value": "From $25 a month, 8 GB disk per project, $10 a month compute credits",
+      "quote": "Pro: from $25/month, including 8 GB disk size per project and $10/month in compute credits that cover one project on Micro compute.",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "paid",
+      "price": {
+        "amount": 25,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Paused after a week idle (Free)",
+      "value": "Free projects pause after 1 week of inactivity; you can pause and unpause any project and keep as many paused projects as you like",
+      "quote": "Our Free Plan gives you 2 free projects, but you can have as many paused projects as you want.",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "No automatic backups (Free)",
+      "value": "Not included on Free; Pro keeps 7 days",
+      "quote": "Automatic backups Not included 7 days 14 days",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Free runs on shared CPU",
+      "value": "500 MB RAM shared CPU",
+      "quote": "500 MB database size (Shared CPU • 500 MB RAM)",
+      "source": "https://supabase.com/pricing.md",
+      "kind": "watch"
+    },
+    {
+      "what": "At the Free quota",
+      "value": "You get a notice; if you keep exceeding, service restrictions apply until you reduce usage, wait for the next cycle or upgrade",
+      "quote": "If you continue to exceed the limits, service restrictions will apply.",
+      "source": "https://supabase.com/docs/guides/platform/billing-faq",
+      "kind": "overage"
+    },
+    {
+      "what": "Two free projects counted across organizations",
+      "value": "Free project limit counts all orgs where you are Owner or Admin; paused projects do not count",
+      "quote": "You are entitled to two active free projects. Paused projects do not count towards your quota.",
+      "source": "https://supabase.com/docs/guides/platform/billing-faq",
+      "kind": "watch"
+    }
+  ],
+  "next_plan": "Pro plan",
+  "sources": [
+    {
+      "url": "https://supabase.com/pricing",
+      "title": "Supabase pricing"
+    },
+    {
+      "url": "https://supabase.com/pricing.md",
+      "title": "Supabase pricing"
+    },
+    {
+      "url": "https://supabase.com/docs/guides/platform/billing-faq",
+      "title": "Supabase docs"
+    }
+  ],
+  "category": "databases",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

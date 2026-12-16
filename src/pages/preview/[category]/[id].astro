@@ -1,0 +1,15 @@
+---
+// One entry's preview for the homepage directory window, fetched when you pick the entry.
+// Keeping these out of the homepage makes it ~10x smaller. Not linked or listed in the sitemap.
+import { ENTRIES, type Entry } from '../../../lib/data';
+import EntryPreview from '../../../components/EntryPreview.astro';
+export function getStaticPaths() {
+  return ENTRIES.map((entry) => ({ params: { category: entry.category, id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: Entry };
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>{entry.name} preview</title></head>
+  <body><EntryPreview entry={entry} /></body>
+</html>

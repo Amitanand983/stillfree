@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FREE_TYPE, formatDate } from '../lib/data';
+import type { SeoPage } from '../lib/seo-pages';
+import { comparisonProof } from '../lib/seo-proof';
+
+interface Props { page: SeoPage }
+const { page } = Astro.props;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: page.title,
+  itemListElement: page.rows.map((entry, i) => ({
+    '@type': 'ListItem', position: i + 1, name: entry.name,
+    url: `https://stillfree.dev/${entry.category}/${entry.id}/`,
+  })),
+};
+const compareIds = page.rows.slice(0, 3).map((entry) => entry.id).join(',');
+const proof = comparisonProof(page.rows);
+---
+<Layout title={page.title} description={page.description} image={`/og/${page.slug}.png`} jsonld={jsonld}>
+  <main class="mx-auto max-w-6xl px-5 pt-8 pb-24 sm:px-8">
+    <a href={`/${page.category}/`} class="tap-zone text-sm text-muted underline underline-offset-4 hover:text-ink">Back to category</a>
+    <header class="mt-6 max-w-3xl">
+      <h1 class="text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-[1.08] tracking-tight [overflow-wrap:anywhere]">{page.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">{page.intro}</p>
+      <p class="mt-3 text-sm text-muted">Compare the quoted terms and check the provider's page before relying on a limit.</p>
+      {compareIds && <a href={`/compare/?ids=${encodeURIComponent(compareIds)}`} class="mt-5 inline-block font-medium text-free underline underline-offset-4">Compare up to three providers side by side →</a>}
+    </header>
+    <section aria-labelledby="comparison-heading" class="mt-10">
+      <h2 id="comparison-heading" class="text-2xl font-semibold">Providers and their terms</h2>
+      <table class="comparison mt-5 w-full text-left text-sm">
+        <thead><tr><th scope="col">Provider / type</th><th scope="col">Free limit</th><th scope="col">Card required</th><th scope="col">Commercial use</th><th scope="col">Checked</th></tr></thead>
+        <tbody>
+        {proof.map(({ entry, limit: freeLimit, proof }) => {
+          const card = entry.signup.card_required;
+          const cardProved = card.value !== null && !!card.quote && !!card.source;
+          const terms = entry.limits.filter((limit) => limit.kind !== 'paid' && limit.quote && limit.source);
+          const commercial = terms.find((limit) => /^commercial use on free$/i.test(limit.what))
+            ?? terms.find((limit) => /^(?:commercial use|commercial and production use|commercial and non-commercial use|no commercial use|non-commercial use)$/i.test(limit.what));
+
+          return <tr>
+            <th scope="row" data-label="Provider / type">
+              <a href={`/${entry.category}/${entry.id}/`} class="tap-zone font-semibold underline underline-offset-4 hover:text-free">{entry.name}</a>
+              <span class="block font-normal text-muted">{FREE_TYPE[entry.free_type]}</span>
+              {entry.ends && <span class="block font-normal">Ends <time datetime={entry.ends.date}>{formatDate(entry.ends.date)}</time></span>}
+            </th>
+            <td data-label="Free limit">
+              {freeLimit ? <span><span class="font-medium">{freeLimit.what}:</span> {freeLimit.value}</span> : 'Not stated'}
+              {proof && <div class="mt-2">
+                {proof.quote ? <blockquote id={proof.anchor} class="evidence">{proof.quote}</blockquote> : <a href={`#${proof.anchor}`} class="tap-zone underline underline-offset-4">See shared quote</a>}
+                {' '}<a href={proof.source} target="_blank" rel="noopener noreferrer" class="tap-zone underline underline-offset-4">Source ↗</a>
+              </div>}
+              <a href={`/${entry.category}/${entry.id}/`} class="mt-2 inline-block text-free underline underline-offset-4">Full provider details →</a>
+            </td>
+            <td data-label="Card required">{cardProved ? <a href={card.source} class="tap-zone underline decoration-line underline-offset-4 hover:text-free">{card.value ? 'Yes' : 'No'}</a> : 'Unknown'}</td>
+            <td data-label="Commercial use">{commercial ? <a href={commercial.source} class="tap-zone underline decoration-line underline-offset-4 hover:text-free">{commercial.value}</a> : entry.use === 'personal' ? 'Personal or non-commercial use only' : 'Not confirmed'}
+
+            </td>
+            <td data-label="Checked"><time datetime={entry.last_verified}>{formatDate(entry.last_verified)}</time></td>
+          </tr>;
+        })}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</Layout>
+<style>
+  .comparison { table-layout: fixed; border-collapse: collapse; }
+  .comparison th, .comparison td { padding: .85rem .65rem; vertical-align: top; border-bottom: 1px solid var(--color-line, #e2dfd6); overflow-wrap: anywhere; }
+  .comparison thead th { font-weight: 600; }
+  .comparison th:first-child { width: 20%; }
+  .comparison th:nth-child(2) { width: 32%; }
+  .comparison th:nth-child(3) { width: 13%; }
+  .comparison th:nth-child(4) { width: 20%; }
+  .comparison th:nth-child(5) { width: 15%; }
+  @media (max-width: 767px) {
+    .comparison, .comparison tbody, .comparison tr, .comparison th, .comparison td { display: block; width: 100% !important; }
+    .comparison thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .comparison tr { padding: .75rem 0; border-bottom: 1px solid var(--color-line, #e2dfd6); }
+    .comparison tbody th, .comparison td { padding: .3rem 0; border: 0; }
+    .comparison td::before { content: attr(data-label) ': '; font-weight: 600; }
+  }
+</style>

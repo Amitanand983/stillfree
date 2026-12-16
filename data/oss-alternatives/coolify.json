@@ -1,0 +1,62 @@
+{
+  "id": "coolify",
+  "name": "Coolify",
+  "url": "https://github.com/coollabsio/coolify",
+  "summary": "Self-hostable platform for deploying apps, databases and services on your own servers; an alternative to Heroku, Netlify and Vercel.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Alternative to",
+      "value": "Heroku, Netlify, Vercel",
+      "quote": "It is an alternative to Heroku, Netlify, and Vercel",
+      "source": "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/README.md"
+    },
+    {
+      "what": "Paywall",
+      "value": "Nothing locked behind a paywall",
+      "quote": "Nothing is locked behind a paywall",
+      "source": "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/README.md"
+    },
+    {
+      "what": "Licence",
+      "value": "Apache 2.0",
+      "quote": "Apache License",
+      "source": "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/LICENSE",
+      "highlight": 1
+    },
+    {
+      "what": "Servers",
+      "value": "Unlimited servers over SSH",
+      "quote": "Manage unlimited servers over SSH",
+      "source": "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/README.md",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/README.md",
+      "title": "Coolify README"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coollabsio/coolify/v4.x/LICENSE",
+      "title": "Coolify licence"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

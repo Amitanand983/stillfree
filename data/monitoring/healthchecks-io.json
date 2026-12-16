@@ -1,0 +1,94 @@
+{
+  "id": "healthchecks-io",
+  "name": "Healthchecks.io",
+  "url": "https://healthchecks.io/",
+  "summary": "Cron job and heartbeat monitoring. The free Hobbyist plan monitors 20 jobs.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Checks (Hobbyist)",
+      "value": "20 jobs",
+      "quote": "Monitor 20 jobs",
+      "source": "https://healthchecks.io/pricing/",
+      "n": {
+        "amount": 20,
+        "unit": "jobs",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Open-source and nonprofit offer",
+      "value": "Business plan free of charge",
+      "quote": "We offer the Business plan free of charge for nonprofits and open-source projects.",
+      "source": "https://healthchecks.io/faq/",
+      "kind": "eligibility",
+      "highlight": 2
+    },
+    {
+      "what": "Over the Hobbyist limits",
+      "value": "Weekly emails asking you to cut checks or upgrade; account is eventually deleted if you do nothing",
+      "quote": "If an account is on the Hobbyist plan but exceeds the Hobbyist plan's limits, Healthchecks.io will send weekly emails to the account's owner asking to either reduce the number of checks in the account or upgrade to a paid plan.",
+      "source": "https://healthchecks.io/faq/",
+      "kind": "overage"
+    },
+    {
+      "what": "Multiple accounts",
+      "value": "Using several accounts to dodge the limits is treated as abuse",
+      "quote": "Please do not use multiple accounts to get around the limits of the Hobbyist and Supporter plans. This will be considered abuse.",
+      "source": "https://healthchecks.io/faq/",
+      "kind": "watch"
+    },
+    {
+      "what": "Inactive accounts",
+      "value": "Accounts inactive for over a year get a notice and are deleted after 30 days",
+      "quote": "The email asks to log in to prevent the account from being deleted after 30 days.",
+      "source": "https://healthchecks.io/faq/",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://healthchecks.io/",
+    "docs_url": "https://healthchecks.io/docs/"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Add this at the end of your cron job. Each check has its own ping URL in the dashboard.\ncurl -fsS -m 10 --retry 5 https://hc-ping.com/YOUR-CHECK-UUID",
+    "base_url_quote": "https://hc-ping.com/",
+    "base_url_source": "https://healthchecks.io/docs/http_api/"
+  },
+  "sources": [
+    {
+      "url": "https://healthchecks.io/pricing/",
+      "title": "Healthchecks.io pricing"
+    },
+    {
+      "url": "https://healthchecks.io/faq/",
+      "title": "Healthchecks.io docs"
+    },
+    {
+      "url": "https://healthchecks.io/",
+      "title": "Healthchecks.io sign-up terms"
+    }
+  ],
+  "category": "monitoring",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required.",
+      "source": "https://healthchecks.io/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

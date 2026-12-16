@@ -1,0 +1,152 @@
+{
+  "id": "cerebras",
+  "name": "Cerebras Inference",
+  "category": "llm-apis",
+  "url": "https://cloud.cerebras.ai/",
+  "summary": "$5 in free trial credits, valid 30 days, after adding a verified payment method. No permanently free tier.",
+  "free_type": "free-credits",
+  "models": [
+    "gpt-oss-120b",
+    "qwen-3.8-27b"
+  ],
+  "limits": [
+    {
+      "what": "Free trial credit",
+      "value": "$5, expires after 30 days",
+      "quote": "New accounts receive $5 in free credits after adding a verified payment method.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "n": {
+        "amount": 5,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Credit expiry",
+      "value": "30 days",
+      "quote": "These credits expire 30 days after they’re granted and can be used across all public models.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits"
+    },
+    {
+      "what": "Requests per minute (gpt-oss-120b, Free Trial)",
+      "value": "5",
+      "quote": "gpt-oss-120b 5 30K 90K 1M 1M",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "n": {
+        "amount": 5,
+        "unit": "requests",
+        "per": "minute"
+      },
+      "highlight": 3,
+      "quote_context": "Free Trial rate limits table. Columns: Model, RPM, Uncached TPM, Total TPM, TPH, TPD"
+    },
+    {
+      "what": "Tokens per day (gpt-oss-120b, Free Trial)",
+      "value": "1M",
+      "quote": "gpt-oss-120b 5 30K 90K 1M 1M",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "n": {
+        "amount": 1000000,
+        "unit": "tokens",
+        "per": "day"
+      },
+      "highlight": 2,
+      "quote_context": "Free Trial rate limits table. Columns: Model, RPM, Uncached TPM, Total TPM, TPH, TPD"
+    },
+    {
+      "what": "Qwen 3.8 27B token caps (Free Trial)",
+      "value": "No hourly or daily token caps",
+      "quote": "No hourly or daily token caps apply to Qwen 3.8 27B on either tier.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Models included (Free Trial)",
+      "value": "Every model in the Shared Inference catalog",
+      "quote": "Every model in the Shared Inference Model Catalog is available on the Free Trial tier",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Limits apply per organization",
+      "value": "Shared by everyone in the org, not per user",
+      "quote": "Rate limits apply at the organization level, not the user level, and vary based on the model.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "At the limit",
+      "value": "Requests return 429 Too Many Requests",
+      "quote": "If you exceed your rate limits, you will receive a 429 Too Many Requests error.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "When credits run out or expire",
+      "value": "API and Playground access stop until you purchase credits",
+      "quote": "API and Playground access stop on the Free Trial tier until you purchase credits.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Pay as you go (Developer)",
+      "value": "No hourly or daily token caps; first purchase moves you to this tier",
+      "quote": "Your first purchase moves you to the Developer tier with no hourly or daily token caps.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "paid"
+    },
+    {
+      "what": "No permanent free tier",
+      "value": "Trial is credit- and time-bound; nothing renews",
+      "quote": "Cerebras doesn’t currently offer a no-cost tier that renews automatically or a per-model always-free allowance.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Access stays off until payment method added",
+      "value": "Playground and API inactive until you add one",
+      "quote": "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "New accounts receive $5 in free credits after adding a verified payment method.",
+      "source": "https://inference-docs.cerebras.ai/support/rate-limits"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "The page says 'verified payment method', not specifically a card."
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "quickstart": {
+    "signup_url": "https://cloud.cerebras.ai/",
+    "docs_url": "https://inference-docs.cerebras.ai/resources/openai",
+    "key_env": "CEREBRAS_API_KEY"
+  },
+  "snippet": {
+    "language": "python",
+    "code": "# pip install openai\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://api.cerebras.ai/v1\",\n    api_key=os.environ[\"CEREBRAS_API_KEY\"],\n)\nresp = client.chat.completions.create(\n    model=\"gpt-oss-120b\",\n    messages=[{\"role\": \"user\", \"content\": \"Say hello\"}],\n)\nprint(resp.choices[0].message.content)",
+    "base_url_quote": "https://api.cerebras.ai/v1",
+    "base_url_source": "https://inference-docs.cerebras.ai/resources/openai",
+    "label": "Python, OpenAI-compatible"
+  },
+  "sources": [
+    {
+      "url": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "title": "Rate limits and Free Trial"
+    }
+  ],
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

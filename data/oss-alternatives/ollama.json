@@ -1,0 +1,61 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "url": "https://github.com/ollama/ollama",
+  "summary": "Run open LLMs on your own machine, free and unlimited; a local alternative to hosted LLM APIs. MIT. Its hosted cloud models are paid.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "MIT",
+      "quote": "MIT License",
+      "source": "https://raw.githubusercontent.com/ollama/ollama/main/LICENSE",
+      "highlight": 1
+    },
+    {
+      "what": "Running models yourself",
+      "value": "Unlimited and free on your own hardware",
+      "quote": "Running models on your own hardware is always unlimited.",
+      "source": "https://ollama.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Ollama Cloud is paid",
+      "value": "Hosted cloud models are billed per token; there is no free cloud allowance",
+      "quote": "Pay per token for every cloud model.",
+      "source": "https://ollama.com/pricing",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/ollama/ollama/main/README.md",
+      "title": "Ollama README"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ollama/ollama/main/LICENSE",
+      "title": "Ollama licence"
+    },
+    {
+      "url": "https://ollama.com/pricing",
+      "title": "Ollama pricing"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

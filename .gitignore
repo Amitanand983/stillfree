@@ -1,0 +1,48 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Owner-only notes, launch and post drafts, signed-in screenshots: kept on the owner's machine, never in Git.
+/private/
+/docs/private-notes.md
+/docs/agent-tasks/
+/docs/idea*.md
+/docs/plan-next.md
+/docs/queue.md
+/docs/candidates-*.md
+/docs/what-changed.md
+/docs/proposals/
+/docs/x-posts/
+/docs/evidence/
+/docs/launch/*
+!/docs/launch/good-first-issues.md
+
+# Local editorial work; only reviewed changes belong in Git.
+/data/changes/pending/
+/docs/drafts/
+
+# local Claude Code settings
+.claude/settings.local.json
+.env.*
+.claude/worktrees/

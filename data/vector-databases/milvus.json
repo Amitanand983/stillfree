@@ -1,0 +1,77 @@
+{
+  "id": "milvus",
+  "name": "Milvus",
+  "url": "https://milvus.io/",
+  "summary": "Open-source vector database under the LF AI & Data Foundation, Apache 2.0. Self-host it, or use Zilliz Cloud.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Apache 2.0",
+      "quote": "distributed with [Apache 2.0](https://github.com/milvus-io/milvus/blob/master/LICENSE) License",
+      "source": "https://raw.githubusercontent.com/milvus-io/milvus/master/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Cost to self-host",
+      "value": "Free: Milvus is a 100% free open-source project",
+      "quote": "Milvus is a 100% free open-source project.",
+      "source": "https://milvus.io/docs/product_faq.md",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Licence terms",
+      "value": "Follow Apache License 2.0 for production or distribution",
+      "quote": "Please adhere to Apache License 2.0 when using Milvus for production or distribution purposes.",
+      "source": "https://milvus.io/docs/product_faq.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Milvus Lite",
+      "value": "Runs as a library in notebooks or on a laptop with pip install",
+      "quote": "VectorDB-as-a-library runs in notebooks/ laptops with a pip install",
+      "source": "https://milvus.io/",
+      "kind": "limit"
+    },
+    {
+      "what": "Milvus Standalone",
+      "value": "Single-machine deployment, suited to up to millions of vectors",
+      "quote": "Ideal for datasets with up to millions of vectors",
+      "source": "https://milvus.io/",
+      "kind": "limit",
+      "highlight": 3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/milvus-io/milvus/master/README.md",
+      "title": "Milvus README"
+    },
+    {
+      "url": "https://milvus.io/docs/product_faq.md",
+      "title": "Milvus docs"
+    },
+    {
+      "url": "https://milvus.io/",
+      "title": "Milvus docs"
+    }
+  ],
+  "category": "vector-databases",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

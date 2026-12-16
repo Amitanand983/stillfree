@@ -1,0 +1,150 @@
+{
+  "id": "cloudflare-d1",
+  "name": "Cloudflare D1",
+  "url": "https://developers.cloudflare.com/d1/",
+  "summary": "Serverless SQLite on the Workers Free plan: 5 million rows read and 100,000 rows written a day, 5 GB total, 10 databases.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Rows read (Free)",
+      "value": "5 million a day",
+      "quote": "5 million / day",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "n": {
+        "amount": 5000000,
+        "unit": "rows_read",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Rows written (Free)",
+      "value": "100,000 a day",
+      "quote": "100,000 / day",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "highlight": 2
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "5 GB total",
+      "quote": "5 GB (total)",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "n": {
+        "amount": 5,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Maximum database size (Free)",
+      "value": "500 MB",
+      "quote": "Maximum database size 10 GB (Workers Paid) / 500 MB (Free)",
+      "source": "https://developers.cloudflare.com/d1/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Time Travel (Free)",
+      "value": "7 days of point-in-time recovery",
+      "quote": "Time Travel duration (point-in-time recovery) 30 days (Workers Paid) / 7 days (Free)",
+      "source": "https://developers.cloudflare.com/d1/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Queries per Worker invocation (Free)",
+      "value": "50",
+      "quote": "Queries per Worker invocation (read subrequest limits) 1000 (Workers Paid) / 50 (Free)",
+      "source": "https://developers.cloudflare.com/d1/platform/limits/",
+      "kind": "limit"
+    },
+    {
+      "what": "Daily limits reset (Free)",
+      "value": "00:00 UTC",
+      "quote": "Free daily usage limits reset at 00:00 UTC.",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Egress and bandwidth",
+      "value": "No data transfer or throughput charges",
+      "quote": "There are no data transfer (egress) or throughput (bandwidth) charges for data accessed from D1.",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "At the daily limit (Free)",
+      "value": "Queries stop and the D1 API returns errors until the daily reset or an upgrade",
+      "quote": "When your account hits the daily read and/or write limits, you will not be able to run queries against D1. D1 API will return errors to your client indicating that your daily limits have been exceeded.",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "At the storage limit (Free)",
+      "value": "You must delete data or databases before inserting new data, creating or altering tables, or creating indexes",
+      "quote": "Once you have reached your included storage limit, you will need to delete unused databases or clean up stale data before you can insert new data, create or alter tables or create indexes and triggers.",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Workers Paid plan",
+      "value": "From $5 a month per account; D1 rows read, rows written and storage then billed beyond included amounts",
+      "quote": "The Workers Paid plan includes Workers, Pages Functions, Workers KV, Hyperdrive, and Durable Objects usage for a minimum charge of $5 USD per month for an account.",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "paid",
+      "price": {
+        "amount": 5,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "minimum, per account"
+      }
+    },
+    {
+      "what": "Dashboard and CLI queries count",
+      "value": "Queries run from the dashboard or CLI count as rows read or written",
+      "quote": "any queries you run against your remote database – whether from the dashboard, `cf`, or Wrangler",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Indexes add writes",
+      "value": "Writing to an indexed column counts an extra row written",
+      "quote": "Indexes will add an additional written row when writes include the indexed column",
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "kind": "watch"
+    }
+  ],
+  "next_plan": "Workers Paid plan",
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "title": "D1 pricing"
+    },
+    {
+      "url": "https://developers.cloudflare.com/d1/platform/limits/",
+      "title": "Cloudflare D1 docs"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Cloudflare D1 pricing"
+    }
+  ],
+  "category": "databases",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "appwrite-students",
+  "name": "Appwrite Education plan",
+  "url": "https://appwrite.io/education",
+  "summary": "Appwrite's Education plan (2 projects with Pro-level limits) free for six months, through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "2 projects at Pro limits, 6 months",
+      "quote": "Free access to Appwrite's Education plan (2 projects with equivalent resource limits as Appwrite Pro, worth $40/month) for six months.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student"
+    },
+    {
+      "what": "Education plan projects",
+      "value": "2 projects",
+      "quote": "reducing the Education plan's project limit from 10 to 2",
+      "source": "https://appwrite.io/changelog/entry/2026-04-07",
+      "kind": "limit",
+      "n": {
+        "amount": 2,
+        "unit": "projects",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Storage per Education project",
+      "value": "150GB storage",
+      "quote": "plus 2TB bandwidth, 150GB storage, and 200K monthly active users per project",
+      "source": "https://appwrite.io/changelog/entry/2026-04-07",
+      "kind": "limit",
+      "n": {
+        "amount": 150,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Bandwidth per Education project",
+      "value": "2TB bandwidth",
+      "quote": "plus 2TB bandwidth",
+      "source": "https://appwrite.io/changelog/entry/2026-04-07",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Monthly active users per Education project",
+      "value": "200,000",
+      "quote": "200K monthly active users per project",
+      "source": "https://appwrite.io/changelog/entry/2026-04-07",
+      "kind": "limit",
+      "n": {
+        "amount": 200000,
+        "unit": "users",
+        "per": "month"
+      }
+    },
+    {
+      "what": "At the project limit",
+      "value": "Existing projects stay active, but no new projects can be created",
+      "quote": "they will not be able to create additional projects",
+      "source": "https://appwrite.io/changelog/entry/2026-04-07",
+      "kind": "overage"
+    },
+    {
+      "what": "Organization disabled",
+      "value": "Disabled until a plan is chosen if none is picked by the end date",
+      "quote": "If you don't choose a plan by the end date, your organization will be disabled until you select one",
+      "source": "https://appwrite.io/changelog/entry/2026-09-30",
+      "kind": "watch"
+    },
+    {
+      "what": "No commercial use",
+      "value": "Not for non-educational or commercial purposes",
+      "quote": "you may not use the Education plan for any non-educational or commercial purposes",
+      "source": "https://appwrite.io/education",
+      "kind": "watch"
+    },
+    {
+      "what": "Add-ons not covered",
+      "value": "The Education plan does not cover add-ons",
+      "quote": "the Education plan does not cover any add-ons",
+      "source": "https://appwrite.io/education",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://appwrite.io/changelog/entry/2026-04-07",
+      "title": "Appwrite Education plan docs"
+    },
+    {
+      "url": "https://appwrite.io/changelog/entry/2026-09-30",
+      "title": "Appwrite Education plan docs"
+    },
+    {
+      "url": "https://appwrite.io/education",
+      "title": "Appwrite Education plan docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

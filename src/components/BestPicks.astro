@@ -1,0 +1,51 @@
+---
+// Shortlists built from the checked facts, so they update with the data.
+import { headline, categoryName, limitShort } from '../lib/data';
+import { SHORTLISTS } from '../lib/shortlists';
+interface Props { all?: boolean }
+const { all = false } = Astro.props;
+import Logo from './Logo.astro';
+const lists = SHORTLISTS;
+const PEEK = 6;
+---
+<section id="picks" class="mx-auto max-w-6xl scroll-mt-6 px-5 pt-8 sm:px-8">
+  <!-- Each list shows its first rows and opens with "Show all". Cards stay about the same height, so nothing leaves a hole beside it;
+       an open card (and a last card with no partner) spans both columns and lays its rows out in two columns. -->
+  <div class="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-4 md:grid-cols-2">
+    {lists.map((l) => {
+      const shown = all ? l.items : l.items.slice(0, 5);
+      const more = all && l.items.length > PEEK;
+      return (
+      <div id={l.id} class="@container scroll-mt-6 glass-panel rounded-2xl border border-line md:has-[:checked]:col-span-2 md:[&:last-child:nth-child(odd)]:col-span-2">
+        <div class="flex flex-col gap-1 border-b border-line px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+          <h3 class="font-semibold">{l.title} <span class="ml-1 text-sm font-normal text-muted">{l.items.length}</span></h3>
+          <span class="text-sm text-muted">{l.note}</span>
+        </div>
+        {more && <input type="checkbox" id={`${l.id}-all`} class="peer sr-only" />}
+        <ul class="@2xl:grid @2xl:grid-cols-2">
+          {shown.map((e, i) => (
+            <li class:list={['border-t border-line first:border-t-0 @2xl:nth-[2]:border-t-0 @2xl:odd:border-r', more && i >= PEEK && 'hidden']} data-extra={more && i >= PEEK ? '' : undefined}>
+              <a href={`/${e.category}/${e.id}`} class="flex items-center gap-3 px-5 py-3 hover:bg-paper/70">
+                <Logo id={e.id} name={e.name} class="size-9" />
+                <span class="min-w-0 flex-1"><span class="block truncate font-medium">{e.name}</span><span class="block text-sm text-free sm:hidden">{limitShort(headline(e))}</span><span class="block truncate text-xs text-muted">{categoryName(e.category)}: {headline(e).what.toLowerCase()}</span></span>
+                <span class="hidden max-w-[45%] truncate text-right text-sm text-free sm:block">{limitShort(headline(e))}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {more && (
+          <label for={`${l.id}-all`} class="show-all block cursor-pointer rounded-b-2xl border-t border-line px-5 py-3 text-center text-sm font-medium text-free hover:bg-paper/70 peer-focus-visible:outline-2 peer-focus-visible:outline-free">
+            <span class="when-closed">Show all {l.items.length}</span><span class="when-open">Show fewer</span>
+          </label>
+        )}
+      </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  /* Rows past the first few stay hidden until the card's checkbox is ticked. */
+  #picks input:checked ~ ul [data-extra] { display: block; }
+  #picks input:not(:checked) ~ label .when-open, #picks input:checked ~ label .when-closed { display: none; }
+</style>

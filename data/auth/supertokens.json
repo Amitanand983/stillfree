@@ -1,0 +1,66 @@
+{
+  "id": "supertokens",
+  "name": "SuperTokens",
+  "url": "https://supertokens.com/",
+  "summary": "Open-source auth you can self-host with no user limit, or use the managed cloud free under 5,000 MAUs.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Managed cloud MAUs",
+      "value": "Free under 5,000 MAUs",
+      "quote": "Free under 5,000 MAUs",
+      "source": "https://supertokens.com/pricing",
+      "n": {
+        "amount": 5000,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Self-hosted",
+      "value": "Free, no user limit",
+      "quote": "Self hosting the open source features is free without any limits!",
+      "source": "https://supertokens.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Dashboard users",
+      "value": "3 free",
+      "quote": "Number of Dashboard users (3 free users)",
+      "source": "https://supertokens.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Past 5,000 MAUs (managed cloud)",
+      "value": "$0.02 per MAU",
+      "quote": "$0.02 per MAU Number of unique logged in users that are on your product every month",
+      "source": "https://supertokens.com/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://supertokens.com/pricing",
+      "title": "SuperTokens pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

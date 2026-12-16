@@ -1,0 +1,93 @@
+{
+  "id": "tally",
+  "name": "Tally",
+  "category": "forms-cms",
+  "url": "https://tally.so/pricing",
+  "summary": "Form builder with unlimited forms and submissions for free within fair usage guidelines; payments, signatures and file uploads included; Pro is $24 a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Forms and submissions (Free)",
+      "value": "Unlimited, within fair usage guidelines",
+      "quote": "Tally gives you unlimited forms and submissions, completely free, as long as you stay within our fair usage guidelines",
+      "source": "https://tally.so/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Form features (Free)",
+      "value": "Payments, signatures and file uploads included",
+      "quote": "Collect payments Collect signatures Collect file uploads",
+      "source": "https://tally.so/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Integrations (Free)",
+      "value": "Google Sheets, Notion, Airtable, Zapier, Make and webhooks",
+      "quote": "Google Sheets integration Notion integration Airtable integration Zapier integration Make integration Webhooks",
+      "source": "https://tally.so/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Tally AI (Free)",
+      "value": "Free for all users",
+      "quote": "Tally AI is free for all Tally users, but optional.",
+      "source": "https://tally.so/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "File upload size (Free)",
+      "value": "10 MB per file; Pro removes it",
+      "quote": "Unlimited uploads. Remove the 10 MB per file size limit when using the File Upload block.",
+      "source": "https://tally.so/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Fair usage",
+      "value": "Free use is conditional on staying within fair usage guidelines",
+      "quote": "as long as you stay within our fair usage guidelines",
+      "source": "https://tally.so/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Tally branding",
+      "value": "Removing branding is a Pro feature",
+      "quote": "Remove Tally branding. Hide all branding and make your forms truly your own.",
+      "source": "https://tally.so/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$24 per month",
+      "quote": "Pro $ 24 per month",
+      "source": "https://tally.so/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Tally is a free Typeform alternative with unlimited forms, unlimited responses, and advanced features. No credit card required.",
+      "source": "https://tally.so/help/tally-a-free-typeform-alternative"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    { "url": "https://tally.so/help/tally-a-free-typeform-alternative", "title": "Tally free plan" },
+    {
+      "url": "https://tally.so/pricing",
+      "title": "Tally pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

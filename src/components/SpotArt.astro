@@ -1,0 +1,183 @@
+---
+// Art for a billboard slide (src/components/Spotlight.astro). Each scene tells the offer at a glance
+// with the site's palette, and only states facts the entry quotes. Decorative: hidden from screen
+// readers. Motion runs only on the showing slide and never under reduced motion.
+import Logo from './Logo.astro';
+import Illustration from './Illustration.astro';
+import { FREE_TYPE, formatDate, type Entry } from '../lib/data';
+import type { SpotArt } from '../lib/spotlight';
+
+interface Props { art: SpotArt; e: Entry }
+const { art, e } = Astro.props;
+const daysLeft = e.ends ? Math.max(0, Math.ceil((Date.parse(e.ends.date + 'T23:59:59Z') - Date.now()) / 86_400_000)) : 0;
+const greet = ['नमस्ते', 'வணக்கம்', 'ನಮಸ್ಕಾರ', 'নমস্কার', 'നമസ്കാരം', 'Hello'];
+---
+<div class="sa relative grid h-full w-full place-items-center" aria-hidden="true">
+  <div class="absolute aspect-square h-full rounded-full bg-sheet/70 shadow-[inset_0_0_0_1px_rgba(35,33,29,0.06)]"></div>
+
+  {art === 'voice' && (
+    <>
+      <!-- 13 voices as 13 bars, speaking. -->
+      <div class="sa-eq relative flex h-[46%] items-center gap-[2.2%] w-[56%]">
+        {Array.from({ length: 13 }, (_, i) => (
+          <span class:list={['sa-bar', i >= 4 && i <= 8 ? 'bg-free' : 'bg-ink/55']} style={`--h:${[30, 48, 38, 62, 80, 96, 100, 92, 74, 56, 40, 52, 32][i]}%;--d:${(i % 5) * 0.11}s`}></span>
+        ))}
+      </div>
+      <div class="sa-bubble absolute top-[8%] right-[4%] md:top-[12%] md:right-[8%]">
+        {greet.map((g, i) => <span style={`--i:${i}`}>{g}</span>)}
+      </div>
+      <span class="sa-chip absolute right-[2%] bottom-[10%] md:right-[6%] md:bottom-[14%]">13 voices, 10 languages</span>
+    </>
+  )}
+
+  {art === 'transcript' && (
+    <>
+      <!-- Audio in, words out. -->
+      <div class="relative flex w-[86%] items-center gap-[4%]">
+        <svg viewBox="0 0 120 60" class="sa-wave w-[40%] shrink-0 overflow-visible">
+          <path d="M0 30 Q 6 6 12 30 T 24 30 T 36 30 Q 42 0 48 30 T 60 30 Q 66 10 72 30 T 84 30 Q 90 4 96 30 T 108 30 T 120 30" fill="none" stroke="var(--color-free)" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <svg viewBox="0 0 16 16" class="size-5 shrink-0 text-ink/50"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="sa-doc flex-1 rounded-xl border border-line bg-sheet p-3 shadow-[0_16px_30px_-18px_rgba(35,33,29,0.5)]">
+          {[92, 78, 86, 54].map((w, i) => <span class="sa-line" style={`--w:${w}%;--d:${i * 0.45}s`}></span>)}
+        </div>
+      </div>
+      <span class="sa-chip absolute bottom-[10%] left-[8%] md:bottom-[14%] md:left-[10%]">~43,000 minutes of Nova-3</span>
+      <span class="sa-stamp absolute top-[10%] right-[4%] md:top-[14%] md:right-[8%]">Never expires</span>
+    </>
+  )}
+
+  {art === 'race' && (
+    <>
+      <!-- Tokens racing past a speed gauge. -->
+      <div class="sa-lanes absolute inset-x-0 top-[30%] bottom-[22%]">
+        {[0, 1, 2, 3].map((l) => (
+          <div class="sa-lane" style={`--t:${[2.2, 1.6, 2.8, 1.9][l]}s;--o:${[0, -0.9, -0.4, -1.3][l]}s`}>
+            {['def', 'fast(', 'x', '):', 'return', 'tokens', 'per', 'second', 'def', 'fast(', 'x', '):', 'return', 'tokens', 'per', 'second'].map((w) => <span>{w}</span>)}
+          </div>
+        ))}
+      </div>
+      <svg viewBox="0 0 120 70" class="relative mt-[-6%] w-[46%] overflow-visible">
+        <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="rgb(35 33 29 / 0.12)" stroke-width="9" stroke-linecap="round" />
+        <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="var(--color-free)" stroke-width="9" stroke-linecap="round" class="sa-arc" pathLength="100" />
+        <g class="sa-needle"><line x1="60" y1="62" x2="60" y2="22" stroke="var(--color-ink)" stroke-width="3.5" stroke-linecap="round" /></g>
+        <circle cx="60" cy="62" r="6" fill="var(--color-ink)" />
+      </svg>
+      <div class="sa-ticket absolute right-[2%] bottom-[8%] md:right-[6%] md:bottom-[12%]">
+        <span class="text-[0.7rem] text-[#684436]">Ends {formatDate(e.ends?.date ?? '')}</span>
+        <span class="font-semibold" data-days-left={e.ends?.date}>{daysLeft === 1 ? 'Last day' : `${daysLeft} days left`}</span>
+      </div>
+      <span class="sa-chip absolute top-[8%] right-[4%] max-sm:hidden md:top-[12%] md:right-[8%]">Limited spots</span>
+    </>
+  )}
+
+  {art === 'cluster' && (
+    <>
+      <!-- Nodes coming up one by one: a cluster in 90 seconds. -->
+      <div class="sa-nodes relative grid w-[34%] grid-cols-3 gap-[8%]">
+        {Array.from({ length: 9 }, (_, i) => (
+          <span class:list={['sa-node', i === 4 && 'is-cp']} style={`--d:${[0, 0.15, 0.3, 0.45, 0.05, 0.6, 0.75, 0.9, 1.05][i]}s`}><i></i><i></i></span>
+        ))}
+      </div>
+      <div class="sa-watch absolute top-[8%] right-[4%] md:top-[12%] md:right-[8%]">
+        <svg viewBox="0 0 36 36" class="size-9"><circle cx="18" cy="18" r="14" fill="none" stroke="rgb(35 33 29 / 0.12)" stroke-width="4" /><circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-free)" stroke-width="4" stroke-linecap="round" pathLength="100" class="sa-ring" transform="rotate(-90 18 18)" /></svg>
+        <span class="leading-tight"><b class="block text-base">90 s</b><span class="text-[0.7rem] text-muted">to a cluster</span></span>
+      </div>
+      <div class="sa-cal absolute bottom-[8%] right-[2%] md:bottom-[12%] md:right-[6%]">
+        <span class="sa-cal-top">Free for</span>
+        <span class="text-lg font-semibold leading-none">1 month</span>
+      </div>
+      <span class="sa-chip absolute bottom-[3%] left-[2%] max-sm:hidden md:bottom-[5%] md:left-[4%]">Control plane always free</span>
+    </>
+  )}
+
+  {art === 'drawing' && (
+    <>
+      <Illustration id={e.category} class="relative h-[78%] w-auto" />
+      <span class="sa-chip absolute right-[2%] bottom-[10%] md:right-[6%] md:bottom-[14%]">{FREE_TYPE[e.free_type]}</span>
+    </>
+  )}
+
+  <div class="sa-logo absolute top-[4%] left-[4%] md:top-[8%] md:left-[8%]"><Logo id={e.id} name={e.name} class="size-14 shadow-[0_18px_34px_-16px_rgba(35,33,29,0.55)] md:size-20" /></div>
+</div>
+
+<style>
+  .sa-logo { rotate: -6deg; }
+  @media (max-width: 639px) {
+    /* Phones: the scene is smaller, so the floating labels are too. */
+    .sa-chip, .sa-bubble, .sa-ticket, .sa-watch, .sa-cal, .sa-stamp { scale: 0.86; }
+  }
+  .sa-chip, .sa-bubble, .sa-ticket, .sa-watch, .sa-cal {
+    border: 1px solid var(--color-line); background: var(--color-sheet); border-radius: 999px; box-shadow: 0 12px 26px -16px rgb(35 33 29 / 0.5);
+  }
+  .sa-chip { padding: 0.35rem 0.8rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+
+  /* Voice: bars and a speech bubble cycling through greetings. */
+  .sa-bar { flex: 1; height: var(--h); border-radius: 999px; transform-origin: center; }
+  .sa-bubble { display: grid; padding: 0.45rem 0.95rem; border-radius: 1rem 1rem 1rem 0.3rem; font-size: 1rem; font-weight: 600; min-width: 6.5rem; text-align: center; }
+  .sa-bubble > span { grid-area: 1 / 1; opacity: 0; }
+  .sa-bubble > span:first-child { opacity: 1; }
+
+  /* Transcript: a typed-out document. */
+  .sa-line { display: block; height: 0.5rem; width: var(--w); border-radius: 999px; background: rgb(35 33 29 / 0.16); }
+  .sa-line + .sa-line { margin-top: 0.55rem; }
+  .sa-line:nth-child(2) { background: color-mix(in oklab, var(--color-free) 45%, transparent); }
+  .sa-stamp { border: 2px solid var(--color-free); color: var(--color-free); background: var(--color-free-soft); border-radius: 0.5rem; padding: 0.2rem 0.65rem; font-size: 0.8rem; font-weight: 700; rotate: 6deg; }
+
+  /* Race: token lanes and a gauge. */
+  .sa-lanes {
+    display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    /* Fade at both ends, and clear a hole round the gauge so tokens race past it, not over it. */
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), radial-gradient(ellipse 27% 95% at 50% 80%, transparent 75%, #000 100%);
+    mask-composite: intersect; -webkit-mask-composite: source-in;
+  }
+  .sa-lane { display: flex; gap: 0.5rem; white-space: nowrap; width: max-content; }
+  .sa-lane > span { font-size: 0.72rem; opacity: 0.85; font-family: ui-monospace, monospace; padding: 0.1rem 0.45rem; border-radius: 0.35rem; background: color-mix(in oklab, var(--color-free) 14%, var(--color-sheet)); color: var(--color-free); }
+  .sa-arc { stroke-dasharray: 100; stroke-dashoffset: 8; }
+  .sa-needle { transform-origin: 60px 62px; rotate: 62deg; }
+  .sa-ticket { display: grid; padding: 0.4rem 0.9rem; border-radius: 0.7rem; font-size: 0.95rem; text-align: left; border-style: dashed; border-color: #c97a5a; background: #fbe9e2; color: #7c2f17; }
+
+  /* Cluster: nodes, stopwatch and a calendar page. */
+  .sa-node { position: relative; aspect-ratio: 1; border-radius: 22%; background: var(--color-sheet); border: 1.5px solid rgb(35 33 29 / 0.35); box-shadow: 0 10px 20px -14px rgb(35 33 29 / 0.6); display: flex; align-items: center; justify-content: center; gap: 12%; }
+  .sa-node > i { width: 14%; aspect-ratio: 1; border-radius: 999px; background: rgb(35 33 29 / 0.45); }
+  .sa-node.is-cp { background: var(--color-free-soft); border-color: var(--color-free); }
+  .sa-node.is-cp > i { background: var(--color-free); }
+  .sa-watch { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem 0.35rem 0.4rem; }
+  .sa-ring { stroke-dasharray: 100; stroke-dashoffset: 0; }
+  .sa-cal { display: grid; overflow: hidden; border-radius: 0.7rem; padding: 0 0 0.5rem; text-align: center; min-width: 5.5rem; }
+  .sa-cal-top { background: var(--color-free); color: var(--color-sheet); font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0; margin-bottom: 0.35rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.bb-slide.is-on) .sa-logo { animation: sa-float 6s ease-in-out infinite; }
+    :global(.bb-slide.is-on) .sa-chip { animation: sa-float 7s ease-in-out 0.8s infinite; }
+
+    :global(.bb-slide.is-on) .sa-bar { animation: sa-talk 0.9s ease-in-out var(--d) infinite alternate; }
+    :global(.bb-slide.is-on) .sa-bubble > span { animation: sa-cycle 9s linear infinite; animation-delay: calc(var(--i) * 1.5s); }
+    :global(.bb-slide.is-on) .sa-bubble > span:first-child { opacity: 0; }
+
+    :global(.bb-slide.is-on) .sa-wave path { stroke-dasharray: 260; animation: sa-draw 2.6s ease-in-out infinite; }
+    :global(.bb-slide.is-on) .sa-line { animation: sa-type 3.6s ease-out var(--d) infinite; }
+    :global(.bb-slide.is-on) .sa-stamp { animation: sa-stamp 0.5s cubic-bezier(.3,1.6,.5,1) 0.4s both; }
+
+    :global(.bb-slide.is-on) .sa-lane { animation: sa-zoom var(--t) linear var(--o) infinite; }
+    :global(.bb-slide.is-on) .sa-arc { animation: sa-arc 1.2s cubic-bezier(.2,.7,.2,1) both; }
+    :global(.bb-slide.is-on) .sa-needle { animation: sa-needle 1.2s cubic-bezier(.2,.7,.2,1) both, sa-jitter 0.18s ease-in-out 1.2s infinite alternate; }
+    :global(.bb-slide.is-on) .sa-ticket { animation: sa-float 6.5s ease-in-out 0.4s infinite; }
+
+    :global(.bb-slide.is-on) .sa-node { animation: sa-pop 4.5s cubic-bezier(.3,1.5,.5,1) var(--d) infinite; }
+    :global(.bb-slide.is-on) .sa-ring { animation: sa-ring 4.5s linear infinite; }
+    :global(.bb-slide.is-on) .sa-cal { animation: sa-float 7.5s ease-in-out 0.2s infinite; }
+  }
+  @keyframes sa-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  @keyframes sa-talk { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+  @keyframes sa-cycle { 0% { opacity: 0; translate: 0 6px; } 3%, 14% { opacity: 1; translate: 0 0; } 17%, 100% { opacity: 0; translate: 0 -6px; } }
+  @keyframes sa-draw { 0% { stroke-dashoffset: 260; } 55%, 100% { stroke-dashoffset: 0; } }
+  @keyframes sa-type { 0% { width: 0; } 30%, 85% { width: var(--w); } 100% { width: var(--w); opacity: 0; } }
+  @keyframes sa-stamp { from { scale: 1.8; opacity: 0; } to { scale: 1; opacity: 1; } }
+  @keyframes sa-zoom { from { translate: 0 0; } to { translate: -50% 0; } }
+  @keyframes sa-arc { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 8; } }
+  @keyframes sa-needle { from { rotate: -88deg; } to { rotate: 62deg; } }
+  @keyframes sa-jitter { from { rotate: 60deg; } to { rotate: 65deg; } }
+  @keyframes sa-pop { 0% { scale: 0; opacity: 0; } 12%, 80% { scale: 1; opacity: 1; } 92%, 100% { scale: 0.6; opacity: 0; } }
+  @keyframes sa-ring { from { stroke-dashoffset: 100; } 60%, to { stroke-dashoffset: 0; } }
+</style>

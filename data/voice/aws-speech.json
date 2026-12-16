@@ -1,0 +1,181 @@
+{
+  "id": "aws-speech",
+  "name": "Amazon Polly and Transcribe",
+  "url": "https://aws.amazon.com/polly/",
+  "summary": "AWS Free Tier usage for Polly (text to speech) and Transcribe (speech to text). New AWS accounts since 15 July 2025 get up to $200 in Free Tier credits instead.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Polly Standard voices",
+      "value": "5 million characters a month",
+      "quote": "For Amazon Polly’s Standard voices, the free tier includes 5 million characters per month",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "n": {
+        "amount": 5000000,
+        "unit": "characters",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Polly Neural voices",
+      "value": "1 million characters a month, first 12 months",
+      "quote": "For Neural voices, the free tier includes 1 million characters per month for speech or Speech Marks requests, for the first 12 months",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "n": {
+        "amount": 1000000,
+        "unit": "characters",
+        "per": "month",
+        "scope": "neural"
+      }
+    },
+    {
+      "what": "Transcribe",
+      "value": "60 audio minutes a month, first 12 months",
+      "quote": "start analyzing up to 60 audio minutes monthly, free for the first 12 months",
+      "source": "https://aws.amazon.com/transcribe/pricing/",
+      "n": {
+        "amount": 1,
+        "unit": "audio_hours",
+        "per": "month"
+      },
+      "card_unclear": "Transcribe free tier needs the Paid plan",
+      "highlight": 2
+    },
+    {
+      "what": "New AWS accounts",
+      "value": "Up to $200 in Free Tier credits",
+      "quote": "Starting July 15, 2025, new AWS customers will receive up to $200 in AWS Free Tier credits",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "n": {
+        "amount": 200,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Polly Long-Form voices",
+      "value": "500 thousand characters a month, first 12 months",
+      "quote": "For Long-Form voices, the free tier includes 500 thousand characters per month for speech or Speech Marks requests, for the first 12 months.",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 500000,
+        "unit": "characters",
+        "per": "month",
+        "scope": "long-form"
+      }
+    },
+    {
+      "what": "Polly Generative voices",
+      "value": "100 thousand characters a month, first 12 months",
+      "quote": "For Generative voices, the free tier includes 100 thousand characters per month for speech requests, for the first 12 months.",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 100000,
+        "unit": "characters",
+        "per": "month",
+        "scope": "generative"
+      }
+    },
+    {
+      "what": "Credits expiry",
+      "value": "All Free Tier credits must be used within 12 months of account creation",
+      "quote": "All Free Tier credits must be used within 12 months of your account creation date.",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Free plan length",
+      "value": "The free plan lasts 6 months after account creation",
+      "quote": "The free plan will be available for 6 months after account creation.",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "After the credits",
+      "value": "Remaining credits apply to your bill if you upgrade to a paid plan",
+      "quote": "If you upgrade to a paid plan, any remaining Free Tier credit balance will automatically apply to your AWS bills.",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Transcribe free tier needs the Paid plan",
+      "value": "12-month trial of 60 minutes a month is listed under the Paid plan",
+      "quote": "12-month free trial with the Paid plan. The trial includes: 60 minutes per month",
+      "source": "https://aws.amazon.com/free/ai",
+      "kind": "watch"
+    },
+    {
+      "what": "Transcribe free usage",
+      "value": "Does not roll over; starts at your first transcription request",
+      "quote": "unused monthly usage will not roll over",
+      "source": "https://aws.amazon.com/transcribe/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Transcribe above the free tier",
+      "value": "Pay-as-you-go rates apply",
+      "quote": "When your free usage expires or if your application use exceeds the free usage tier, you simply pay standard, pay-as-you-go service rates.",
+      "source": "https://aws.amazon.com/transcribe/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Polly Standard voices after free tier",
+      "value": "$4.00 per 1 million characters",
+      "quote": "Amazon Polly’s Standard voices are priced at $4.00 per 1 million characters for speech or Speech Marks requests (when outside the free tier).",
+      "source": "https://aws.amazon.com/polly/pricing/",
+      "kind": "paid"
+    },
+    {
+      "what": "Polly Standard voices request rate",
+      "value": "80 transactions a second; excess requests are throttled",
+      "quote": "80 requests per second would succeed, and 20 requests per second would be throttled by Amazon Polly.",
+      "source": "https://docs.aws.amazon.com/polly/latest/dg/limits.html",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/polly/pricing/",
+      "title": "Amazon Polly pricing"
+    },
+    {
+      "url": "https://aws.amazon.com/transcribe/pricing/",
+      "title": "Amazon Transcribe pricing"
+    },
+    {
+      "url": "https://aws.amazon.com/free/ai",
+      "title": "Amazon Polly and Transcribe docs"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/polly/latest/dg/limits.html",
+      "title": "Amazon Polly and Transcribe docs"
+    },
+    {
+      "url": "https://aws.amazon.com/free/free-tier-faqs",
+      "title": "Amazon Polly and Transcribe sign-up terms"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "A payment method isn't required to sign up for most new customers.",
+      "source": "https://aws.amazon.com/free/free-tier-faqs"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "netlify-scheduled-functions",
+  "name": "Netlify Scheduled Functions",
+  "category": "cron-jobs",
+  "url": "https://docs.netlify.com/build/functions/scheduled-functions/",
+  "summary": "Scheduled functions are enabled for all accounts with a 30-second limit. The Free plan has 300 credits a month with a hard limit and is never charged.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Execution time",
+      "value": "30 seconds",
+      "quote": "Scheduled functions have a 30 second execution limit.",
+      "source": "https://docs.netlify.com/build/functions/scheduled-functions/",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Availability",
+      "value": "Enabled by default for all accounts",
+      "quote": "Scheduled Functions are enabled by default for all accounts.",
+      "source": "https://docs.netlify.com/build/functions/scheduled-functions/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Monthly credits (Free)",
+      "value": "300 credits a month, hard limit",
+      "quote": "The Free plan includes 300 credits/month with a hard limit and no auto recharge option.",
+      "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Function compute cost",
+      "value": "10 credits per GB-hour",
+      "quote": "Functions compute 1 GB-hour 10 credits Serverless functions, scheduled functions, background functions",
+      "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "kind": "watch",
+      "quote_context": "Compute & Processing table: Feature, Unit, Credits consumed, What this covers"
+    },
+    {
+      "what": "Previews and branch deploys",
+      "value": "Do not trigger scheduled functions automatically",
+      "quote": "Scheduled functions only run on their schedule for published deploys",
+      "source": "https://docs.netlify.com/build/functions/scheduled-functions/",
+      "kind": "watch"
+    },
+    {
+      "what": "Free plan charges",
+      "value": "Never charged for the Free plan",
+      "quote": "You’ll never be charged for the Free plan",
+      "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "kind": "overage"
+    },
+    {
+      "what": "Personal plan credits",
+      "value": "1,000 credits a month with auto recharge option",
+      "quote": "1,000 credits/month with auto recharge option",
+      "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "kind": "paid",
+      "quote_context": "Monthly credit allowance table, Personal column"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://docs.netlify.com/build/functions/scheduled-functions/",
+      "title": "Scheduled functions"
+    },
+    {
+      "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "title": "Credit-based pricing plans"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

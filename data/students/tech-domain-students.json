@@ -1,0 +1,61 @@
+{
+  "id": "tech-domain-students",
+  "name": ".TECH domain for students",
+  "url": "https://get.tech",
+  "summary": "Free .TECH domain for one year through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Domain",
+      "value": "One .TECH domain for 1 year",
+      "quote": "One standard .TECH domain free for 1 year.",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "highlight": 2
+    },
+    {
+      "what": "Grace period (general)",
+      "value": "36 days to renew at the regular price after expiry, then a restoration fee",
+      "quote": "If you miss the deadline, you have a 36-day Grace Period to renew your domain at the regular price.",
+      "source": "https://get.tech",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://get.tech",
+      "title": ".TECH domain for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

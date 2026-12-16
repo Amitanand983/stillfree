@@ -1,0 +1,52 @@
+{
+  "id": "kinde",
+  "name": "Kinde",
+  "url": "https://kinde.com/",
+  "summary": "The Free plan covers 10,500 monthly active users, no card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly active users (Free)",
+      "value": "10,500",
+      "quote": "10,500 monthly active users (MAU)",
+      "source": "https://kinde.com/pricing/",
+      "n": {
+        "amount": 10500,
+        "unit": "users",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "What Free includes",
+      "value": "Subscriptions and billing, email, SMS and social login, MFA, organizations, custom domain",
+      "quote": "Subscriptions & billing * Email, SMS and social login * Multi-Factor Authentication (MFA) * B2B management with organizations * Use your own custom domain",
+      "source": "https://kinde.com/pricing/",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required",
+      "source": "https://kinde.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://kinde.com/pricing/",
+      "title": "Kinde pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

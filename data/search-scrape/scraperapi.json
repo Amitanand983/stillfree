@@ -1,0 +1,120 @@
+{
+  "id": "scraperapi",
+  "name": "ScraperAPI",
+  "url": "https://www.scraperapi.com/",
+  "summary": "Scraping API with a free plan of 1,000 API credits and 5 concurrent connections, plus a 7-day trial with 5,000 credits.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "1,000 API credits, 5 concurrent connections",
+      "quote": "get 1,000 free API credits (with a maximum of 5 concurrent connections)",
+      "source": "https://www.scraperapi.com/pricing/",
+      "highlight": 1
+    },
+    {
+      "what": "Trial",
+      "value": "5,000 API credits for 7 days",
+      "quote": "Start collecting data with our 7-day trial and 5,000 API credits",
+      "source": "https://www.scraperapi.com/pricing/",
+      "highlight": 2
+    },
+    {
+      "what": "Free plan credits renew monthly",
+      "value": "1,000 API credits a month, 5 concurrent connections",
+      "quote": "ScraperAPI offers a free plan that comes with 1,000 API Credits per month (with a maximum of 5 concurrent connections)",
+      "source": "https://docs.scraperapi.com/resources/faq/plans-and-billing",
+      "kind": "limit"
+    },
+    {
+      "what": "At the concurrency limit",
+      "value": "Requests get a 429 and are turned away, not queued, with no extra charge",
+      "quote": "If you exceed your ScraperAPI limits, you’ll get a 429 response asking you to bring your concurrency back within your plan’s limit and try again.",
+      "source": "https://www.scraperapi.com/pricing/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "When credits run out",
+      "value": "Scraping pauses until your credits renew",
+      "quote": "By default, scraping pauses until your credits renew.",
+      "source": "https://docs.scraperapi.com/resources/faq/plans-and-billing",
+      "kind": "overage"
+    },
+    {
+      "what": "Some sites cost more credits",
+      "value": "Standard page 1 credit, Amazon 5, Google and Bing 25, LinkedIn 30",
+      "quote": "A standard page costs 1 credit. Amazon costs 5, Google and Bing (including their subdomains) cost 25, and LinkedIn costs 30.",
+      "source": "https://www.scraperapi.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Bot-protected sites cost extra",
+      "value": "Sites behind Cloudflare, Datadome or PerimeterX add 10 credits per request",
+      "quote": "Sites behind bot protection like Cloudflare, Datadome, or PerimeterX add 10 credits per request when we bypass them.",
+      "source": "https://www.scraperapi.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "AI Parser (Free)",
+      "value": "1 parser, creation only; you cannot update it on the Free plan",
+      "quote": "On the Free plan you can create an AI Parser for free, but you can't update it.",
+      "source": "https://docs.scraperapi.com/ai-parser/pricing-and-limits",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$49 a month (100,000 credits, 20 concurrent threads)",
+      "quote": "Hobby For small projects and personal use. $49 /month",
+      "source": "https://www.scraperapi.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start collecting data with our 7-day trial and 5,000 API credits. No credit card required",
+      "source": "https://www.scraperapi.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "The card statement on the page is for the trial."
+  },
+  "quickstart": {
+    "signup_url": "https://dashboard.scraperapi.com/signup",
+    "docs_url": "https://docs.scraperapi.com/getting-started/quick-start/send-your-first-request.md",
+    "key_env": "SCRAPERAPI_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl \"https://api.scraperapi.com?api_key=$SCRAPERAPI_KEY&url=https://stillfree.dev\"",
+    "base_url_quote": "https://api.scraperapi.com",
+    "base_url_source": "https://docs.scraperapi.com/getting-started/quick-start/send-your-first-request.md"
+  },
+  "sources": [
+    {
+      "url": "https://www.scraperapi.com/pricing/",
+      "title": "ScraperAPI pricing"
+    },
+    {
+      "url": "https://docs.scraperapi.com/resources/faq/plans-and-billing",
+      "title": "ScraperAPI docs"
+    },
+    {
+      "url": "https://docs.scraperapi.com/ai-parser/pricing-and-limits",
+      "title": "ScraperAPI pricing"
+    }
+  ],
+  "category": "search-scrape",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,90 @@
+---
+// Share buttons: post on X (prefilled text, via @stillfreedev), copy the link, and the device's own
+// share menu where the browser has one (phones: WhatsApp, LinkedIn, Telegram…). Plain links and
+// one small script: no X widget, nothing loaded from other sites, nothing tracked.
+// `live`: share the current address (with its query string) instead of `path`, e.g. a comparison.
+interface Props { path?: string; text: string; live?: boolean; compact?: boolean; class?: string }
+const { path = Astro.url.pathname, text, live = false, compact = false, class: cls = '' } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const intent = `https://x.com/intent/tweet?${new URLSearchParams({ text, url, via: 'stillfreedev' })}`;
+const btn = 'tap inline-flex items-center gap-2 rounded-full border border-line bg-sheet px-3.5 py-1.5 text-sm font-medium hover:border-ink focus-visible:border-ink';
+---
+<details data-share-disclosure open={!compact} class={cls}>
+  <summary class={btn} style={!compact ? 'display:none' : undefined}>Share</summary>
+  <div class:list={['flex flex-wrap items-center gap-2', compact && 'mt-2']} data-share data-url={url} data-text={text} data-live={live ? '' : undefined}>
+  <a href={intent} target="_blank" rel="noopener" class={btn} data-share-x>
+    <svg viewBox="0 0 24 24" class="size-3.5" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+    Post on X
+  </a>
+  <button type="button" class={btn} data-share-copy>
+    <svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+    <span data-share-copy-label>Copy link</span>
+  </button>
+  <button type="button" class={btn} data-share-native hidden>
+    <svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true"><path d="M8 10V2.5M5 5.2L8 2.2l3 3M3.5 8.5v4.5h9V8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    More
+  </button>
+  <span class="sr-only" aria-live="polite" data-share-status></span>
+  </div>
+</details>
+
+<script>
+  // One delegated handler for every share row on the page.
+  const rowOf = (el: Element) => el.closest<HTMLElement>('[data-share]')!;
+  const urlOf = (row: HTMLElement) => ('live' in row.dataset ? location.href : row.dataset.url!);
+
+  // Clipboard API first; the older select-and-copy for browsers or frames that block it.
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function init() {
+    if (typeof navigator.share === 'function') document.querySelectorAll<HTMLElement>('[data-share-native]').forEach((b) => (b.hidden = false));
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+
+  document.addEventListener('click', async (ev) => {
+    const t = ev.target as Element;
+    const x = t.closest<HTMLAnchorElement>('[data-share-x]');
+    if (x) {
+      const row = rowOf(x);
+      // The address may have changed since the page loaded.
+      const u = new URL(x.href);
+      u.searchParams.set('url', urlOf(row));
+      u.searchParams.set('text', row.dataset.text!);
+      x.href = u.href;
+      return;
+    }
+    const copy = t.closest<HTMLButtonElement>('[data-share-copy]');
+    if (copy) {
+      const row = rowOf(copy);
+      const label = copy.querySelector('[data-share-copy-label]')!;
+      label.textContent = (await copyText(urlOf(row))) ? 'Copied' : 'Copy failed';
+      row.querySelector('[data-share-status]')!.textContent = label.textContent === 'Copied' ? 'Link copied' : 'Could not copy the link';
+      setTimeout(() => (label.textContent = 'Copy link'), 1800);
+      return;
+    }
+    const native = t.closest<HTMLButtonElement>('[data-share-native]');
+    if (native) {
+      const row = rowOf(native);
+      try {
+        await navigator.share({ title: document.title, text: row.dataset.text, url: urlOf(row) });
+      } catch {
+        // Closed the share menu: nothing to do.
+      }
+    }
+  });
+</script>

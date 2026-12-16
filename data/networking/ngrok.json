@@ -1,0 +1,107 @@
+{
+  "id": "ngrok",
+  "name": "ngrok",
+  "category": "networking",
+  "url": "https://ngrok.com/pricing",
+  "summary": "Free plan comes with $5 of one-time included usage, up to 3 online endpoints, 1 GB data transfer and 20k HTTP/S requests; no usage beyond the credit.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Included usage (Free)",
+      "value": "$5 one-time",
+      "quote": "$5 of one-time included usage",
+      "n": { "amount": 5, "unit": "credits_usd", "per": "once" },
+      "source": "https://ngrok.com/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Online endpoints (Free)",
+      "value": "Up to 3",
+      "quote": "Up to 3 online endpoints",
+      "source": "https://ngrok.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Data transfer (Free)",
+      "value": "Up to 1 GB",
+      "quote": "Up to 1GB data transfer",
+      "source": "https://ngrok.com/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "HTTP/S requests (Free)",
+      "value": "Up to 20k",
+      "quote": "Up to 20k HTTP/S requests",
+      "source": "https://ngrok.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Team members (Free)",
+      "value": "1",
+      "quote": "1 team member",
+      "source": "https://ngrok.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Beyond the credit (Free)",
+      "value": "No additional usage beyond the credit",
+      "quote": "No additional usage beyond credit",
+      "source": "https://ngrok.com/pricing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Free trial credit terms",
+      "value": "Lasts a year, spendable only on the Free plan, not on data transfer out",
+      "quote": "It lasts for a year after being granted. It can only be spent while you’re on the Free plan. It cannot be used on data transfer out.",
+      "source": "https://ngrok.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Interstitial page (Free)",
+      "value": "Shown on HTTP/S endpoints",
+      "quote": "Interstitial page on HTTP/S endpoints",
+      "source": "https://ngrok.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "TCP endpoints (Free)",
+      "value": "Randomly assigned TCP addresses need credit card verification",
+      "quote": "Randomly assigned TCP addresses are supported with credit card verification",
+      "source": "https://ngrok.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Hobbyist plan",
+      "value": "$10 monthly",
+      "quote": "$10 monthly Get Hobbyist",
+      "source": "https://ngrok.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://ngrok.com/pricing",
+      "title": "ngrok pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

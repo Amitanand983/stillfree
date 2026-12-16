@@ -1,0 +1,53 @@
+{
+  "id": "html5up",
+  "name": "HTML5 UP",
+  "url": "https://html5up.net/",
+  "summary": "Responsive HTML site templates, free for personal and commercial use under CC BY 3.0 (credit HTML5 UP).",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "CC BY 3.0",
+      "quote": "licensed under the Creative Commons Attribution 3.0 License",
+      "source": "https://html5up.net/license",
+      "highlight": 1
+    },
+    {
+      "what": "Commercial use",
+      "value": "Allowed, with credit",
+      "quote": "Use them for commercial stuff",
+      "source": "https://html5up.net/license",
+      "highlight": 2
+    },
+    {
+      "what": "Credit (HTML5 UP)",
+      "value": "Required: credit HTML5 UP for the design",
+      "quote": "In exchange, just give HTML5 UP credit for the design and tell your friends about it :)",
+      "source": "https://html5up.net/license",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://html5up.net/license",
+      "title": "HTML5 UP licence"
+    }
+  ],
+  "category": "templates",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "new-relic-students",
+  "name": "New Relic for students",
+  "url": "https://newrelic.com",
+  "summary": "New Relic free while you're a student (stated as a $300 a month value), through the GitHub Student Developer Pack.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Offer",
+      "value": "Free while a student",
+      "quote": "Free New Relic while you are a student. ($300/month value)",
+      "source": "https://education.github.com/pack",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Enrolled students, 13+, verified by GitHub Education",
+      "quote": "Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool.",
+      "source": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "highlight": 3
+    },
+    {
+      "what": "Who qualifies (New Relic page)",
+      "value": "Accredited college, university or technical school students, and select bootcamp students",
+      "quote": "Available to accredited college, university, or technical school students and select technical bootcamp students",
+      "source": "https://newrelic.com/students",
+      "kind": "eligibility",
+      "highlight": 2
+    },
+    {
+      "what": "Platzi route",
+      "value": "Needs a Platzi monthly subscription",
+      "quote": "Monthly subscription required to access courses",
+      "source": "https://newrelic.com/students",
+      "kind": "watch"
+    },
+    {
+      "what": "Setup time",
+      "value": "Benefits added 5 to 10 business days after the form",
+      "quote": "Student benefits will be added to your account in 5–10 business days",
+      "source": "https://newrelic.com/students",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://education.github.com/pack",
+      "title": "GitHub Student Developer Pack"
+    },
+    {
+      "url": "https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student",
+      "title": "Apply to GitHub Education as a student"
+    },
+    {
+      "url": "https://newrelic.com/students",
+      "title": "New Relic for students docs"
+    },
+    {
+      "url": "https://newrelic.com",
+      "title": "New Relic for students sign-up terms"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required.",
+      "source": "https://newrelic.com"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

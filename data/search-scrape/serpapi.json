@@ -1,0 +1,93 @@
+{
+  "id": "serpapi",
+  "name": "SerpApi",
+  "url": "https://serpapi.com/",
+  "summary": "Search engine results API (Google and others). Free plan with 250 searches a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Searches (Free)",
+      "value": "250 a month",
+      "quote": "250 searches per month",
+      "source": "https://serpapi.com/pricing",
+      "n": {
+        "amount": 250,
+        "unit": "searches",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Hourly throughput (Free)",
+      "value": "50 an hour (the page calls it throughput per hour)",
+      "quote": "250 searches per month 50 throughput per hour",
+      "source": "https://serpapi.com/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Only successful searches count",
+      "value": "Cached, errored and failed searches do not use your quota",
+      "quote": "Only successful searches are counted toward your monthly searches. Cached, errored, and failed searches are not.",
+      "source": "https://serpapi.com/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Starter plan",
+      "value": "$25 a month (1,000 searches a month, 200 per hour)",
+      "quote": "Starter $ 25 / month Get started 1,000 searches per month",
+      "source": "https://serpapi.com/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 25,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Developer plan",
+      "value": "$75 a month (5,000 searches a month, 1,000 per hour)",
+      "quote": "Developer $ 75 / month Get started 5,000 searches per month",
+      "source": "https://serpapi.com/pricing",
+      "kind": "paid"
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://serpapi.com/users/sign_up",
+    "docs_url": "https://serpapi.com/search-api",
+    "key_env": "SERPAPI_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "curl \"https://serpapi.com/search?engine=google&q=free+llm+api&api_key=$SERPAPI_API_KEY\"",
+    "base_url_quote": "https://serpapi.com/search",
+    "base_url_source": "https://serpapi.com/search-api"
+  },
+  "next_plan": "Starter plan",
+  "sources": [
+    {
+      "url": "https://serpapi.com/pricing",
+      "title": "SerpApi pricing"
+    }
+  ],
+  "category": "search-scrape",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

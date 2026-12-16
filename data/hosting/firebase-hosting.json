@@ -1,0 +1,129 @@
+{
+  "id": "firebase-hosting",
+  "name": "Firebase Hosting",
+  "url": "https://firebase.google.com/products/hosting",
+  "summary": "Static and dynamic hosting on the no-cost Spark plan: 10 GB storage and 360 MB of data transfer a day, no payment method.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Storage (Spark)",
+      "value": "10 GB",
+      "quote": "No-cost up to 10 GB",
+      "source": "https://firebase.google.com/pricing",
+      "n": {
+        "amount": 10,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Data transfer (Spark)",
+      "value": "360 MB a day",
+      "quote": "No-cost up to 360 MB/day",
+      "source": "https://firebase.google.com/pricing",
+      "n": {
+        "amount": 0.36,
+        "unit": "gb_transfer",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Largest single file",
+      "value": "2 GB",
+      "quote": "Hosting has a maximum size limit of 2 GB for individual files.",
+      "source": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Quota scope",
+      "value": "The quota is shared across the whole project, not per site or channel",
+      "quote": "Your Hosting quota is project-level, not site-level or channel-level.",
+      "source": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Storage full on Spark",
+      "value": "You can't deploy new content until you delete older releases or upgrade to Blaze",
+      "quote": "you reach the 10 GB limit of no-cost Hosting storage, you won't be able to deploy new content to your sites.",
+      "source": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Data transfer limit hit on Spark",
+      "value": "After a short grace period your sites are disabled until the start of next month, or until you upgrade to Blaze",
+      "quote": "we offer a short grace period but then your sites will be disabled.",
+      "source": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Blaze: extra storage",
+      "value": "$0.026 per extra GB",
+      "quote": "you'll be billed $0.026 for each additional GB of Hosting storage.",
+      "source": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Blaze: extra data transfer",
+      "value": "$0.15 per extra GB",
+      "quote": "you'll be billed $0.15 for each additional GB of data transferred that month.",
+      "source": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "kind": "paid",
+      "price": {
+        "currency": "USD",
+        "amount": 0.15,
+        "per": 1,
+        "unit": "gb"
+      }
+    },
+    {
+      "what": "Included with Hosting",
+      "value": "Custom domain, global CDN and SSL certificate included",
+      "quote": "Custom domain, global CDN, and SSL certificate included.",
+      "source": "https://firebase.google.com/products/hosting",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No payment method needed",
+      "source": "https://firebase.google.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "worth": [
+    {
+      "free": "Data transfer (Spark)",
+      "price": "Blaze: extra data transfer"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://firebase.google.com/pricing",
+      "title": "Firebase pricing"
+    },
+    {
+      "url": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+      "title": "Firebase Hosting pricing"
+    },
+    {
+      "url": "https://firebase.google.com/products/hosting",
+      "title": "Firebase Hosting docs"
+    }
+  ],
+  "category": "hosting",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

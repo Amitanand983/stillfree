@@ -1,0 +1,186 @@
+name: Daily check
+
+# Every day: re-check every quote against its source page.
+# - Entries whose quotes are all still there get last_verified = today, in one pull request
+#   (branch auto/verified-dates). This job merges that pull request itself, the only change that lands
+#   without Amit, and only if the commit moves nothing but last_verified dates (scripts/dates-only.ts),
+#   main hasn't moved since the check began, and every check CI runs passes here. (GitHub doesn't start
+#   CI for pull requests opened with the job's own token, so waiting for CI would never end.)
+#   Otherwise the pull request stays open and the issue links to it.
+# - Anything that needs a person (missing quotes, fetch errors, billboard offers behind sign-in) goes
+#   into one open issue; a new comment is added only when the news changes.
+# Mondays also test the LLM APIs and their model names (the old weekly re-check).
+
+on:
+  schedule:
+    - cron: "30 5 * * *" # 05:30 UTC, 11:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: daily-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Re-check all quotes
+        # Exit code 1 just means some quotes are missing; the report decides what happens next.
+        env:
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
+        run: |
+          node scripts/check-quotes.ts --json report.json || test -s report.json
+      - name: Upload pending changes for review
+        id: pending
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pending-changes
+          path: |
+            report.json
+            data/changes/pending/*.json
+
+      - name: Test the LLM APIs and check model names (Mondays)
+        id: probe
+        # Free keys are repo secrets; providers without one only get the public model-list check.
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ "$(date -u +%u)" != "1" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "Not Monday: skipping the API tests."
+            exit 0
+          fi
+          npm run probe | tee probe.txt || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: hashFiles('probes/llm-apis.json') != ''
+        with:
+          name: probe-results
+          path: probes/llm-apis.json
+
+      - name: Pull request with today's verified dates
+        id: dates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git checkout -- probes 2>/dev/null || true
+          node scripts/bump-verified.ts report.json | tee bumped.txt
+          if git diff --quiet -- data; then
+            echo "No dates to move."
+            exit 0
+          fi
+          npm run validate
+          branch=auto/verified-dates
+          day=$(jq -r '.checkedAt[0:10]' report.json) # the day bump-verified.ts wrote, even past midnight
+          git config user.name "stillfree-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add -u -- data ':(exclude)data/changes/pending/**'
+          git commit -q -m "Daily check $day: $(cat bumped.txt)"
+          git push -f origin "$branch"
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          open=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          body="Every quote in these entries was found on its source page on $day, so their last_verified date moves to today. Entries with a missing quote keep their date and are in the open daily check issue. The daily job merges this by itself once its checks pass; if it is still open, something stopped it (see the run), and merging by hand deploys the new dates."
+          if [ -n "$open" ]; then
+            gh pr edit "$open" --title "Daily check $day: $(cat bumped.txt)" --body "$body"
+            echo "pr=$open" >> "$GITHUB_OUTPUT"
+          elif url=$(gh pr create --base main --head "$branch" --title "Daily check $day: $(cat bumped.txt)" --body "$body"); then
+            echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
+          else
+            # Repo setting "Allow GitHub Actions to create pull requests" is off: leave a link instead.
+            echo "pr_link=https://github.com/${{ github.repository }}/compare/main...$branch?expand=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the dates pull request
+        # The same checks as ci.yml, plus the date-only gate. No token here: this step runs the build.
+        id: checks
+        if: steps.dates.outputs.pr != ''
+        continue-on-error: true
+        env:
+          DAY: ${{ steps.dates.outputs.day }}
+          SHA: ${{ steps.dates.outputs.sha }}
+        run: |
+          git fetch -q origin main
+          node scripts/dates-only.ts origin/main "$SHA" "$DAY"
+          npm run validate
+          npm test
+          node scripts/check-embeddings.ts
+          npm run build
+          npm test --prefix mcp
+
+      - name: Merge the dates pull request
+        id: land
+        if: steps.checks.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.dates.outputs.pr }}
+          DAY: ${{ steps.dates.outputs.day }}
+          SHA: ${{ steps.dates.outputs.sha }}
+        run: |
+          # Again, because main may have moved during the build. --match-head-commit: only the commit we checked.
+          git fetch -q origin main
+          node scripts/dates-only.ts origin/main "$SHA" "$DAY"
+          gh pr merge "$PR" --squash --match-head-commit "$SHA"
+
+      - name: Open or update issue
+        env:
+          DATES_PR: ${{ steps.dates.outputs.pr }}
+          LANDED: ${{ steps.land.outcome }}
+          GH_TOKEN: ${{ github.token }}
+          PR_LINK: ${{ steps.dates.outputs.pr_link }}
+          PENDING_ARTIFACT_URL: ${{ steps.pending.outputs.artifact-url }}
+        run: |
+          node scripts/recheck-report.ts report.json > body.md
+          if grep -q STALE probe.txt 2>/dev/null; then
+            printf '\n## Model names need review\n\nThe API probe found stale model names:\n\n```\n' >> body.md
+            awk '/STALE/ && n < 4000 { line=substr($0,1,400); print line; n+=length(line)+1 }' probe.txt >> body.md
+            printf '\n```\nSee the probe-results artifact.\n' >> body.md
+          fi
+          if [ -n "$PR_LINK" ]; then
+            printf '\nToday'"'"'s verified dates are on branch `auto/verified-dates`: [open the pull request](%s).\n' "$PR_LINK" >> body.md
+          fi
+          if [ -n "$DATES_PR" ] && [ "$LANDED" != "success" ]; then
+            printf '\nThe verified dates did not land on their own: the checks failed or main moved during the run. [Open the pull request](https://github.com/${{ github.repository }}/pull/%s).\n' "$DATES_PR" >> body.md
+          fi
+          if [ ! -s body.md ]; then
+            echo "Nothing needs attention."
+            exit 0
+          fi
+          prefix="Daily check:"
+          existing=$(gh issue list --state open --label outdated --search "\"$prefix\" in:title" --json number,title --jq "[.[] | select(.title | startswith(\"$prefix\"))][0].number // empty")
+          # Ignore only the dated run header. Include probe findings and the PR link
+          # so unchanged browser-only news doesn't repeat when a PR link is present.
+          hash=$(awk 'NR == 1 && /^Daily check on / { next } { gsub(/actions\/runs\/[0-9]+\/artifacts\/[0-9]+/, "review-artifact"); print }' body.md | sha256sum | cut -d ' ' -f 1)
+          marker="<!-- daily-news:$hash -->"
+          printf '\n%s\n' "$marker" >> body.md
+          if [ -n "$existing" ]; then
+            last=$(gh issue view "$existing" --json body,comments --jq '[.body] + [.comments[].body] | last')
+            if printf '%s' "$last" | grep -Fq -- "$marker"; then
+              echo "Same news as last time: not commenting."
+              exit 0
+            fi
+            gh issue comment "$existing" --body-file body.md
+          else
+            gh label create outdated --description "A source page no longer matches an entry" --color d93f0b 2>/dev/null || true
+            gh issue create --title "$prefix things to check" --label outdated --body-file body.md
+          fi

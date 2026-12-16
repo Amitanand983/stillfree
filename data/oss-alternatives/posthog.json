@@ -1,0 +1,79 @@
+{
+  "id": "posthog",
+  "name": "PostHog",
+  "url": "https://github.com/PostHog/posthog",
+  "summary": "Product analytics, session replay and feature flags. Self-host the hobby deploy, or use the cloud with a monthly free tier and no card.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Cloud free tier",
+      "value": "1M events, 5k recordings, 1M flag requests a month",
+      "quote": "Your first 1 million events, 5k recordings, 1M flag requests",
+      "source": "https://raw.githubusercontent.com/PostHog/posthog/master/README.md"
+    },
+    {
+      "what": "Self-hosted hobby deploy",
+      "value": "About 100k events a month",
+      "quote": "Open source deployments should scale to approximately 100k events per month",
+      "source": "https://raw.githubusercontent.com/PostHog/posthog/master/README.md"
+    },
+    {
+      "what": "Cloud free tier (more)",
+      "value": "Also 100k exceptions, 10GB of logs and 1500 survey responses a month",
+      "quote": "100k exceptions, 10GB of logs, and 1500 survey responses are free every month",
+      "source": "https://github.com/PostHog/posthog",
+      "kind": "limit"
+    },
+    {
+      "what": "After the free tier",
+      "value": "Pay based on usage",
+      "quote": "after which you pay based on usage",
+      "source": "https://raw.githubusercontent.com/PostHog/posthog/master/README.md",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Self-hosted support",
+      "value": "No customer support or guarantees for self-hosted installs",
+      "quote": "provide customer support or offer guarantees for open source deployments.",
+      "source": "https://raw.githubusercontent.com/PostHog/posthog/master/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Licence exception",
+      "value": "MIT expat, except the ee directory",
+      "quote": "This repo is available under the MIT expat license, except for the ee directory",
+      "source": "https://github.com/PostHog/posthog",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No card is required",
+      "source": "https://raw.githubusercontent.com/PostHog/posthog/master/README.md"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/PostHog/posthog/master/README.md",
+      "title": "PostHog README"
+    },
+    {
+      "url": "https://github.com/PostHog/posthog",
+      "title": "PostHog docs"
+    }
+  ],
+  "category": "oss-alternatives",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,220 @@
+{
+  "id": "google-cloud-speech",
+  "name": "Google Cloud Speech",
+  "url": "https://cloud.google.com/speech-to-text",
+  "summary": "Monthly free usage for Speech-to-Text (60 minutes) and Text-to-Speech (up to 4 million characters, by voice type). Billing must be enabled.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Speech-to-Text (V1, standard models)",
+      "value": "60 minutes a month",
+      "quote": "0 minute to 60 minute",
+      "source": "https://cloud.google.com/speech-to-text/pricing",
+      "n": {
+        "amount": 1,
+        "unit": "audio_hours",
+        "per": "month"
+      },
+      "highlight": 1,
+      "quote_context": "Speech-to-Text V1 price table, first tier of minutes each month. Columns: Category, Model, Price (USD)"
+    },
+    {
+      "what": "Text-to-Speech, Standard and WaveNet voices",
+      "value": "4 million characters a month",
+      "quote": "0 to 4 million characters",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "n": {
+        "amount": 4000000,
+        "unit": "characters",
+        "per": "month"
+      },
+      "highlight": 2,
+      "quote_context": "Text-to-Speech pricing table. Columns: Model, Free usage limit, Price after free usage limit is reached"
+    },
+    {
+      "what": "Text-to-Speech, Chirp 3: HD voices",
+      "value": "1 million characters a month",
+      "quote": "0 to 1 million characters",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "n": {
+        "amount": 1000000,
+        "unit": "characters",
+        "per": "month",
+        "scope": "chirp-hd"
+      },
+      "quote_context": "Text-to-Speech pricing table. Columns: Model, Free usage limit, Price after free usage limit is reached"
+    },
+    {
+      "what": "Billing",
+      "value": "Must be enabled, even for free usage",
+      "quote": "You must enable billing to use Text-to-Speech",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "New customer credits",
+      "value": "Up to $300 in free credits",
+      "quote": "New customers also get up to $300 in free credits to try Speech-to-Text and other Google Cloud products.",
+      "source": "https://cloud.google.com/speech-to-text",
+      "kind": "eligibility",
+      "n": {
+        "amount": 300,
+        "unit": "credits_usd",
+        "per": "once"
+      }
+    },
+    {
+      "what": "Text-to-Speech, Neural2 voices",
+      "value": "1 million characters a month",
+      "quote": "Neural2 voices (sku:FEBD-04B6-769B) 0 to 1 million characters",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1000000,
+        "unit": "characters",
+        "per": "month",
+        "scope": "neural2"
+      },
+      "quote_context": "Text-to-Speech pricing table. Columns: Model, Free usage limit, Price after free usage limit is reached"
+    },
+    {
+      "what": "Text-to-Speech, Studio voices",
+      "value": "1 million characters a month",
+      "quote": "Studio voices (sku:84AB-48C0-F9C3) 0 to 1 million characters",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 1000000,
+        "unit": "characters",
+        "per": "month",
+        "scope": "studio"
+      },
+      "quote_context": "Text-to-Speech pricing table. Columns: Model, Free usage limit, Price after free usage limit is reached"
+    },
+    {
+      "what": "Gemini-TTS",
+      "value": "No free usage",
+      "quote": "Gemini 3.1 Flash TTS (Preview) Not available Input tokens: $1.00 per 1 million text tokens",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Speech-to-Text V2 API",
+      "value": "No free minutes; billed from the first minute",
+      "quote": "0 minute to 500,000 minute $0.016 / 1 minute, per 1 month / account",
+      "source": "https://cloud.google.com/speech-to-text/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Text-to-Speech over the free limit",
+      "value": "Billed automatically",
+      "quote": "will be automatically charged if your usage exceeds the number of free characters allowed per month",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Speech-to-Text V1 standard, with data logging",
+      "value": "$0.016 a minute after the first 60 minutes",
+      "quote": "Speech Recognition (with data logging) sku:67F5-A183-E319 Standard¹ 0 minute to 60 minute $0.00 (Free) / 1 minute, per 1 month / account 60 minute and above $0.016 / 1 minute",
+      "source": "https://cloud.google.com/speech-to-text/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 0.016,
+        "currency": "USD",
+        "per": 1,
+        "unit": "minutes"
+      }
+    },
+    {
+      "what": "Text-to-Speech Standard voices after free tier",
+      "value": "US$4 per 1 million characters",
+      "quote": "Standard voices (sku:9D01-5995-B545) 0 to 4 million characters US$0.000004 per character (US$4 per 1 million characters)",
+      "source": "https://cloud.google.com/text-to-speech/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 4,
+        "currency": "USD",
+        "per": 1000000,
+        "unit": "characters"
+      }
+    },
+    {
+      "what": "Synchronous recognition requests",
+      "value": "201 per 60 seconds per region (50 in europe-west4)",
+      "quote": "Synchronous recognition requests per 60 seconds (per region) 201 (50 in europe-west4 )",
+      "source": "https://docs.cloud.google.com/speech-to-text/docs/quotas",
+      "kind": "limit",
+      "n": {
+        "amount": 201,
+        "unit": "requests",
+        "per": "minute"
+      }
+    },
+    {
+      "what": "Synchronous request size",
+      "value": "10 MB or 1 minute of audio",
+      "quote": "Audio sent to a synchronous request is limited to 10 MB or 1 minute of audio duration (whichever is reached first).",
+      "source": "https://docs.cloud.google.com/speech-to-text/docs/quotas",
+      "kind": "limit"
+    },
+    {
+      "what": "Streaming session length",
+      "value": "5 minutes per stream",
+      "quote": "A stream can remain open for up to 5 minutes",
+      "source": "https://docs.cloud.google.com/speech-to-text/docs/quotas",
+      "kind": "limit"
+    }
+  ],
+  "worth": [
+    {
+      "free": "Speech-to-Text (V1, standard models)",
+      "price": "Speech-to-Text V1 standard, with data logging"
+    },
+    {
+      "free": "Text-to-Speech, Standard and WaveNet voices",
+      "price": "Text-to-Speech Standard voices after free tier"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/speech-to-text/pricing",
+      "title": "Speech-to-Text pricing"
+    },
+    {
+      "url": "https://cloud.google.com/text-to-speech/pricing",
+      "title": "Text-to-Speech pricing"
+    },
+    {
+      "url": "https://cloud.google.com/speech-to-text",
+      "title": "Google Cloud Speech docs"
+    },
+    {
+      "url": "https://docs.cloud.google.com/speech-to-text/docs/quotas",
+      "title": "Google Cloud Speech docs"
+    },
+    {
+      "url": "https://cloud.google.com/free/docs/free-cloud-features",
+      "title": "Google Cloud Speech sign-up terms"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "During the sign up, you must provide a credit card or other payment method that is valid for the period of the Free Trial.",
+      "source": "https://cloud.google.com/free/docs/free-cloud-features"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

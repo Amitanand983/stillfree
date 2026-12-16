@@ -1,0 +1,723 @@
+[
+ [
+  "postgres",
+  "postgresql",
+  "pg"
+ ],
+ [
+  "database",
+  "databases",
+  "db",
+  "rdbms"
+ ],
+ [
+  "sql",
+  "relational",
+  "rdbms"
+ ],
+ [
+  "nosql",
+  "document database",
+  "mongodb",
+  "document db"
+ ],
+ [
+  "kv",
+  "key value",
+  "key-value",
+  "redis",
+  "cache",
+  "caching"
+ ],
+ [
+  "vector db",
+  "vector database",
+  "vector search",
+  "embeddings store",
+  "pgvector",
+  "similarity search"
+ ],
+ [
+  "embeddings",
+  "embedding",
+  "vectors",
+  "semantic search"
+ ],
+ [
+  "auth",
+  "authentication",
+  "login",
+  "sign-in",
+  "sign in",
+  "signin",
+  "sso",
+  "oauth",
+  "identity"
+ ],
+ [
+  "saml",
+  "single sign-on",
+  "oidc"
+ ],
+ [
+  "llm",
+  "large language model",
+  "language model",
+  "ai api",
+  "chatbot",
+  "chat completion",
+  "chat completions",
+  "gpt"
+ ],
+ [
+  "chat bot",
+  "assistant",
+  "conversational ai"
+ ],
+ [
+  "inference",
+  "serverless inference",
+  "model serving",
+  "hosted models"
+ ],
+ [
+  "open model",
+  "open models",
+  "open weights",
+  "open-weight",
+  "open weight",
+  "open-source model"
+ ],
+ [
+  "fine-tuning",
+  "finetuning",
+  "fine tune",
+  "training",
+  "lora"
+ ],
+ [
+  "rpm",
+  "requests per minute",
+  "req/min",
+  "rate limit",
+  "rate limits",
+  "rate-limit"
+ ],
+ [
+  "rpd",
+  "requests per day",
+  "req/day",
+  "daily limit"
+ ],
+ [
+  "tpm",
+  "tokens per minute",
+  "token limit",
+  "tokens per day",
+  "tpd"
+ ],
+ [
+  "context window",
+  "context length",
+  "max tokens"
+ ],
+ [
+  "credits",
+  "free credits",
+  "trial credits",
+  "startup credits",
+  "credit"
+ ],
+ [
+  "startup",
+  "startups",
+  "startup program",
+  "founders",
+  "accelerator"
+ ],
+ [
+  "student",
+  "students",
+  "education",
+  "edu",
+  "student pack",
+  "github student",
+  "academic"
+ ],
+ [
+  "hosting",
+  "host",
+  "hosted",
+  "web hosting",
+  "app hosting",
+  "deploy",
+  "deployment",
+  "deploying"
+ ],
+ [
+  "paas",
+  "heroku alternative",
+  "platform as a service",
+  "heroku"
+ ],
+ [
+  "serverless",
+  "functions",
+  "lambda",
+  "faas",
+  "cloud functions",
+  "workers"
+ ],
+ [
+  "edge",
+  "edge functions",
+  "cdn",
+  "edge network",
+  "edge computing"
+ ],
+ [
+  "static site",
+  "static hosting",
+  "jamstack",
+  "static sites"
+ ],
+ [
+  "container",
+  "containers",
+  "docker",
+  "docker image"
+ ],
+ [
+  "k8s",
+  "kubernetes"
+ ],
+ [
+  "vps",
+  "virtual machine",
+  "vm",
+  "virtual server"
+ ],
+ [
+  "js",
+  "javascript",
+  "node",
+  "nodejs",
+  "node.js"
+ ],
+ [
+  "ts",
+  "typescript"
+ ],
+ [
+  "py",
+  "python"
+ ],
+ [
+  "gh",
+  "github",
+  "git"
+ ],
+ [
+  "ci",
+  "cd",
+  "ci/cd",
+  "cicd",
+  "continuous integration",
+  "continuous deployment",
+  "pipeline",
+  "pipelines",
+  "build minutes",
+  "workflow",
+  "workflows"
+ ],
+ [
+  "github actions",
+  "runners",
+  "runner"
+ ],
+ [
+  "oss",
+  "open source",
+  "open-source",
+  "opensource",
+  "foss",
+  "self-hosted",
+  "self-host",
+  "selfhosted",
+  "self hosted"
+ ],
+ [
+  "saas",
+  "software as a service"
+ ],
+ [
+  "mau",
+  "monthly active users",
+  "monthly active user",
+  "users per month"
+ ],
+ [
+  "sdk",
+  "client library"
+ ],
+ [
+  "webhook",
+  "webhooks",
+  "callbacks"
+ ],
+ [
+  "email",
+  "emails",
+  "e-mail",
+  "mail"
+ ],
+ [
+  "smtp",
+  "email api",
+  "transactional",
+  "transactional email",
+  "email sending",
+  "email delivery",
+  "send email",
+  "sending"
+ ],
+ [
+  "newsletter",
+  "newsletters",
+  "marketing email",
+  "mailing list",
+  "bulk email"
+ ],
+ [
+  "sms",
+  "text message",
+  "text messaging",
+  "messaging",
+  "push notification",
+  "notifications",
+  "push"
+ ],
+ [
+  "tts",
+  "text to speech",
+  "text-to-speech",
+  "speech synthesis",
+  "voice generation",
+  "voice synthesis"
+ ],
+ [
+  "stt",
+  "speech to text",
+  "speech-to-text",
+  "asr",
+  "transcription",
+  "transcribe",
+  "speech recognition",
+  "whisper"
+ ],
+ [
+  "audio",
+  "speech",
+  "music"
+ ],
+ [
+  "gpu",
+  "gpus",
+  "graphics card",
+  "cuda",
+  "a100",
+  "h100",
+  "t4"
+ ],
+ [
+  "notebook",
+  "notebooks",
+  "colab",
+  "jupyter",
+  "kaggle",
+  "google colab"
+ ],
+ [
+  "gpu cloud",
+  "cloud gpu",
+  "gpu hours",
+  "gpu compute"
+ ],
+ [
+  "search api",
+  "web search",
+  "serp",
+  "search engine",
+  "serp api",
+  "google search"
+ ],
+ [
+  "scrape",
+  "scraper",
+  "scraping",
+  "crawler",
+  "crawl",
+  "crawling",
+  "web scraping",
+  "spider"
+ ],
+ [
+  "search",
+  "full-text search",
+  "full text search",
+  "site search",
+  "elasticsearch",
+  "algolia"
+ ],
+ [
+  "proxy",
+  "proxies",
+  "rotating proxy",
+  "residential proxy"
+ ],
+ [
+  "monitoring",
+  "observability",
+  "apm",
+  "metrics",
+  "telemetry",
+  "tracing",
+  "traces"
+ ],
+ [
+  "logs",
+  "logging",
+  "log management",
+  "log aggregation"
+ ],
+ [
+  "uptime",
+  "uptime monitoring",
+  "status page",
+  "health check",
+  "ping",
+  "availability"
+ ],
+ [
+  "error tracking",
+  "errors",
+  "crash reporting",
+  "exception tracking",
+  "exceptions",
+  "sentry",
+  "bug tracking"
+ ],
+ [
+  "analytics",
+  "web analytics",
+  "product analytics",
+  "page views",
+  "pageviews"
+ ],
+ [
+  "alerting",
+  "alerts",
+  "alert",
+  "on-call",
+  "incident",
+  "pagerduty"
+ ],
+ [
+  "template",
+  "templates",
+  "boilerplate",
+  "starter",
+  "starter kit",
+  "starters",
+  "scaffold",
+  "theme",
+  "themes"
+ ],
+ [
+  "ui",
+  "components",
+  "component library",
+  "design system",
+  "css",
+  "tailwind"
+ ],
+ [
+  "image",
+  "images",
+  "image generation",
+  "text to image",
+  "text-to-image",
+  "image gen",
+  "diffusion",
+  "stable diffusion"
+ ],
+ [
+  "video",
+  "video generation",
+  "text to video",
+  "text-to-video",
+  "animation"
+ ],
+ [
+  "translation",
+  "translate",
+  "nlp",
+  "multilingual"
+ ],
+ [
+  "coding",
+  "code completion",
+  "copilot",
+  "code assistant",
+  "autocomplete"
+ ],
+ [
+  "agent",
+  "agents",
+  "agentic",
+  "ai agents",
+  "tool use",
+  "function calling"
+ ],
+ [
+  "rag",
+  "retrieval",
+  "retrieval augmented generation",
+  "knowledge base"
+ ],
+ [
+  "storage",
+  "object storage",
+  "s3",
+  "blob",
+  "bucket",
+  "file storage",
+  "files"
+ ],
+ [
+  "bandwidth",
+  "egress",
+  "transfer",
+  "data transfer",
+  "traffic"
+ ],
+ [
+  "requests",
+  "invocations",
+  "calls",
+  "api calls",
+  "requests per month"
+ ],
+ [
+  "weather",
+  "forecast",
+  "climate",
+  "meteorology"
+ ],
+ [
+  "geocoding",
+  "geolocation",
+  "geocode",
+  "location",
+  "ip geolocation",
+  "reverse geocoding",
+  "geo"
+ ],
+ [
+  "maps",
+  "map",
+  "mapping",
+  "openstreetmap",
+  "osm",
+  "tiles",
+  "routing",
+  "directions"
+ ],
+ [
+  "crypto",
+  "cryptocurrency",
+  "bitcoin",
+  "blockchain",
+  "ethereum",
+  "web3",
+  "coin",
+  "coins"
+ ],
+ [
+  "payments",
+  "payment",
+  "stripe",
+  "billing",
+  "checkout",
+  "invoicing"
+ ],
+ [
+  "finance",
+  "stocks",
+  "stock market",
+  "financial",
+  "forex",
+  "exchange rates",
+  "currency"
+ ],
+ [
+  "news",
+  "headlines",
+  "rss"
+ ],
+ [
+  "public api",
+  "public apis",
+  "open api",
+  "open data",
+  "free api",
+  "free apis",
+  "no auth",
+  "no api key",
+  "no key"
+ ],
+ [
+  "cms",
+  "headless cms",
+  "content management",
+  "blog"
+ ],
+ [
+  "realtime",
+  "real-time",
+  "websocket",
+  "websockets",
+  "pubsub",
+  "pub/sub",
+  "streaming"
+ ],
+ [
+  "queue",
+  "queues",
+  "message queue",
+  "job queue",
+  "background jobs",
+  "cron",
+  "scheduler",
+  "scheduled",
+  "cron jobs"
+ ],
+ [
+  "dns",
+  "domain",
+  "domains",
+  "ssl",
+  "tls",
+  "certificate",
+  "https"
+ ],
+ [
+  "ssh",
+  "terminal",
+  "shell",
+  "cli",
+  "command line"
+ ],
+ [
+  "sandbox",
+  "sandboxes",
+  "code execution",
+  "code interpreter"
+ ],
+ [
+  "orm",
+  "prisma",
+  "drizzle",
+  "query builder"
+ ],
+ [
+  "backend",
+  "baas",
+  "backend as a service",
+  "firebase alternative",
+  "supabase alternative"
+ ],
+ [
+  "mobile",
+  "ios",
+  "android",
+  "react native",
+  "flutter"
+ ],
+ [
+  "seats",
+  "collaborators",
+  "per user",
+  "per seat"
+ ],
+ [
+  "tokens",
+  "token",
+  "input tokens",
+  "output tokens",
+  "token usage"
+ ],
+ [
+  "multimodal",
+  "vision",
+  "image understanding",
+  "vlm"
+ ],
+ [
+  "llm gateway",
+  "gateway",
+  "router",
+  "openrouter",
+  "proxy gateway",
+  "model router"
+ ],
+ [
+  "local",
+  "local llm",
+  "ollama",
+  "on-device",
+  "offline",
+  "llama.cpp"
+ ],
+ [
+  "benchmark",
+  "benchmarks",
+  "eval",
+  "evals",
+  "evaluation",
+  "llmops",
+  "prompt",
+  "prompts",
+  "prompt management"
+ ],
+ [
+  "testing",
+  "tests",
+  "qa",
+  "e2e",
+  "end-to-end",
+  "browser testing",
+  "playwright",
+  "selenium"
+ ],
+ [
+  "feature flags",
+  "feature flag",
+  "feature toggles",
+  "toggles",
+  "flags"
+ ],
+ [
+  "forms",
+  "form",
+  "form backend",
+  "survey",
+  "surveys"
+ ],
+ [
+  "messaging api",
+  "live chat",
+  "helpdesk",
+  "customer support"
+ ]
+]

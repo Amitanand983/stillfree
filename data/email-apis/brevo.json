@@ -1,0 +1,86 @@
+{
+  "id": "brevo",
+  "name": "Brevo",
+  "category": "email-apis",
+  "url": "https://www.brevo.com/pricing/",
+  "summary": "Email platform with a free-forever plan, no credit card needed. After account approval you can send up to 300 emails per day, with transactional email APIs and SMTP on all plans.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan price",
+      "value": "Free forever, no credit card needed",
+      "quote": "Free forever, no credit card needed",
+      "source": "https://www.brevo.com/pricing/",
+      "kind": "limit"
+    },
+    {
+      "what": "Emails per day (Free)",
+      "value": "Up to 300 emails per day once your account is approved for sending",
+      "quote": "Once we approve your account for sending, you can start sending up to 300 emails per day.",
+      "source": "https://www.brevo.com/pricing/",
+      "n": { "amount": 300, "unit": "emails", "per": "day" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Account approval before sending",
+      "value": "Your account must be approved for sending first",
+      "quote": "Once we approve your account for sending, you can start sending up to 300 emails per day.",
+      "source": "https://www.brevo.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Transactional email on every plan",
+      "value": "All plans include RESTful APIs, SMTP, outbound webhooks and unlimited log retention",
+      "quote": "All Brevo plans give you access to transactional email features, including RESTful APIs, SMTP, outbound webhooks, unlimited log retention, and more.",
+      "source": "https://www.brevo.com/pricing/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Card at sign-up",
+      "value": "Only an email address and organization name are needed to start",
+      "quote": "No. We only need your email address and the name of your organization, and then you will be able to start creating campaigns.",
+      "source": "https://www.brevo.com/pricing/",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Brevo logo removal",
+      "value": "Starter lists No Brevo logo as a feature",
+      "quote": "Features included in Starter: From 5,000 emails per month No Brevo logo per month",
+      "source": "https://www.brevo.com/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "Starter plan (cheapest paid)",
+      "value": "$9 per month, or $97 per year",
+      "quote": "Starter: $9 per month in USD, or $97 per year.",
+      "source": "https://www.brevo.com/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.brevo.com/pricing/",
+      "title": "Brevo pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Free forever, no credit card needed",
+      "source": "https://www.brevo.com/pricing/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

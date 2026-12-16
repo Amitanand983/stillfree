@@ -1,0 +1,94 @@
+{
+  "id": "virustotal-api",
+  "name": "VirusTotal API",
+  "category": "public-apis",
+  "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
+  "summary": "Public API available to everyone at no cost, limited to 500 requests per day and 4 per minute; must not be used in commercial products or services.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Requests per day (Public API)",
+      "value": "500",
+      "quote": "The Public API is limited to 500 requests per day",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "n": { "amount": 500, "unit": "requests", "per": "day" },
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Request rate (Public API)",
+      "value": "4 per minute",
+      "quote": "a rate of 4 requests per minute",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "n": { "amount": 4, "unit": "requests", "per": "minute" },
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Cost (Public API)",
+      "value": "Free for everyone",
+      "quote": "The Public API, on the other hand, is a set of endpoints available for everyone to use at no cost.",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "How to get a key",
+      "value": "Sign up to VirusTotal Community and obtain an API key",
+      "quote": "The only thing you need in order to use the Public API is to sign up to VirusTotal Community and obtain your API key",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Commercial use",
+      "value": "Not allowed",
+      "quote": "The Public API must not be used in commercial products or services.",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "kind": "watch"
+    },
+    {
+      "what": "Business workflows",
+      "value": "Not allowed unless they contribute new files",
+      "quote": "The Public API must not be used in business workflows that do not contribute new files.",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "kind": "watch"
+    },
+    {
+      "what": "Multiple accounts",
+      "value": "Not allowed to get around the limits",
+      "quote": "You are not allowed to register multiple accounts to overcome the aforementioned limitations.",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "kind": "watch"
+    },
+    {
+      "what": "Premium API",
+      "value": "No request rate or daily allowance limits; limits set by your licensed service step",
+      "quote": "The Premium API does not have request rate or daily allowance limitations, limits are governed by your licensed service step.",
+      "source": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://docs.virustotal.com/reference/public-vs-premium-api",
+      "title": "VirusTotal: Public vs Premium API"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

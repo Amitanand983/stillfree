@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-08",
+    "provider": "GitHub Models",
+    "change": "Retired. The playground, catalog and inference API are gone.",
+    "quote": "As of July 30, 2026, GitHub Models has been fully retired.",
+    "source": "https://docs.github.com/en/github-models"
+  },
+  {
+    "date": "2026-12-08",
+    "provider": "Mistral AI",
+    "change": "The free plan no longer includes API usage.",
+    "quote": "Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.",
+    "source": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+  },
+  {
+    "date": "2026-12-08",
+    "provider": "Hugging Face Inference Providers",
+    "change": "Free accounts get no monthly credits. PRO gets $2.00 a month.",
+    "quote": "Free users can use Inference Providers by purchasing credits, or by upgrading to PRO",
+    "source": "https://huggingface.co/docs/inference-providers/pricing"
+  }
+]

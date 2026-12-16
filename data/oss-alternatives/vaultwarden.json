@@ -1,0 +1,81 @@
+{
+  "id": "vaultwarden",
+  "name": "Vaultwarden",
+  "url": "https://github.com/dani-garcia/vaultwarden",
+  "summary": "Unofficial Bitwarden-compatible password server in Rust, for self-hosting. AGPL-3.0.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "What it is",
+      "value": "Bitwarden-compatible server (unofficial)",
+      "quote": "An alternative server implementation of the Bitwarden Client API",
+      "source": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/README.md"
+    },
+    {
+      "what": "Licence",
+      "value": "AGPL-3.0",
+      "quote": "GNU AFFERO GENERAL PUBLIC LICENSE",
+      "source": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/LICENSE.txt",
+      "highlight": 1
+    },
+    {
+      "what": "Feature coverage",
+      "value": "Nearly complete Bitwarden Client API",
+      "quote": "A nearly complete implementation of the Bitwarden Client API is provided",
+      "source": "https://github.com/dani-garcia/vaultwarden",
+      "kind": "limit"
+    },
+    {
+      "what": "Web vault",
+      "value": "Needs HTTPS",
+      "quote": "The web-vault requires the use of HTTPS and a secure context for the Web Crypto API.",
+      "source": "https://github.com/dani-garcia/vaultwarden",
+      "kind": "watch"
+    },
+    {
+      "what": "Bug reports",
+      "value": "Report bugs to Vaultwarden, not Bitwarden support",
+      "quote": "DO NOT use the official Bitwarden support channels.",
+      "source": "https://github.com/dani-garcia/vaultwarden",
+      "kind": "watch"
+    },
+    {
+      "what": "Data loss",
+      "value": "No liability for data loss",
+      "quote": "We cannot be held liable for any data loss that may occur while using Vaultwarden.",
+      "source": "https://github.com/dani-garcia/vaultwarden",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/README.md",
+      "title": "Vaultwarden README"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/LICENSE.txt",
+      "title": "Vaultwarden licence"
+    },
+    {
+      "url": "https://github.com/dani-garcia/vaultwarden",
+      "title": "Vaultwarden docs"
+    }
+  ],
+  "category": "oss-alternatives",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

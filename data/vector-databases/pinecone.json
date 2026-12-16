@@ -1,0 +1,219 @@
+{
+  "id": "pinecone",
+  "name": "Pinecone",
+  "category": "vector-databases",
+  "url": "https://www.pinecone.io/",
+  "summary": "Managed vector database. The free Starter plan includes up to 2 GB storage, 1M read units and 2M write units a month, and up to 5 indexes.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Storage (Starter)",
+      "value": "Up to 2 GB",
+      "quote": "Up to 2 GB",
+      "source": "https://www.pinecone.io/pricing/",
+      "n": {
+        "amount": 2,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Read units (Starter)",
+      "value": "Up to 1M a month",
+      "quote": "Up to 1M/mo",
+      "source": "https://www.pinecone.io/pricing/",
+      "highlight": 2
+    },
+    {
+      "what": "Write units (Starter)",
+      "value": "Up to 2M a month",
+      "quote": "Up to 2M/mo",
+      "source": "https://www.pinecone.io/pricing/"
+    },
+    {
+      "what": "Indexes (Starter)",
+      "value": "Up to 5",
+      "quote": "Up to 5",
+      "source": "https://www.pinecone.io/pricing/"
+    },
+    {
+      "what": "Namespaces per index (Starter)",
+      "value": "100",
+      "quote": "Namespaces per Index 100",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "limit",
+      "quote_context": "Plan comparison, row ‘Namespaces per Index’. Columns: Starter, Builder, Standard, Enterprise (Starter is free)"
+    },
+    {
+      "what": "Egress (Starter)",
+      "value": "Up to 1 GB a month",
+      "quote": "Egress Up to 1GB/mo",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_transfer",
+        "per": "month"
+      },
+      "quote_context": "Plan comparison, row ‘Egress’. Columns: Starter, Builder, Standard, Enterprise (Starter is free)"
+    },
+    {
+      "what": "Projects (Starter)",
+      "value": "1",
+      "quote": "Projects 1",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "projects",
+        "per": "cap"
+      },
+      "quote_context": "Plan comparison, row ‘Projects’. Columns: Starter, Builder, Standard, Enterprise (Starter is free)"
+    },
+    {
+      "what": "Users (Starter)",
+      "value": "Up to 2",
+      "quote": "Users Up to 2",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 2,
+        "unit": "users",
+        "per": "cap"
+      },
+      "quote_context": "Plan comparison, row ‘Users’. Columns: Starter, Builder, Standard, Enterprise (Starter is free)"
+    },
+    {
+      "what": "Embedding tokens per month per model (Starter)",
+      "value": "5M a month per supported model normally; 10M through Dec 31, 2026. Gemini Embedding 2 is unavailable on Starter.",
+      "quote": "From November 4 through December 31, 2026, Starter orgs get 10,000,000 embedding tokens per month per model, and Builder orgs get 20,000,000. Allowances return to the values in the table on January 1, 2027.",
+      "source": "https://docs.pinecone.io/reference/api/database-limits/rate-limits",
+      "quote_context": "Monthly usage limits, Starter column: 5,000,000 embedding tokens per month per model outside the promotion; gemini-embedding-2 is marked Not available.",
+      "kind": "limit",
+      "n": {
+        "amount": 5000000,
+        "unit": "tokens",
+        "per": "month"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Reranking (Starter)",
+      "value": "500 requests a month included, bge-reranker-v2-m3 only",
+      "quote": "bge-reranker-v2-m3 500 requests/mo included",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 500,
+        "unit": "requests",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Query requests per second per namespace (all plans)",
+      "value": "100",
+      "quote": "Query requests per second per namespace 100 100 100 100",
+      "source": "https://docs.pinecone.io/reference/api/database-limits/rate-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "requests",
+        "per": "second"
+      }
+    },
+    {
+      "what": "Pinecone Assistant tokens (Starter)",
+      "value": "500k input tokens a month included",
+      "quote": "Included (500,000 / month)",
+      "source": "https://docs.pinecone.io/guides/assistant/pricing-and-limits",
+      "quote_context": "Chatting with an assistant, Starter plan row, Input token rate column.",
+      "kind": "limit"
+    },
+    {
+      "what": "Starter region",
+      "value": "Starter is limited to AWS us-east-1",
+      "quote": "On the Starter plan, all serverless indexes must be in the us-east-1 region of AWS.",
+      "source": "https://docs.pinecone.io/reference/api/database-limits/object-limits",
+      "kind": "watch"
+    },
+    {
+      "what": "Promo",
+      "value": "Doubled included embedding tokens only through Dec 31, 2026",
+      "quote": "Promo: Twice the included embedding tokens through Dec 31, 2026",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "watch"
+    },
+    {
+      "what": "At the limit",
+      "value": "Usage past a monthly allowance is blocked, not billed, until the period resets or you upgrade",
+      "quote": "Usage past a monthly allowance is blocked rather than billed until it resets at the start of the next billing period, or until you upgrade.",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Read unit limit reached",
+      "value": "At a monthly usage limit, requests return 429 TOO_MANY_REQUESTS",
+      "quote": "Reaching a monthly usage limit returns a 429",
+      "source": "https://docs.pinecone.io/reference/api/database-limits/rate-limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Builder plan",
+      "value": "$20 a month flat, with higher limits",
+      "quote": "Builder $20/month (flat)",
+      "source": "https://docs.pinecone.io/guides/assistant/pricing-and-limits",
+      "kind": "paid",
+      "price": {
+        "amount": 20,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month"
+      }
+    },
+    {
+      "what": "Standard plan",
+      "value": "$50 a month minimum usage, then pay as you go; 3-week trial with $300 credits",
+      "quote": "Standard has a $50 monthly minimum. Enterprise has $500.",
+      "source": "https://www.pinecone.io/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "Pinecone's plan table renders with JavaScript; checked in a browser."
+  },
+  "quickstart": {
+    "signup_url": "https://app.pinecone.io/",
+    "docs_url": "https://docs.pinecone.io/guides/get-started/quickstart"
+  },
+  "next_plan": "Builder plan",
+  "sources": [
+    {
+      "url": "https://www.pinecone.io/pricing/",
+      "title": "Pinecone pricing"
+    },
+    {
+      "url": "https://docs.pinecone.io/reference/api/database-limits",
+      "title": "Pinecone docs"
+    },
+    {
+      "url": "https://docs.pinecone.io/guides/assistant/pricing-and-limits",
+      "title": "Pinecone pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-11"
+}

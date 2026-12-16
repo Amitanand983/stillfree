@@ -1,0 +1,145 @@
+{
+  "id": "mailersend",
+  "name": "MailerSend",
+  "category": "email-apis",
+  "url": "https://www.mailersend.com/",
+  "summary": "Email API and SMTP relay. Free plan for occasional testing and sending: 500 emails a month. A card is needed even for the Free plan.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Emails (Free)",
+      "value": "500 a month",
+      "quote": "500 emails /month",
+      "source": "https://www.mailersend.com/pricing",
+      "n": {
+        "amount": 500,
+        "unit": "emails",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Intended use",
+      "value": "Occasional email testing and sending",
+      "quote": "For occasional email testing and sending",
+      "source": "https://www.mailersend.com/pricing"
+    },
+    {
+      "what": "Emails per day (Free)",
+      "value": "100 a day",
+      "quote": "the Free plan allows you to send up to 500 emails a month for free, with a daily limit of 100 emails.",
+      "source": "https://mailersend.com/help/plans-features-and-limits",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "emails",
+        "per": "day"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "At the Free limit",
+      "value": "Sending is paused until the next 30-day period starts",
+      "quote": "If you reach this limit within the 30-day usage period, your sendings will be paused until a new period begins and your email limit is reset.",
+      "source": "https://mailersend.com/help/plans-features-and-limits",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Extra emails on Free",
+      "value": "Not allowed",
+      "quote": "this doesn't apply to Sandbox mode, the Free plan, or the Professional trial, none of which allow extra usage",
+      "source": "https://mailersend.com/help/plans-features-and-limits",
+      "kind": "overage"
+    },
+    {
+      "what": "Daily API requests (Free)",
+      "value": "100 a day",
+      "quote": "Our Free plan has a few limits per account: 1 template, 1 domain, 1 user (plus 1 accountant), 1 API token, 1 webhook, and 100 daily requests.",
+      "source": "https://www.mailersend.com/pricing",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "requests",
+        "per": "day"
+      }
+    },
+    {
+      "what": "Activity retention (Free)",
+      "value": "24 hours",
+      "quote": "Activity retention 24 hours 24 hours 7 days 30 days",
+      "source": "https://mailersend.com/help/plans-features-and-limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Hobby plan",
+      "value": "$7 a month (or $6.30 a month with an annual plan)",
+      "quote": "The Hobby plan costs $7 per month, or $6.30 per month with an annual plan.",
+      "source": "https://mailersend.com/help/plans-features-and-limits",
+      "kind": "paid",
+      "price": {
+        "amount": 7,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "$6.30 a month billed yearly"
+      }
+    },
+    {
+      "what": "Approval",
+      "value": "The Free plan needs account approval first",
+      "quote": "Once your account is approved, you can subscribe to a Free plan.",
+      "source": "https://www.mailersend.com/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Upgrade to raise limits",
+      "value": "Free limits go up only on Hobby, Starter or Professional",
+      "quote": "To increase your limits, and have the full MailerSend experience, you will need to upgrade to a Hobby, Starter or Professional plan.",
+      "source": "https://www.mailersend.com/pricing",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": true,
+      "quote": "Why do you need my credit card details for the Free plan?",
+      "source": "https://www.mailersend.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    },
+    "notes": "MailerSend's pricing renders with JavaScript; checked in a browser."
+  },
+  "quickstart": {
+    "signup_url": "https://app.mailersend.com/api-tokens",
+    "docs_url": "https://www.mailersend.com/help/getting-started",
+    "key_env": "MAILERSEND_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Send from an address on a domain you have verified in MailerSend.\ncurl -X POST https://api.mailersend.com/v1/email \\\n  -H \"Authorization: Bearer $MAILERSEND_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": {\"email\": \"you@your-domain\"}, \"to\": [{\"email\": \"someone@your-domain\"}], \"subject\": \"Hello\", \"text\": \"It works\"}'",
+    "base_url_quote": "https://api.mailersend.com/v1/email",
+    "base_url_source": "https://www.mailersend.com/help/getting-started"
+  },
+  "next_plan": "Hobby plan",
+  "sources": [
+    {
+      "url": "https://www.mailersend.com/pricing",
+      "title": "MailerSend pricing"
+    },
+    {
+      "url": "https://mailersend.com/help/plans-features-and-limits",
+      "title": "MailerSend docs"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

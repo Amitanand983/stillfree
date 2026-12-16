@@ -1,0 +1,61 @@
+{
+  "id": "kiro",
+  "name": "Kiro",
+  "url": "https://kiro.dev/",
+  "summary": "New users start on the perpetual Kiro Free tier with 50 credits; add-on credits are not available on Free.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Credits (Kiro Free)",
+      "value": "50",
+      "quote": "| Free | 50 | Not available |",
+      "source": "https://kiro.dev/docs/billing/",
+      "highlight": 1,
+      "quote_context": "Tier comparison table. Columns: Tier, Credits, Add-on credits"
+    },
+    {
+      "what": "Free tier is perpetual",
+      "value": "New users start on Kiro Free",
+      "quote": "New Kiro users start on the perpetual Kiro Free tier.",
+      "source": "https://kiro.dev/docs/billing/",
+      "kind": "limit"
+    },
+    {
+      "what": "No add-on credits on Free",
+      "value": "Add-on credits are not available",
+      "quote": "| Free | 50 | Not available |",
+      "source": "https://kiro.dev/docs/billing/",
+      "kind": "watch",
+      "quote_context": "Tier comparison table. Columns: Tier, Credits, Add-on credits"
+    },
+    {
+      "what": "Trial on first upgrade",
+      "value": "500 trial credits on any paid plan after your first upgrade",
+      "quote": "you get 500 trial credits on any paid plan",
+      "source": "https://kiro.dev/docs/billing/",
+      "kind": "limit"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://kiro.dev/docs/billing/",
+      "title": "Kiro billing"
+    }
+  ],
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

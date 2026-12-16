@@ -1,0 +1,308 @@
+---
+// Homepage billboard: "Grab it while it's free", the premium spot at the top of the homepage.
+// One big offer at a time, like a streaming service's top banner: the value is the headline, the
+// category drawing and provider logo are the art, and (with more than one offer) a strip of tabs
+// shows what's next and fills until the slide changes.
+// Picks are Amit's alone (data/spotlight.json). Every slide is a checked entry
+// (src/lib/spotlight.ts); stale or ended ones are dropped at build time and again in the browser.
+import Logo from './Logo.astro';
+import SpotArt from './SpotArt.astro';
+import { spotlight, FRESH_DAYS, type SpotKind } from '../lib/spotlight';
+import { formatDate } from '../lib/data';
+
+const spots = spotlight();
+const many = spots.length > 1;
+const STAMP: Record<SpotKind, string> = { ends: 'Ends soon', new: 'New offer', value: 'Big value', sponsored: 'Sponsored' };
+// Background wash per kind: a tint in the top right fading into the sheet colour.
+const TINT: Record<SpotKind, string> = { ends: '#f3dccf', new: '#d7eadf', value: '#f3e7b3', sponsored: '#e6e2d8' };
+const DURATION = 6500;
+---
+{spots.length > 0 && (
+<section id="grab" class="relative z-10 mx-auto max-w-[84rem] px-3 pt-1 sm:px-5 sm:pt-6" aria-roledescription={many ? 'carousel' : undefined} aria-label="Offers worth grabbing" data-bb data-fresh={FRESH_DAYS} style={`--bb-ms:${DURATION}ms`}>
+  <div class="bb glass-edge relative overflow-hidden rounded-[1.75rem] border border-line bg-sheet shadow-[0_30px_80px_-50px_rgba(35,33,29,0.45)]">
+    {many && (
+      <ol class="bb-segs absolute inset-x-4 top-3 z-20 flex gap-1.5 sm:hidden" aria-hidden="true">
+        {spots.map((_, i) => <li class="bb-seg" data-bb-seg={i}><span></span></li>)}
+      </ol>
+    )}
+
+    <div class="bb-stage grid" data-bb-stage>
+      {spots.map((s, i) => (
+        <article
+          class:list={['bb-slide', { 'is-on': i === 0 }]}
+          role={many ? 'group' : undefined} aria-roledescription={many ? 'slide' : undefined} aria-label={many ? `${i + 1} of ${spots.length}: ${s.e.name}` : undefined}
+          data-bb-slide={i} data-bb-id={s.e.id} data-checked-on={s.e.last_verified} data-ends-on={s.e.ends?.date}
+          style={`--tint:${TINT[s.kind]}`}
+          aria-hidden={i === 0 ? undefined : 'true'} inert={i === 0 ? undefined : true}
+        >
+          <div class="bb-bg" aria-hidden="true"></div>
+          <div class="relative grid h-full gap-3 px-4 pt-6 pb-3 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:items-center sm:gap-4 sm:px-8 sm:py-6">
+            <!-- Art has its own column on tablet and desktop; phone copy gets the full width. -->
+            <div class="bb-art relative order-last mx-auto h-36 w-full max-w-[18rem] md:h-40 md:max-w-none max-sm:pointer-events-none max-sm:absolute max-sm:top-[3.1rem] max-sm:right-3 max-sm:mx-0 max-sm:h-[4.6rem] max-sm:w-[32%] max-sm:max-w-none max-sm:overflow-hidden">
+              <SpotArt art={s.art} e={s.e} />
+            </div>
+
+            <div class="bb-copy flex h-full min-w-0 flex-col">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class:list={['bb-stamp', `bb-stamp-${s.kind}`]} data-ends={s.kind === 'ends' ? s.e.ends!.date : undefined} data-bb-stamp>
+                  {s.kind === 'ends' ? `Ends ${formatDate(s.e.ends!.date)}` : STAMP[s.kind]}
+                </span>
+                <span class="text-sm font-medium">{s.e.name}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs text-muted"><span class="size-1.5 rounded-full bg-free" aria-hidden="true"></span><span data-checked={s.e.last_verified}>Checked {formatDate(s.e.last_verified)}</span></span>
+              </div>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-2 max-sm:pr-[35%]">{s.upto && <span class="text-sm text-ink/70">Up to</span>} <span class="bb-value">{s.big}</span> <span class="text-base font-medium leading-snug sm:text-lg">{s.unit}</span></p>
+              <p class="mt-1 max-w-[42ch] text-sm leading-snug text-muted">{s.pitch}</p>
+              <div class="mt-auto pt-2">
+                <a href={`/${s.e.category}/${s.e.id}/`} class="btn-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium max-sm:min-h-11 max-sm:px-4">
+                  See the offer
+                  <svg viewBox="0 0 16 16" class="size-3.5 max-[350px]:hidden" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    {many && (
+      <div class="relative z-10 flex items-center gap-3 border-t border-line bg-sheet/85 px-3 py-2.5 backdrop-blur max-sm:absolute max-sm:right-3 max-sm:bottom-3 max-sm:gap-0 max-sm:border-0 max-sm:bg-transparent max-sm:p-0 sm:px-4" data-bb-controls>
+        <div class="bb-tabs flex min-w-0 flex-1 gap-1.5 overflow-x-auto max-sm:hidden" role="tablist" aria-label="Choose an offer">
+          {spots.map((s, i) => (
+            <button type="button" role="tab" class="bb-tab" aria-selected={i === 0 ? 'true' : 'false'} data-bb-tab={i}>
+              <Logo id={s.e.id} name={s.e.name} class="size-7" />
+              <span class="min-w-0 text-left leading-tight">
+                <span class="block truncate text-[0.8rem] font-medium">{s.e.name}</span>
+                <span class="bb-tab-detail block truncate text-xs">{s.upto ? 'Up to ' : ''}{s.big}</span>
+              </span>
+              <span class="bb-bar" aria-hidden="true"><span></span></span>
+            </button>
+          ))}
+        </div>
+        <span class="sr-only" aria-hidden="true" data-bb-count>1 / {spots.length}</span>
+        <div class="ml-auto flex shrink-0 items-center gap-1.5">
+          <button type="button" class="bb-btn" aria-label="Previous offer" data-bb-step="-1">
+            <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button type="button" class="bb-btn" aria-label="Next offer" data-bb-step="1">
+            <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+  {spots.some((s) => s.kind === 'sponsored') && (
+    <p class="mt-2 px-2 text-xs text-muted">Sponsored offers are paid placements. They are checked like every other entry and never change rankings.</p>
+  )}
+</section>
+)}
+
+<style>
+  /* Slides stack in one grid cell, so the stage is as tall as the tallest slide. */
+  .bb-slide { grid-area: 1 / 1; position: relative; opacity: 0; visibility: hidden; transition: opacity 600ms ease, visibility 0s linear 600ms; }
+  .bb-slide.is-on { opacity: 1; visibility: visible; transition: opacity 600ms ease, visibility 0s; }
+  .bb-instant .bb-slide { transition: none; }
+  .bb-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 1px 1px, rgb(35 33 29 / 7%) 1px, transparent 0) 0 0 / 14px 14px,
+      radial-gradient(70% 90% at 85% 30%, var(--tint) 0%, transparent 70%),
+      radial-gradient(60% 70% at 10% 100%, color-mix(in oklab, var(--tint) 55%, transparent) 0%, transparent 70%),
+      var(--color-sheet);
+  }
+  .bb-value {
+    color: var(--color-free); font-weight: 600; line-height: 0.92; letter-spacing: -0.05em;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-variant-numeric: tabular-nums;
+  }
+
+  /* Entrance: copy rises in, the art settles, a beat apart. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bb-slide .bb-copy > * { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 600ms cubic-bezier(.2,.7,.2,1); }
+    .bb-slide.is-on .bb-copy > * { opacity: 1; transform: none; }
+    .bb-slide.is-on .bb-copy > :nth-child(2) { transition-delay: 60ms; }
+    .bb-slide.is-on .bb-copy > :nth-child(3) { transition-delay: 110ms; }
+    .bb-slide.is-on .bb-copy > :nth-child(4) { transition-delay: 160ms; }
+    .bb-slide.is-on .bb-copy > :nth-child(5) { transition-delay: 210ms; }
+    .bb-slide.is-on .bb-copy > :nth-child(6) { transition-delay: 260ms; }
+    .bb-slide .bb-art { transform: scale(0.96) translateX(16px); opacity: 0; transition: transform 900ms cubic-bezier(.2,.7,.2,1), opacity 600ms ease; }
+    .bb-slide.is-on .bb-art { transform: none; opacity: 1; }
+    /* Before the script runs, the first slide shows as it will after its entrance. */
+    .bb:not([data-ready]) .bb-slide .bb-copy > *, .bb:not([data-ready]) .bb-slide .bb-art { transition: none; }
+  }
+  .bb-stamp {
+    display: inline-flex; align-items: center; border: 1.5px solid currentColor; border-radius: 0.45rem;
+    padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 600; rotate: -2deg;
+  }
+  .bb-stamp-value { color: var(--color-ink); background: var(--color-free-soft); }
+  .bb-stamp-new { color: var(--color-free); background: var(--color-free-soft); }
+  .bb-stamp-ends { color: #9a3b1e; background: #fbe9e2; }
+  .bb-stamp-sponsored { color: var(--color-muted); background: var(--color-sheet); }
+
+  .bb-tabs { scrollbar-width: none; }
+  .bb-tabs::-webkit-scrollbar { display: none; }
+  .bb-tab {
+    position: relative; display: flex; align-items: center; gap: 0.6rem; flex: 0 0 auto; width: 11.5rem;
+    padding: 0.45rem 0.6rem 0.6rem; border-radius: 0.8rem; overflow: hidden; color: var(--color-ink); transition: background-color 200ms;
+  }
+  .bb-tab:hover { background: var(--color-free-soft); }
+  .bb-tab-detail { color: var(--color-muted); }
+  .bb-tab[aria-selected='true'] { background: var(--color-spot-tab-bg); color: var(--color-spot-tab-fg); }
+  .bb-tab[aria-selected='true'] .bb-tab-detail { color: var(--color-spot-tab-muted); }
+  .bb-bar { position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.3rem; height: 2px; border-radius: 2px; background: transparent; overflow: hidden; }
+  .bb-tab[aria-selected='true'] .bb-bar { background: var(--color-line); }
+  .bb-bar > span, .bb-seg > span { display: block; height: 100%; width: 0; background: var(--color-free); border-radius: inherit; }
+
+  .bb-seg { flex: 1; height: 3px; border-radius: 3px; background: rgb(35 33 29 / 0.14); overflow: hidden; }
+  .bb-seg.done > span { width: 100%; }
+
+  /* The running bar: one CSS animation per slide; its end moves the billboard on. */
+  .bb[data-run] .bb-tab[aria-selected='true'] .bb-bar > span,
+  .bb[data-run] .bb-seg.on > span { animation: bb-fill var(--bb-ms) linear forwards; }
+  .bb[data-run][data-hold] .bb-tab[aria-selected='true'] .bb-bar > span,
+  .bb[data-run][data-hold] .bb-seg.on > span { animation-play-state: paused; }
+  @keyframes bb-fill { from { width: 0; } to { width: 100%; } }
+
+  .bb-btn {
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px;
+    border: 1px solid var(--color-line); background: var(--color-sheet); color: var(--color-ink); transition: border-color 150ms;
+  }
+  .bb-btn:hover { border-color: var(--color-ink); }
+  @media (pointer: coarse) { .bb-btn { width: 2.75rem; height: 2.75rem; } }
+  .bb-value { text-shadow: 0 0 28px color-mix(in srgb, var(--color-free) 30%, transparent); }
+  @media (width < 40rem) { .bb-value { font-size: clamp(2.6rem, 13vw, 3.3rem); } }
+  /* Phones: 44px tap targets whatever the pointer. */
+  @media (width < 40rem) { .bb-btn { width: 2.75rem; height: 2.75rem; } }
+  /* Phones: draw the whole scene at tablet size and shrink it into the corner, so nothing inside it spills over the copy. Text-only chips are too small to read there, so they sit out. */
+  @media (width < 40rem) {
+    .bb-art :global(.sa) { position: absolute; left: 0; top: 0; width: 222%; height: 222%; transform: scale(0.45); transform-origin: top left; }
+    .bb-art :global(.sa-chip) { display: none; }
+  }
+</style>
+
+<script>
+  const DAY = 86_400_000;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-bb]')) {
+    const bb = root.querySelector<HTMLElement>('.bb')!;
+    // Phones: swipe sideways to change offer (drives the same buttons, so timers and focus behave as usual).
+    let sx = 0, sy = 0;
+    bb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    bb.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      root.querySelector<HTMLButtonElement>(`[data-bb-step="${dx < 0 ? 1 : -1}"]`)?.click();
+    }, { passive: true });
+    const fresh = Number(root.dataset.fresh);
+
+    // Drop slides (and their tab and segment) that went stale or ended since the last deploy.
+    for (const slide of root.querySelectorAll<HTMLElement>('[data-bb-slide]')) {
+      const i = slide.dataset.bbSlide!;
+      const checked = slide.dataset.checkedOn, ends = slide.dataset.endsOn;
+      const stale = checked && (Date.now() - Date.parse(checked + 'T00:00:00Z')) / DAY > fresh;
+      const ended = ends && Date.now() > Date.parse(ends + 'T23:59:59Z');
+      if (stale || ended) {
+        slide.remove();
+        root.querySelector(`[data-bb-tab="${i}"]`)?.remove();
+        root.querySelector(`[data-bb-seg="${i}"]`)?.remove();
+        continue;
+      }
+      // "Ends 31 Dec" becomes "Ends in 3 days" in the last two weeks.
+      const stamp = slide.querySelector<HTMLElement>('[data-bb-stamp][data-ends]');
+      if (stamp && ends) {
+        const left = Math.ceil((Date.parse(ends + 'T23:59:59Z') - Date.now()) / DAY);
+        if (left <= 14) stamp.textContent = left <= 1 ? 'Ends today' : `Ends in ${left} days`;
+      }
+    }
+    // Countdown tickets in the art ("21 days left") follow today's date, not the build's.
+    for (const el of root.querySelectorAll<HTMLElement>('[data-days-left]')) {
+      const left = Math.max(0, Math.ceil((Date.parse(el.dataset.daysLeft + 'T23:59:59Z') - Date.now()) / DAY));
+      el.textContent = left <= 1 ? 'Last day' : `${left} days left`;
+    }
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-bb-slide]')];
+    if (!slides.length) { root.hidden = true; continue; }
+    bb.setAttribute('data-ready', '');
+    if (slides.length < 2) {
+      // One offer: no rotation, no controls.
+      slides[0].classList.add('is-on');
+      slides[0].removeAttribute('aria-hidden');
+      slides[0].removeAttribute('inert');
+      root.querySelector('[data-bb-controls]')?.remove();
+      root.querySelector('.bb-segs')?.remove();
+      continue;
+    }
+
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-bb-tab]')];
+    const segs = [...root.querySelectorAll<HTMLElement>('[data-bb-seg]')];
+    const count = root.querySelector<HTMLElement>('[data-bb-count]')!;
+
+    let cur = 0;
+    const restartBar = () => {
+      if (!bb.hasAttribute('data-run')) return;
+      bb.removeAttribute('data-run');
+      void bb.offsetWidth;
+      bb.setAttribute('data-run', '');
+    };
+    const show = (n: number, focusTab = false) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === cur;
+        s.classList.toggle('is-on', on);
+        s.toggleAttribute('inert', !on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      });
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === cur)); t.tabIndex = i === cur ? 0 : -1; });
+      segs.forEach((g, i) => { g.classList.toggle('on', i === cur); g.classList.toggle('done', i < cur); });
+      count.textContent = `${cur + 1} / ${slides.length}`;
+      const tab = tabs[cur];
+      if (tab) {
+        const strip = tab.parentElement!;
+        strip.scrollTo({ left: tab.offsetLeft - strip.clientWidth / 2 + tab.clientWidth / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+        if (focusTab) tab.focus();
+      }
+      restartBar();
+    };
+    // When the running bar fills, the next slide shows.
+    root.addEventListener('animationend', (e) => { if ((e as AnimationEvent).animationName.startsWith('bb-fill')) show(cur + 1); });
+
+    // Running, held (hover, focus, touch, off screen, hidden tab) or stopped (reduced motion).
+    const stopped = reduce.matches;
+    let hover = false, focus = false, inView = true, touch = 0;
+    const sync = () => {
+      bb.toggleAttribute('data-run', !stopped);
+      bb.toggleAttribute('data-hold', hover || focus || !inView || document.hidden || Date.now() < touch);
+    };
+    for (const b of root.querySelectorAll<HTMLButtonElement>('[data-bb-step]')) b.addEventListener('click', () => show(cur + Number(b.dataset.bbStep)));
+    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); show(cur + (k === 'ArrowRight' ? 1 : -1), true); }
+    });
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+    root.addEventListener('pointerleave', () => { hover = false; sync(); });
+    root.addEventListener('focusin', () => { focus = true; sync(); });
+    root.addEventListener('focusout', () => setTimeout(() => { focus = root.matches(':focus-within'); sync(); }));
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([en]) => { inView = en.isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
+
+    // Swipe on touch screens; a touch also holds the billboard for a few seconds.
+    let x0 = 0, y0 = 0;
+    const stage = root.querySelector<HTMLElement>('[data-bb-stage]')!;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; touch = Date.now() + 8000; sync(); setTimeout(sync, 8100); }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) show(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    sync();
+    // A shared link like /?offer=gnani opens the billboard on that offer.
+    const want = new URLSearchParams(location.search).get('offer');
+    const start = slides.findIndex((sl) => sl.dataset.bbId === want);
+    if (start > 0) {
+      // Open straight on that offer, without the fade from the first one.
+      bb.classList.add('bb-instant');
+      show(start);
+      requestAnimationFrame(() => requestAnimationFrame(() => bb.classList.remove('bb-instant')));
+    } else show(0);
+  }
+</script>

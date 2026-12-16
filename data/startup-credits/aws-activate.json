@@ -1,0 +1,123 @@
+{
+  "id": "aws-activate",
+  "name": "AWS Activate",
+  "url": "https://aws.amazon.com/startups/credits",
+  "summary": "AWS credits for startups by application: up to $5,000 (Founders) or up to $200,000 (Portfolio). Pre-series B, founded in the last 10 years.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Founders",
+      "value": "Up to $5,000 in credits",
+      "quote": "Up to $5,000 USD in Activate Credits",
+      "source": "https://aws.amazon.com/startups/credits",
+      "n": {
+        "amount": 5000,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Portfolio",
+      "value": "Up to $200,000 in credits",
+      "quote": "Up to $200,000 USD in Activate Credits",
+      "source": "https://aws.amazon.com/startups/credits",
+      "n": {
+        "amount": 200000,
+        "unit": "credits_usd",
+        "per": "once",
+        "scope": "portfolio"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Eligibility",
+      "value": "Pre-series B, founded in the last 10 years",
+      "quote": "Eligibility for AWS Activate: Pre-series B, founded in the last 10 years",
+      "source": "https://aws.amazon.com/startups/credits",
+      "highlight": 3
+    },
+    {
+      "what": "Founders starting credit",
+      "value": "Start with $1,000, up to $5,000 in total",
+      "quote": "Start with $1,000 USD in Activate Credits",
+      "source": "https://aws.amazon.com/startups/credits",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "credits_usd",
+        "per": "once",
+        "scope": "first-stage"
+      }
+    },
+    {
+      "what": "Extra credits for AI startups",
+      "value": "Additional credits for AI startups ready to scale",
+      "quote": "Apply for up to $200,000 in AWS Activate Credits, with additional credits available for AI startups ready to scale.",
+      "source": "https://aws.amazon.com/startups/credits",
+      "kind": "limit"
+    },
+    {
+      "what": "Paid-tier AWS account needed",
+      "value": "Needs a paid-tier AWS account, and must be new to Activate or asking for more credits",
+      "quote": "Eligibility for AWS Activate: Pre-series B, founded in the last 10 years, AWS Account on Paid Tier Plan, and either new to Activate Credits or requesting more credits than previously received",
+      "source": "https://aws.amazon.com/startups/credits",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Portfolio needs an Org ID",
+      "value": "Needs an Org ID from an Activate Provider (accelerator, angel, VC)",
+      "quote": "You must have an Organization ID (Org ID) from your Activate Provider, such as an accelerator, angel investor, and venture capital firm",
+      "source": "https://aws.amazon.com/startups/credits",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Free plan not eligible",
+      "value": "AWS Free plan accounts cannot get Activate credits",
+      "quote": "your Free plan is ineligible for other promotional credits or incentive offers, such as AWS Activate credits",
+      "source": "https://aws.amazon.com/free/free-tier-faqs",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Decision time",
+      "value": "Decision in 5 to 10 business days after applying",
+      "quote": "You'll hear back within 5–10 business days.",
+      "source": "https://aws.amazon.com/startups/credits",
+      "kind": "watch"
+    },
+    {
+      "what": "Credits in USD",
+      "value": "Credits are in USD and subject to AWS promotional credit terms",
+      "quote": "All AWS Activate Credits are in USD and subject to the AWS Promotional Credit Terms & Conditions.",
+      "source": "https://aws.amazon.com/startups/credits",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/startups/credits",
+      "title": "AWS Activate credits"
+    },
+    {
+      "url": "https://aws.amazon.com/free/free-tier-faqs",
+      "title": "AWS Activate docs"
+    }
+  ],
+  "category": "startup-credits",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

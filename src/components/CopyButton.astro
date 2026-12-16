@@ -1,0 +1,18 @@
+---
+// Copies `text`. The click handler lives in CommandK.astro (one handler for the whole page).
+interface Props { text: string; label?: string; class?: string }
+const { text, label = 'Copy code', class: cls = '' } = Astro.props;
+---
+<button type="button" data-copy={text} class={`copy-btn tap inline-flex items-center gap-1.5 btn-glass shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium ${cls}`}>
+  <svg class="copy-icon size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" /><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H4.1A1.6 1.6 0 0 0 2.5 3.1v4.8a1.6 1.6 0 0 0 1.6 1.6h.4" /></svg>
+  <svg class="check-icon hidden size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+  <span data-copy-label>{label}</span>
+</button>
+<style is:global>
+  .copy-btn[data-copied] { border-color: var(--color-free); background: var(--color-free-soft); color: var(--color-free); }
+  .copy-btn[data-copied] .copy-icon { display: none; }
+  .copy-btn[data-copied] .check-icon { display: block; animation: copy-pop 240ms var(--ease-ui); }
+  .copy-btn[data-failed] { border-color: var(--color-danger-text); color: var(--color-danger-text); }
+  @keyframes copy-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .copy-btn[data-copied] .check-icon { animation: none; } }
+</style>

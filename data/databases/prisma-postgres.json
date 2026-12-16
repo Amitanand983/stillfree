@@ -1,0 +1,100 @@
+{
+  "id": "prisma-postgres",
+  "name": "Prisma Postgres",
+  "category": "databases",
+  "url": "https://www.prisma.io/pricing",
+  "summary": "Free plan: 200k operations a month, 2 GB storage and 50 databases, no credit card and no backups. Also 1M Compute requests.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Operations (Free)",
+      "value": "200k per month",
+      "quote": "Operations included Free 200k Starter 1M",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Storage (Free)",
+      "value": "2 GB",
+      "quote": "Storage included Free 2 GB Starter 10 GB",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Databases (Free)",
+      "value": "50",
+      "quote": "Databases Free 50 Starter 1,000",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Prisma Compute requests (Free)",
+      "value": "1M included",
+      "quote": "Requests included Free 1M Starter 5M",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Prisma Compute usage (Free)",
+      "value": "360 GB-hours, 4 vCPU-hours and 10 GB included, no usage billing",
+      "quote": "Free: 360 GB-hours, 4 vCPU-hours and 10 GB included. No usage billing.",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Extra operations and storage (Free)",
+      "value": "No usage billing on Free",
+      "quote": "Operation overage Free No usage billing",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Spend limit (Free)",
+      "value": "Fixed at $0",
+      "quote": "Spend limits Free Fixed at $0, no card required",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Backups (Free)",
+      "value": "Not available on Free",
+      "quote": "It has no backups.",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Starter plan",
+      "value": "$10 a month, for apps that need backups or outgrow Free",
+      "quote": "Starter Most popular $10 /mo. For apps that need backups or outgrow Free.",
+      "source": "https://www.prisma.io/pricing",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "The Free plan costs $0 a month, credit card not required",
+      "source": "https://www.prisma.io/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.prisma.io/pricing",
+      "title": "Prisma pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

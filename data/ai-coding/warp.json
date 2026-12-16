@@ -1,0 +1,60 @@
+{
+  "name": "Warp",
+  "url": "https://www.warp.dev/",
+  "summary": "A modern terminal with an AI agent. The Free plan is $0 a month and covers core terminal features, with your own AI keys or Warp's AI.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Free plan",
+      "value": "$0/month, core terminal features",
+      "quote": "Includes core terminal features",
+      "source": "https://www.warp.dev/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Bring your own AI",
+      "value": "Use your own API keys on Free",
+      "quote": "On the Free plan, you can bring your own inference instead: use your own API keys",
+      "source": "https://www.warp.dev/pricing",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Cloud conversations (Free)",
+      "value": "Up to 30 stored",
+      "quote": "Free includes up to 30 cloud-stored conversations.",
+      "source": "https://www.warp.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Build plan",
+      "value": "$20 of agent usage included each month",
+      "quote": "$20 of agent usage included each month at API rates",
+      "source": "https://www.warp.dev/pricing",
+      "kind": "paid"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.warp.dev/pricing",
+      "title": "Warp pricing"
+    }
+  ],
+  "id": "warp",
+  "category": "ai-coding",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

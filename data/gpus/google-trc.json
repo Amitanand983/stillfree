@@ -1,0 +1,116 @@
+{
+  "id": "google-trc",
+  "name": "Google TPU Research Cloud (TRC)",
+  "url": "https://sites.research.google/trc/about/",
+  "summary": "Researchers accepted into TRC get Cloud TPUs at no charge, and are expected to share their research.",
+  "free_type": "application",
+  "models": [
+    "Cloud TPU"
+  ],
+  "limits": [
+    {
+      "what": "Price for accepted researchers",
+      "value": "No charge",
+      "quote": "Researchers accepted into the TRC program will have access to Cloud TPUs at no charge",
+      "source": "https://sites.research.google/trc/about/",
+      "highlight": 1
+    },
+    {
+      "what": "Expectation",
+      "value": "Share TRC-supported research",
+      "quote": "Participants in the TRC program will be expected to share their TRC-supported research",
+      "source": "https://sites.research.google/trc/about/"
+    },
+    {
+      "what": "Who can apply",
+      "value": "Anyone can apply; approved applicants are invited on a rolling basis",
+      "quote": "Invitations are sent out to approved applicants on a rolling basis.",
+      "source": "https://sites.research.google/trc/faq",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Pool size",
+      "value": "A cluster of more than 1,000 Cloud TPU devices",
+      "quote": "TRC enables researchers to access a cluster of more than 1,000 Cloud TPU devices.",
+      "source": "https://sites.research.google/trc/about/",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Quota is temporary",
+      "value": "Free TPU quota is granted to your Google Cloud project on a temporary basis",
+      "quote": "free Cloud TPU quota is granted to the invitee's Google Cloud Platform project on a temporary basis and is ready to use within minutes.",
+      "source": "https://sites.research.google/trc/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Other GCP services are not free",
+      "value": "Only the Cloud TPUs are free; the VM and storage bucket you use with them are billed (usually small)",
+      "quote": "While Cloud TPUs are free to use for TRC participants, other GCP services are not.",
+      "source": "https://sites.research.google/trc/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Typical side costs",
+      "value": "A small n1-standard-2 VM to drive the TPUs and Cloud Storage buckets for training data",
+      "quote": "Participants can expect to utilize small VM instances (n1-standard-2) to drive their TPUs as well as Google Cloud Storage (GCS) buckets to hold training data.",
+      "source": "https://sites.research.google/trc/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Not usable with Vertex",
+      "value": "TRC TPU quota does not work with CMLE, CAIP or Vertex workflows; use Compute Engine",
+      "quote": "Cloud TPU quota granted under the TRC program is not compatible with CMLE / CAIP / Vertex-based workflows",
+      "source": "https://sites.research.google/trc/faq",
+      "kind": "watch"
+    },
+    {
+      "what": "Feedback expected",
+      "value": "Participants should be willing to share detailed feedback with Google",
+      "quote": "They should also be willing to share detailed feedback with Google to help us improve the TRC program and the underlying Cloud TPU platform over time.",
+      "source": "https://sites.research.google/trc/about/",
+      "kind": "watch"
+    },
+    {
+      "what": "Terms and AI principles",
+      "value": "Participants accept Google's Terms and Conditions and agree to follow the Google AI principles",
+      "quote": "agree to conduct their research in accordance with the Google AI principles.",
+      "source": "https://sites.research.google/trc/about/",
+      "kind": "watch"
+    },
+    {
+      "what": "Free TPUs without applying",
+      "value": "Cloud TPUs are also free to use in the browser through Google Colab",
+      "quote": "you can access them for free in your browser using Google Colab.",
+      "source": "https://sites.research.google/trc/about/",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://sites.research.google/trc/about/",
+      "title": "About TRC"
+    },
+    {
+      "url": "https://sites.research.google/trc/faq",
+      "title": "Google TPU Research Cloud (TRC) docs"
+    }
+  ],
+  "category": "gpus",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

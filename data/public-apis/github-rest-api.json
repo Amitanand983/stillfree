@@ -1,0 +1,120 @@
+{
+  "id": "github-rest-api",
+  "name": "GitHub REST API",
+  "url": "https://docs.github.com/en/rest",
+  "summary": "Free API access: 60 requests an hour without a token, 5,000 an hour with a personal token.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Unauthenticated",
+      "value": "60 requests an hour",
+      "quote": "The primary rate limit for unauthenticated requests is 60 requests per hour",
+      "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "n": {
+        "amount": 60,
+        "unit": "requests",
+        "per": "hour",
+        "scope": "unauthenticated"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "With a personal token",
+      "value": "5,000 requests an hour",
+      "quote": "personal rate limit of 5,000 requests per hour",
+      "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "n": {
+        "amount": 5000,
+        "unit": "requests",
+        "per": "hour"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "At the primary limit",
+      "value": "Returns 403 or 429 once the limit is exceeded",
+      "quote": "If you exceed your primary rate limit, you will receive a 403 or 429 response",
+      "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "GITHUB_TOKEN in Actions (per repository)",
+      "value": "1,000 requests an hour",
+      "quote": "The rate limit for GITHUB_TOKEN is 1,000 requests per hour per repository",
+      "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "hour",
+        "scope": "actions"
+      },
+      "highlight": 3
+    },
+    {
+      "what": "Git LFS API (authenticated)",
+      "value": "3,000 requests a minute",
+      "quote": "a limit of 300 requests per minute for unauthenticated requests and 3,000 requests per minute for authenticated requests",
+      "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "kind": "limit",
+      "n": {
+        "amount": 3000,
+        "unit": "requests",
+        "per": "minute",
+        "scope": "lfs"
+      }
+    },
+    {
+      "what": "Secondary limits",
+      "value": "Up to 100 concurrent requests; other secondary limits also apply",
+      "quote": "No more than 100 concurrent requests are allowed.",
+      "source": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "docs_url": "https://docs.github.com/en/rest/repos/repos"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Public repo details. Works without a token (60 requests an hour);\n# add -H \"Authorization: Bearer $GITHUB_TOKEN\" for 5,000 an hour.\ncurl -H \"Accept: application/vnd.github+json\" https://api.github.com/repos/withastro/astro",
+    "base_url_quote": "/repos/{owner}/{repo}",
+    "base_url_source": "https://docs.github.com/en/rest/repos/repos"
+  },
+  "try_it": {
+    "url": "https://api.github.com/repos/{repo}",
+    "params": [
+      {
+        "key": "repo",
+        "label": "Repository",
+        "default": "withastro/astro",
+        "raw": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "title": "GitHub REST API rate limits"
+    }
+  ],
+  "category": "public-apis",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

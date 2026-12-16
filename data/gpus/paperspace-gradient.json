@@ -1,0 +1,115 @@
+{
+  "id": "paperspace-gradient",
+  "name": "Paperspace Gradient (DigitalOcean)",
+  "url": "https://www.paperspace.com/",
+  "summary": "Free Gradient plan with free GPU notebooks on basic instances: public projects only, 5GB storage, 12-hour auto-shutdown.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Auto-shutdown (Free plan)",
+      "value": "12 hours",
+      "quote": "Auto-shutdown (12 hour limit)",
+      "source": "https://www.paperspace.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Storage (Free plan)",
+      "value": "5GB",
+      "quote": "Public projects Auto-shutdown (12 hour limit) 5GB storage Basic instances",
+      "source": "https://www.paperspace.com/pricing",
+      "n": {
+        "amount": 5,
+        "unit": "gb_storage",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Projects (Free plan)",
+      "value": "Public only",
+      "quote": "Public projects Auto-shutdown (12 hour limit) 5GB storage Basic instances",
+      "source": "https://www.paperspace.com/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Beyond the free tier",
+      "value": "Instances outside the free tier are billed per hour",
+      "quote": "Instances outside of the free-tier are billed per hour at their hourly rate.",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    },
+    {
+      "what": "Storage over the plan limit",
+      "value": "$0.29 per GB for storage overage",
+      "quote": "You are also charged for storage overages ($0.29/GB) and for compute usage (unless you are using a “free” instance types).",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "overage"
+    },
+    {
+      "what": "Pro plan",
+      "value": "$12 a month plus instance usage; private projects, 15GB storage, configurable auto-shutdown, mid-range instances",
+      "quote": "Pro For ML/AI engineers, data scientists, and researchers $12 per month",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Growth plan",
+      "value": "$39 a month plus instance usage; private projects, 50GB storage, high-end instances",
+      "quote": "Growth For teams, research groups, & startups $39 per month",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "paid"
+    },
+    {
+      "what": "Notebooks (T0 team plan, $0)",
+      "value": "Up to 10 notebooks in total",
+      "quote": "Total Notebooks: 10",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Running notebooks (T0 team plan, $0)",
+      "value": "1 notebook running at a time",
+      "quote": "Running Notebook limit: 1",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Persistent storage (T0 team plan, $0)",
+      "value": "10GB included, then $0.29 per GB",
+      "quote": "10GB Persistent Storage included ($0.29/GB overage)",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "T0 plan uses public notebooks",
+      "value": "The $0 T0 team plan allows public notebooks and low instance types only",
+      "quote": "Low Instance Types Public Notebooks",
+      "source": "https://www.paperspace.com/pricing",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.paperspace.com/pricing",
+      "title": "Paperspace pricing"
+    }
+  ],
+  "category": "gpus",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

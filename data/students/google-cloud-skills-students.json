@@ -1,0 +1,65 @@
+{
+  "id": "google-cloud-skills-students",
+  "name": "Google Cloud Skills credits for students",
+  "url": "https://cloud.google.com/edu/students",
+  "summary": "200 free Google Skills credits for students, for hands-on Google Cloud labs, skill badges and courses. Credits expire one year after they're issued.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credits",
+      "value": "200 Google Skills credits",
+      "quote": "200 free Google Skills credits",
+      "source": "https://cloud.google.com/edu/students",
+      "highlight": 1
+    },
+    {
+      "what": "Expiry",
+      "value": "One year after they're issued",
+      "quote": "Credits expire one year after they are issued",
+      "source": "https://cloud.google.com/edu/students",
+      "highlight": 2
+    },
+    {
+      "what": "Who can request the credits",
+      "value": "University students, at no cost",
+      "quote": "University students can request 200 Google Skills credits to use toward courses and labs at no cost",
+      "source": "https://cloud.google.com/learn/training?hl=en",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Google Skills Arcade",
+      "value": "No-cost access to hands-on labs",
+      "quote": "No-cost access to hands-on labs",
+      "source": "https://cloud.google.com/edu/students",
+      "kind": "limit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/edu/students",
+      "title": "Google Cloud for students"
+    },
+    {
+      "url": "https://cloud.google.com/learn/training?hl=en",
+      "title": "Google Cloud Skills credits for students docs"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

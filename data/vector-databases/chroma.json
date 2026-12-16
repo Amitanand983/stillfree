@@ -1,0 +1,54 @@
+{
+  "id": "chroma",
+  "name": "Chroma",
+  "url": "https://www.trychroma.com/",
+  "summary": "Open-source search database for AI (Apache 2.0). Chroma Cloud is winding down: no writes from Dec 7, 2026, and no reads from Dec 22, 2026.",
+  "free_type": "open-source",
+  "limits": [
+    {
+      "what": "Licence (self-host)",
+      "value": "Open-source ChromaDB continues under Apache 2.0",
+      "quote": "Open-source ChromaDB remains available under the Apache 2.0 license",
+      "source": "https://www.trychroma.com/cloud-wind-down",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Chroma Cloud wind-down",
+      "value": "Writes disabled December 7, 2026; reads disabled December 22, 2026",
+      "quote": "December 7, 2026 — Writes disabled",
+      "source": "https://www.trychroma.com/cloud-wind-down",
+      "kind": "watch"
+    },
+    {
+      "what": "Chroma Cloud reads end",
+      "value": "Export existing data before December 22, 2026",
+      "quote": "December 22, 2026 — Reads disabled",
+      "source": "https://www.trychroma.com/cloud-wind-down",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.trychroma.com/cloud-wind-down",
+      "title": "Chroma Cloud wind-down timeline"
+    }
+  ],
+  "category": "vector-databases",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

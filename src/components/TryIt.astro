@@ -1,0 +1,62 @@
+---
+// "Try it live": runs a keyless GET request from the visitor's browser and shows the reply as text.
+// Nothing goes through stillfree; the request goes straight to the provider.
+import type { Entry } from '../lib/data';
+import { host } from '../lib/data';
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const t = e.try_it!;
+const params = t.params ?? [];
+---
+<div class="tryit mt-3 overflow-hidden rounded-xl border border-line bg-sheet" data-tryit={t.url} data-raw={params.filter((p) => p.raw).map((p) => p.key).join(',')}>
+  <div class="flex items-center justify-between border-b border-line px-3 py-2">
+    <span class="text-xs text-muted">Try it live: runs in your browser, straight to {host(t.url)}</span>
+  </div>
+  <form class="flex flex-wrap items-end gap-2 px-3 py-3">
+    {params.map((p) => (
+      <label class="flex min-w-0 flex-1 flex-col gap-1 text-xs text-muted">
+        {p.label}
+        <input name={p.key} value={p.default} required class="w-full min-w-[8rem] rounded-lg border border-line bg-paper px-2.5 py-1.5 font-mono text-sm text-ink focus:border-free focus:outline-none" />
+      </label>
+    ))}
+    <button type="submit" class="rounded-lg bg-ink px-3.5 py-1.5 text-sm font-medium text-sheet hover:bg-free disabled:opacity-50">Run request</button>
+  </form>
+  <p class="border-t border-line px-3 py-2 font-mono text-xs break-all text-muted" data-tryit-url></p>
+  <pre hidden class="max-h-72 overflow-auto border-t border-line px-3 py-3 font-mono text-code leading-relaxed whitespace-pre-wrap" data-tryit-out></pre>
+</div>
+
+<script>
+  // One handler for every Try it panel on the page.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-tryit]')) {
+    const form = box.querySelector('form')!;
+    const urlLine = box.querySelector<HTMLElement>('[data-tryit-url]')!;
+    const out = box.querySelector<HTMLElement>('[data-tryit-out]')!;
+    const raw = new Set((box.dataset.raw || '').split(',').filter(Boolean));
+    const build = () => box.dataset.tryit!.replace(/\{(\w+)\}/g, (_, k) => {
+      const v = (form.elements.namedItem(k) as HTMLInputElement | null)?.value.trim() ?? '';
+      return raw.has(k) ? v : encodeURIComponent(v);
+    });
+    const show = () => (urlLine.textContent = 'GET ' + build());
+    form.addEventListener('input', show); show();
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const btn = form.querySelector('button')!;
+      const url = build();
+      if (!url.startsWith('https://')) return;
+      btn.disabled = true; out.hidden = false; out.textContent = 'Running…';
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, { headers: { Accept: 'application/json, text/plain;q=0.9, */*;q=0.5' } });
+        let body = await res.text();
+        try { body = JSON.stringify(JSON.parse(body), null, 2); } catch { /* not JSON: show as text */ }
+        const ms = Math.round(performance.now() - t0);
+        out.textContent = `HTTP ${res.status}, ${ms} ms\n\n` + (body.length > 6000 ? body.slice(0, 6000) + '\n…(cut at 6,000 characters)' : body);
+      } catch (err) {
+        out.textContent = `The request failed in your browser (${(err as Error).message}). The provider may be down or blocking it; try the curl example instead.`;
+      } finally {
+        // A short pause between runs keeps us polite to free APIs.
+        setTimeout(() => (btn.disabled = false), 1500);
+      }
+    });
+  }
+</script>

@@ -1,0 +1,219 @@
+{
+  "id": "cloudflare-workers",
+  "name": "Cloudflare Workers",
+  "url": "https://workers.cloudflare.com/",
+  "summary": "Serverless functions at the edge. Free plan: 100,000 requests a day, 10 ms CPU per request; static asset requests are free.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Requests (Free)",
+      "value": "100,000 a day",
+      "quote": "100,000 per day",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "n": {
+        "amount": 100000,
+        "unit": "requests",
+        "per": "day"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "CPU time (Free)",
+      "value": "10 ms per request",
+      "quote": "10 milliseconds of CPU time per invocation",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "highlight": 2
+    },
+    {
+      "what": "Static assets",
+      "value": "Free and unlimited",
+      "quote": "Requests to static assets are free and unlimited",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+    },
+    {
+      "what": "At the daily request limit",
+      "value": "Cloudflare returns Error 1027; depending on the route, the Worker is bypassed or an error page is served. Resets at midnight UTC",
+      "quote": "When a Worker exceeds this limit, Cloudflare returns Error 1027",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "overage",
+      "outcome": "blocked"
+    },
+    {
+      "what": "Over the CPU limit",
+      "value": "Cloudflare returns Error 1102 'Worker exceeded resource limits'",
+      "quote": "When a Worker exceeds its CPU time limit, Cloudflare returns Error 1102 to the client with the message `Worker exceeded resource limits`.",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "overage"
+    },
+    {
+      "what": "KV over the free limit",
+      "value": "Further operations of that type fail with an error until the daily reset at 00:00 UTC",
+      "quote": "If you exceed any one of these limits, further operations of that type will fail with an error.",
+      "source": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Memory per isolate (Free)",
+      "value": "128 MB",
+      "quote": "Memory 128 MB 128 MB",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "limit",
+      "quote_context": "Account plan limits, row ‘Memory’. Columns: Feature, Workers Free, Workers Paid (Free is first)"
+    },
+    {
+      "what": "Subrequests per request (Free)",
+      "value": "50",
+      "quote": "Subrequests 50/request 10,000/request",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Account plan limits, row ‘Subrequests’. Columns: Feature, Workers Free, Workers Paid (Free is first)"
+    },
+    {
+      "what": "Number of Workers (Free)",
+      "value": "100",
+      "quote": "Number of Workers 100 5001",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 100,
+        "unit": "projects",
+        "per": "cap"
+      },
+      "quote_context": "Account plan limits, row ‘Number of Workers’. Columns: Workers Free, Workers Paid (the last “1” is a footnote mark)"
+    },
+    {
+      "what": "Cron Triggers per account (Free)",
+      "value": "5",
+      "quote": "Number of Cron Triggers per account 5 1,000",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Static asset files per Worker version (Free)",
+      "value": "20,000, each up to 25 MiB",
+      "quote": "Number of Static Asset files per Worker version 20,000 100,000",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "limit",
+      "n": {
+        "amount": 20000,
+        "unit": "files",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Worker size (Free)",
+      "value": "64 MiB",
+      "quote": "Worker size 64 MiB 64 MiB",
+      "source": "https://developers.cloudflare.com/workers/platform/limits",
+      "kind": "limit"
+    },
+    {
+      "what": "Workers KV reads (Free)",
+      "value": "100,000 a day",
+      "quote": "Keys read 100,000 / day",
+      "source": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 100000,
+        "unit": "requests",
+        "per": "day",
+        "scope": "kv"
+      }
+    },
+    {
+      "what": "Workers KV writes (Free)",
+      "value": "1,000 a day",
+      "quote": "Keys written 1,000 / day",
+      "source": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "day",
+        "scope": "kv"
+      }
+    },
+    {
+      "what": "Workers KV storage (Free)",
+      "value": "1 GB",
+      "quote": "Stored data 1 GB",
+      "source": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "gb_storage",
+        "per": "cap"
+      }
+    },
+    {
+      "what": "Hyperdrive queries (Free)",
+      "value": "100,000 a day",
+      "quote": "Database queries2 100,000 / day",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 100000,
+        "unit": "requests",
+        "per": "day",
+        "scope": "hyperdrive"
+      },
+      "quote_context": "Hyperdrive limits, row ‘Database queries’ (the “2” is a footnote mark). Columns: Free plan, Paid plan"
+    },
+    {
+      "what": "Workers Paid plan",
+      "value": "$5 a month minimum per account",
+      "quote": "for a minimum charge of $5 USD per month for an account.",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "paid",
+      "price": {
+        "amount": 5,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "minimum, per account"
+      }
+    },
+    {
+      "what": "Egress on paid",
+      "value": "No extra charge for data transfer (egress) or bandwidth",
+      "quote": "There are no additional charges for data transfer (egress) or throughput (bandwidth).",
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "kind": "paid"
+    }
+  ],
+  "next_plan": "Workers Paid plan",
+  "sources": [
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Workers pricing"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers/platform/limits",
+      "title": "Cloudflare Workers docs"
+    },
+    {
+      "url": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "title": "Cloudflare Workers pricing"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Start building for free — no credit card required.",
+      "source": "https://workers.cloudflare.com/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

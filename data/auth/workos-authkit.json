@@ -1,0 +1,46 @@
+{
+  "id": "workos-authkit",
+  "name": "WorkOS AuthKit",
+  "url": "https://workos.com/user-management",
+  "summary": "AuthKit user management is free up to 1 million users; $2,500 a month for each additional million.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Users (AuthKit)",
+      "value": "Up to 1 million free",
+      "quote": "Up to 1 million users Free",
+      "source": "https://workos.com/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Past 1 million users",
+      "value": "$2,500 a month for each additional 1M users",
+      "quote": "Per additional 1M users $2,500 / mo",
+      "source": "https://workos.com/pricing",
+      "kind": "overage",
+      "outcome": "charged"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://workos.com/pricing",
+      "title": "WorkOS pricing"
+    }
+  ],
+  "category": "auth",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "manual",
+  "last_verified": "2026-12-16"
+}

@@ -1,0 +1,145 @@
+{
+  "id": "elevenlabs",
+  "name": "ElevenLabs API",
+  "url": "https://elevenlabs.io/",
+  "summary": "Free API plan for text to speech and Scribe speech to text. Voice Library voices are not available through the API on Free.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Text to speech (Free)",
+      "value": "10,000 characters on Eleven v4, v3, Multilingual v2; 20,000 on Turbo models",
+      "quote": "Free includes 10,000 characters on Eleven v4, v3 and Multilingual v2, 20,000 on Turbo-class models, 4.5 hours of Scribe batch, and 2.5 hours of realtime",
+      "source": "https://elevenlabs.io/pricing/api",
+      "highlight": 1
+    },
+    {
+      "what": "Speech to text (Free)",
+      "value": "4.5 hours batch, 2.5 hours realtime",
+      "quote": "Free includes 10,000 characters on Eleven v4, v3 and Multilingual v2, 20,000 on Turbo-class models, 4.5 hours of Scribe batch, and 2.5 hours of realtime",
+      "source": "https://elevenlabs.io/pricing/api",
+      "highlight": 2
+    },
+    {
+      "what": "Voice Library on the API",
+      "value": "Not on Free",
+      "quote": "Voice Library voices cannot be used through the API on Free",
+      "source": "https://elevenlabs.io/pricing/api"
+    },
+    {
+      "what": "Monthly credits (Free)",
+      "value": "10k credits a month",
+      "quote": "3 Projects in Studio 10k credits per month",
+      "source": "https://elevenlabs.io/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "API on the free plan",
+      "value": "Most endpoints work on Free and deduct credits from your account",
+      "quote": "Most of our API endpoints are available for all plans, including the free plan. If you send a request to one of our API endpoints using your API key, it will deduct credits from your account.",
+      "source": "https://elevenlabs.io/docs/help-center/technical/how-much-does-it-cost-to-use-the-api",
+      "kind": "limit"
+    },
+    {
+      "what": "Commercial use",
+      "value": "Commercial license starts at the Starter plan",
+      "quote": "Everything in free, plus Commercial License",
+      "source": "https://elevenlabs.io/pricing",
+      "kind": "watch"
+    },
+    {
+      "what": "Commercial use on Free",
+      "value": "Non-commercial use only",
+      "quote": "The free plan does not include a commercial license and cannot be used for any commercial purpose.",
+      "source": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Starter plan",
+      "value": "$1 the first month, then $6 a month",
+      "quote": "Starter Billed monthly $1 first month Then $6 per month",
+      "source": "https://elevenlabs.io/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 6,
+        "currency": "USD",
+        "per": 1,
+        "unit": "month",
+        "note": "$1 the first month"
+      }
+    },
+    {
+      "what": "Flash / Turbo text to speech (pay as you go)",
+      "value": "$0.04 per 1K characters",
+      "quote": "Flash / Turbo Text to Speech $0.04 Price per 1K characters",
+      "source": "https://elevenlabs.io/pricing/api",
+      "kind": "paid"
+    },
+    {
+      "what": "Startup Grants Program",
+      "value": "12 months free and 33M characters for new startups building conversational AI agents",
+      "quote": "Build intelligent, real-time conversational AI agents into your new product or startup for free with an ElevenLabs Grant.",
+      "source": "https://elevenlabs.io/pricing/api",
+      "kind": "eligibility"
+    },
+    {
+      "what": "v3 model request size",
+      "value": "5,000 character limit",
+      "quote": "Emotionally rich delivery for dramatic performances High quality, expressive delivery 70+ languages supported 5,000 character limit",
+      "source": "https://elevenlabs.io/pricing/api",
+      "kind": "limit",
+      "highlight": 3
+    }
+  ],
+  "quickstart": {
+    "signup_url": "https://elevenlabs.io/app/api/api-keys",
+    "docs_url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "key_env": "ELEVENLABS_API_KEY"
+  },
+  "snippet": {
+    "language": "bash",
+    "label": "curl",
+    "code": "# Text to speech. Pick a voice id from your ElevenLabs voice library.\ncurl -X POST \"https://api.elevenlabs.io/v1/text-to-speech/$VOICE_ID\" \\\n  -H \"xi-api-key: $ELEVENLABS_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"Hello from stillfree\"}' \\\n  --output hello.mp3",
+    "base_url_quote": "https://api.elevenlabs.io/v1/text-to-speech/",
+    "base_url_source": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert"
+  },
+  "next_plan": "Starter plan",
+  "sources": [
+    { "url": "https://join.elevenlabs.io/api/developer-api-2", "title": "ElevenLabs API free signup" },
+    {
+      "url": "https://elevenlabs.io/pricing/api",
+      "title": "ElevenLabs API pricing"
+    },
+    {
+      "url": "https://elevenlabs.io/pricing",
+      "title": "ElevenLabs API pricing"
+    },
+    {
+      "url": "https://elevenlabs.io/docs/help-center/technical/how-much-does-it-cost-to-use-the-api",
+      "title": "ElevenLabs API docs"
+    },
+    {
+      "url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+      "title": "ElevenLabs publishing and commercial use"
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Sign up free, no credit card required",
+      "source": "https://join.elevenlabs.io/api/developer-api-2"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16",
+  "use": "personal"
+}

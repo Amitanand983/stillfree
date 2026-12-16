@@ -1,0 +1,117 @@
+{
+  "id": "netlify",
+  "name": "Netlify",
+  "url": "https://www.netlify.com/",
+  "summary": "Deploy sites and apps from Git, AI tools or the API. Free plan with a 300-credit limit covering deploys, compute, bandwidth and requests.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Usage credits (Free)",
+      "value": "300 credit limit",
+      "quote": "300 credit limit",
+      "source": "https://www.netlify.com/pricing/",
+      "highlight": 1
+    },
+    {
+      "what": "Plan",
+      "value": "Free forever",
+      "quote": "Build and deploy free forever",
+      "source": "https://www.netlify.com/pricing/"
+    },
+    {
+      "what": "Team members (Free)",
+      "value": "1 free member",
+      "quote": "Limited to 1 free member, with free & unlimited Git Contributors on public repos.",
+      "source": "https://www.netlify.com/pricing/",
+      "kind": "limit",
+      "n": {
+        "amount": 1,
+        "unit": "seats",
+        "per": "cap"
+      },
+      "highlight": 2
+    },
+    {
+      "what": "Analytics retention (Free)",
+      "value": "1 day of web analytics and RUM data",
+      "quote": "Free includes 1-day retention for web analytics and Real User Monitoring.",
+      "source": "https://netlify.com/pricing/personal-vs-free",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "At the credit limit",
+      "value": "Sites pause until the next billing cycle",
+      "quote": "When a site reaches its monthly usage limits, it enters a paused state until the start of the next billing cycle.",
+      "source": "https://www.netlify.com/pricing/",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "At the credit limit: all projects",
+      "value": "One project over the limit pauses every project on the account",
+      "quote": "Please note that if one project exceeds its limits, all projects on your account will be paused.",
+      "source": "https://www.netlify.com/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "At the credit limit: what visitors see",
+      "value": "Visitors get a Site not available page; no new production deploys",
+      "quote": "Once your monthly credit allotment is used up for all web projects on your team, all of your web projects (sites/apps) are paused and visitors to your web projects will find a Site not available page",
+      "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans/",
+      "kind": "overage"
+    },
+    {
+      "what": "No charges on Free",
+      "value": "Hard monthly limits that cannot incur costs",
+      "quote": "The free plan is always free, with hard monthly limits that cannot be exceeded or incur any costs.",
+      "source": "https://www.netlify.com/pricing/",
+      "kind": "overage"
+    },
+    {
+      "what": "Personal plan",
+      "value": "$9 a month (1,000 credits)",
+      "quote": "It also adds secret detection on every deploy and prioritized support — for $9/month.",
+      "source": "https://netlify.com/pricing/personal-vs-free",
+      "kind": "paid"
+    },
+    {
+      "what": "No free trial",
+      "value": "No trial; use the Free plan to test",
+      "quote": "We do not have a free trial but you can test out Netlify on the free plan.",
+      "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans/",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.netlify.com/pricing/",
+      "title": "Netlify pricing"
+    },
+    {
+      "url": "https://netlify.com/pricing/personal-vs-free",
+      "title": "Netlify pricing"
+    },
+    {
+      "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans/",
+      "title": "Netlify docs"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

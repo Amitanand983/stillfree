@@ -1,0 +1,95 @@
+{
+  "id": "upstash-qstash",
+  "name": "Upstash QStash",
+  "category": "cron-jobs",
+  "url": "https://upstash.com/pricing/qstash",
+  "summary": "HTTP message queue with schedules. Free plan: 1,000 messages a day, 10 active schedules, 3 days of logs. Pay as You Go is $1 per 100K messages.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Messages per day (Free)",
+      "value": "1,000",
+      "quote": "Messages per Day 1,000",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "limit",
+      "highlight": 1
+    },
+    {
+      "what": "Active schedules (Free)",
+      "value": "10",
+      "quote": "Max Active Schedules 10 1,000 10000 50000 Custom",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "limit",
+      "highlight": 2,
+      "quote_context": "Compare Plans table; first value is the Free column"
+    },
+    {
+      "what": "Max monthly bandwidth (Free)",
+      "value": "50 GB",
+      "quote": "Max Monthly Bandwidth 50 GB 50 GB 1 TB 5 TB Unlimited",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "limit",
+      "highlight": 3,
+      "quote_context": "Compare Plans table; first value is the Free column"
+    },
+    {
+      "what": "Logs retention (Free)",
+      "value": "3 days",
+      "quote": "Max Logs Retention 3 days 7 days 14 days 14 days Custom",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "limit",
+      "quote_context": "Compare Plans table; first value is the Free column"
+    },
+    {
+      "what": "Schedule runs count as messages",
+      "value": "Billed once each time a schedule triggers",
+      "quote": "Scheduled messages are billed once for each time the schedule triggers.",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "watch"
+    },
+    {
+      "what": "Over the daily message limit",
+      "value": "Soft limit; QStash contacts you to discuss an upgrade",
+      "quote": "If usage continues to exceed the limit, we will contact you to discuss an upgrade",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "overage",
+      "outcome": "upgrade"
+    },
+    {
+      "what": "If limits stay exceeded",
+      "value": "API may return 429 errors",
+      "quote": "the API may start returning 429 rate limit errors",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "overage"
+    },
+    {
+      "what": "Pay as You Go",
+      "value": "$1 per 100K messages",
+      "quote": "$1 per 100K messages",
+      "source": "https://upstash.com/pricing/qstash",
+      "kind": "paid"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://upstash.com/pricing/qstash",
+      "title": "QStash pricing"
+    }
+  ],
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-16"
+}

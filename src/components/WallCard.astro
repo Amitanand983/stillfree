@@ -1,0 +1,69 @@
+---
+// One entry as a visual card for the Shortlists wall: logo, the quoted headline number, a small motif.
+// The quote and its source slide up on hover or focus, so every number stays one move from its evidence.
+import { headline, CATEGORIES, categoryName, formatDate, host, FREE_TYPE, type Entry } from '../lib/data';
+import Logo from './Logo.astro';
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+// Green-family tints only, to match the site's glow.
+const TINTS = ['#2fbf8a', '#7ccf5a', '#17a39a', '#9ad04a', '#4fb88f'];
+const tint = TINTS[CATEGORIES.findIndex((c) => c.id === e.category) % TINTS.length];
+const l = headline(e);
+
+// The big number comes from the quoted limit: its structured amount, else the first number in its value.
+const compact = (n: number) => (n >= 1e9 ? `${+(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${+(n / 1e3).toFixed(1)}K` : n.toLocaleString('en-US'));
+const UNITS: Record<string, string> = { credits_usd: 'in credits', gb_storage: 'GB storage', gb_transfer: 'GB transfer', gb_ingest: 'GB ingest', build_minutes: 'build minutes', audio_hours: 'audio hours', vcpu_minutes: 'vCPU minutes', instance_hours: 'instance hours', rows_read: 'rows read' };
+const PER: Record<string, string> = { month: 'a month', day: 'a day', minute: 'a minute', hour: 'an hour', second: 'a second', year: 'a year', once: 'one-off', cap: 'included' };
+let big = '', unit = '', per = '';
+if (l?.n && l.n.amount != null) {
+  big = l.n.unit === 'credits_usd' ? `$${compact(l.n.amount)}` : compact(l.n.amount);
+  unit = UNITS[l.n.unit] ?? l.n.unit.replace(/_/g, ' ');
+  per = PER[l.n.per] ?? '';
+} else if (l) {
+  const m = l.value.match(/([$€£₹]\s?\d[\d,.]*\s?(?:[KMB]\b|GB|TB|MB)?|\d[\d,.]*\s?(?:[KMB]\b|GB|TB|MB)?)/);
+  if (m && m[1].length <= 8) {
+    big = m[1].replace(/\s+/g, '');
+    unit = l.value.replace(m[0], '').replace(/^(up to|up|includes?|free|of)\s+/i, '').replace(/\s+/g, ' ').trim();
+    // A value that lists several things keeps only the first, so the pill never ends mid-fact.
+    unit = unit.split(/[,;]/)[0].trim();
+    if (unit.length > 20) unit = unit.slice(0, 20).replace(/[\s,;:.-]+\S*$/, '') + '…';
+  }
+}
+const noCard = e.signup.card_required.value === false;
+---
+<article data-card-id={e.id} class="wcard" style={`--tint:${tint}`} draggable="false">
+  <span class="wc-scene">
+    <span class="wc-glow" aria-hidden="true"></span>
+    <span class="wc-grid" aria-hidden="true"></span>
+    <span class="wc-halo" aria-hidden="true"></span>
+    <span class="wc-spark s1" aria-hidden="true"></span><span class="wc-spark s2" aria-hidden="true"></span><span class="wc-spark s3" aria-hidden="true"></span>
+    <span class="wc-motif" aria-hidden="true">
+      {e.category === 'students' ? (
+        <svg viewBox="0 0 96 96"><path class="m-ring" d="M48 22L10 40l38 18 38-18z" /><path class="m-ring" d="M26 50v14c6 7 14 10 22 10s16-3 22-10V50" /><path class="m-arrow" d="M86 40v22" /><circle class="m-dot" cx="86" cy="66" r="3" /></svg>
+      ) : e.free_type === 'free-tier' || e.free_type === 'free-models' ? (
+        <svg viewBox="0 0 96 96"><circle class="m-pulse p1" cx="48" cy="48" r="26" /><circle class="m-pulse p2" cx="48" cy="48" r="26" /><circle class="m-ring" cx="48" cy="48" r="38" /><circle class="m-dot" cx="48" cy="10" r="3.5" /></svg>
+      ) : e.free_type === 'free-credits' || e.free_type === 'trial' ? (
+        <svg viewBox="0 0 96 96"><ellipse class="m-coin m-c3" cx="48" cy="72" rx="26" ry="8" /><ellipse class="m-coin m-c2" cx="48" cy="62" rx="26" ry="8" /><ellipse class="m-coin m-c1" cx="48" cy="52" rx="26" ry="8" /><circle class="m-drop" cx="48" cy="12" r="4" /></svg>
+      ) : e.free_type === 'application' ? (
+        <svg viewBox="0 0 96 96"><path class="m-ring" d="M10 56L86 18 62 78 46 56z" /><path class="m-arrow" d="M46 56L86 18" /><path class="m-trail" d="M4 74c14-4 22-2 30 6" /></svg>
+      ) : (
+        <svg viewBox="0 0 96 96"><path class="m-ring" d="M36 28L14 48l22 20M60 28l22 20-22 20" /><path class="m-trail" d="M54 22L42 74" /></svg>
+      )}
+    </span>
+    <Logo id={e.id} name={e.name} class="wc-logo size-14" />
+    {(big || e.free_type) && <span class="wc-stat">{big ? <><i class="wc-pip" aria-hidden="true"></i><b class="tabular-nums">{big}</b>{unit && <span>{unit}</span>}{per && <i>{per}</i>}</> : <><i class="wc-pip" aria-hidden="true"></i><span>{FREE_TYPE[e.free_type]}</span></>}</span>}
+  </span>
+  <span class="wc-foot">
+    <span class="min-w-0 flex-1">
+      <a href={`/${e.category}/${e.id}`} class="wcard-link block truncate text-sm leading-tight font-semibold">{e.name}</a>
+      <span class="flex items-center gap-1.5 truncate text-[0.7rem] text-ink/60"><i class="wc-dot" aria-hidden="true"></i>{categoryName(e.category)}</span>
+    </span>
+    <span class="wc-chip wc-ok" title={`Checked ${formatDate(e.last_verified)}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" /></svg></span>
+    {noCard && <span class="wc-chip" title="No card needed"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2" /><path d="M2.5 9h15M4 16.5L16 3.5" /></svg><span class="sr-only">No card needed</span></span>}
+  </span>
+  {l && <span class="wc-proof" data-proof>
+    <a href={`/${e.category}/${e.id}`} class="evidence" draggable="false">{l.quote}</a>
+    <a href={l.source} target="_blank" rel="noopener" class="tap-zone wcard-source mt-1.5 self-start text-[0.7rem] underline underline-offset-2">{host(l.source)}</a>
+    <span class="mt-0.5 text-[0.7rem] text-ink/60"><span data-checked={e.last_verified}>Checked {formatDate(e.last_verified)}</span></span>
+  </span>}
+</article>
