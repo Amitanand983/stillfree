@@ -94,7 +94,7 @@
   },
   "status": "partial",
   "verified_by": "agent+review",
-  "last_verified": "2026-12-18",
+  "last_verified": "2026-12-19",
   "quickstart": {
     "docs_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
   }
