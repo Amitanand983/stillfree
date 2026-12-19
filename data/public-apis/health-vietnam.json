@@ -1,0 +1,76 @@
+{
+  "id": "health-vietnam",
+  "name": "Health Vietnam",
+  "url": "https://github.com/healthvietnam/healthvietnam.com",
+  "summary": "Zero-auth Streamable HTTP Model Context Protocol (MCP) server with 37 stateless clinical calculators and a 15-language health directory licensed under CC BY 4.0.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Authentication & access",
+      "value": "None required (public read-only, rate-limited)",
+      "quote": "Authentication: None required (public read-only, rate-limited)",
+      "source": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Clinical calculators via MCP",
+      "value": "37 stateless calculators & screeners",
+      "quote": "37 stateless calculators & validated screeners via MCP",
+      "source": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md",
+      "highlight": 2
+    },
+    {
+      "what": "Intended usage & scraping",
+      "value": "Interactive Q&A and education only; bulk scraping prohibited",
+      "quote": "zero API key, zero signup, zero local build",
+      "source": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md",
+      "kind": "watch"
+    },
+    {
+      "what": "Licence",
+      "value": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "quote": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "source": "https://github.com/healthvietnam/healthvietnam.com/blob/main/LICENSE",
+      "kind": "watch"
+    }
+  ],
+  "quickstart": {
+    "docs_url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md",
+    "key_optional": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md",
+      "title": "Health Vietnam Remote MCP Server docs"
+    },
+    {
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/README.md",
+      "title": "Health Vietnam master directory README"
+    },
+    {
+      "url": "https://github.com/healthvietnam/healthvietnam.com/blob/main/LICENSE",
+      "title": "Health Vietnam CC BY 4.0 licence"
+    }
+  ],
+  "category": "public-apis",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Authentication: None required (public read-only, rate-limited)",
+      "source": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md"
+    },
+    "phone_required": {
+      "value": false,
+      "quote": "Authentication: None required (public read-only, rate-limited)",
+      "source": "https://github.com/healthvietnam/healthvietnam.com/blob/main/mcp/README.md"
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "added_by": "pluginmd",
+  "verified_by": "manual",
+  "last_verified": "2026-12-19"
+}
