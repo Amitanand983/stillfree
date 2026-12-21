@@ -1,0 +1,72 @@
+{
+  "id": "nebius-builders",
+  "name": "Nebius AI Builder Program",
+  "url": "https://dev.nebius.com/builders",
+  "summary": "$25 of GPU credit and $25 of Token Factory inference credit for members. Joining is free.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "GPU credit",
+      "value": "$25 on AI Cloud",
+      "quote": "$25 AI Cloud credit",
+      "source": "https://dev.nebius.com/builders",
+      "n": {
+        "amount": 25,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Inference credit",
+      "value": "$25 on Token Factory",
+      "quote": "$25 Token Factory credit",
+      "source": "https://dev.nebius.com/builders",
+      "highlight": 2
+    },
+    {
+      "what": "Search credit",
+      "value": "$25 of Tavily",
+      "quote": "$25 Tavily credit",
+      "source": "https://dev.nebius.com/builders",
+      "highlight": 3
+    },
+    {
+      "what": "Evaluation credit",
+      "value": "$50 of Toloka",
+      "quote": "$50 Toloka credit",
+      "source": "https://dev.nebius.com/builders"
+    },
+    {
+      "what": "Partner offers",
+      "value": "Subject to eligibility and each partner's terms",
+      "quote": "Partner offers are subject to eligibility, availability, and individual partner terms.",
+      "source": "https://dev.nebius.com/builders",
+      "kind": "watch"
+    }
+  ],
+  "category": "gpus",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required.",
+      "source": "https://dev.nebius.com/builders"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://dev.nebius.com/builders",
+      "title": "Nebius AI Builder Program"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "rime",
+  "name": "Rime",
+  "url": "https://www.rime.ai/",
+  "summary": "$50 of speech-to-speech, text-to-speech and speech-to-text usage every month, with no card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Monthly usage",
+      "value": "$50 every month",
+      "quote": "$50 of usage every month, renews monthly",
+      "source": "https://www.rime.ai/pricing",
+      "n": {
+        "amount": 50,
+        "unit": "credits_usd",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Models covered",
+      "value": "Prism, Mist v3, Coda v2 and Rime STT",
+      "quote": "Prism, Mist v3, Coda v2 and Rime STT",
+      "source": "https://www.rime.ai/pricing",
+      "highlight": 2
+    }
+  ],
+  "category": "voice",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No card required",
+      "source": "https://www.rime.ai/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.rime.ai/pricing",
+      "title": "Rime pricing"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21"
+}

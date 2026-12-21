@@ -1,0 +1,65 @@
+{
+  "id": "codex-for-students",
+  "name": "Codex for Students",
+  "url": "https://developers.openai.com/community/students",
+  "summary": "$100 in ChatGPT credits for Codex for verified university students in the US and Canada.",
+  "free_type": "free-credits",
+  "limits": [
+    {
+      "what": "Credit",
+      "value": "$100 in ChatGPT credits for Codex",
+      "quote": "claim $100 in ChatGPT credits to use in Codex",
+      "source": "https://developers.openai.com/community/students",
+      "n": {
+        "amount": 100,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "University students in the US and Canada",
+      "quote": "Verified university students in the United States and Canada",
+      "source": "https://developers.openai.com/community/students",
+      "kind": "eligibility",
+      "highlight": 2
+    },
+    {
+      "what": "Expiry",
+      "value": "12 months after the grant",
+      "quote": "expire 12 months after the grant date",
+      "source": "https://developers.openai.com/community/students",
+      "highlight": 3
+    },
+    {
+      "what": "Not API credits",
+      "value": "ChatGPT credits for Codex only",
+      "quote": "These are ChatGPT credits applied to your ChatGPT account",
+      "source": "https://developers.openai.com/community/students",
+      "kind": "watch"
+    }
+  ],
+  "category": "students",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developers.openai.com/community/students",
+      "title": "Codex for Students"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21"
+}

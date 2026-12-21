@@ -1,0 +1,55 @@
+{
+  "id": "devin-holiday-bots",
+  "name": "Devin Holiday Bots",
+  "url": "https://devin.ai/startups",
+  "summary": "Devin for Startups members get $1,000 in Bot credits and a free month of personal Devin Max, until Jan 3.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Bot credits",
+      "value": "$1,000 for members",
+      "quote": "members get $1,000 in Bot credits",
+      "source": "https://devin.ai/startups",
+      "n": {
+        "amount": 1000,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Personal plan",
+      "value": "One free month of Devin Max",
+      "quote": "a free month of personal Devin Max",
+      "source": "https://devin.ai/startups",
+      "highlight": 2
+    }
+  ],
+  "category": "startup-credits",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://devin.ai/startups",
+      "title": "Devin for Startups"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21",
+  "ends": {
+    "date": "2027-01-03",
+    "quote": "Holiday Bots through Jan 3.",
+    "source": "https://devin.ai/startups"
+  }
+}
