@@ -8,13 +8,39 @@ const legacyIds: Record<string, string> = {
   'Mistral AI': 'mistral-api-free',
   'Hugging Face Inference Providers': 'huggingface-inference-credits',
 };
+const isDay = (s: unknown): s is string => {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const t = Date.parse(`${s}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().startsWith(s);
+};
+const isText = (s: unknown): s is string => typeof s === 'string' && s.trim() !== '';
+// The change page calls host(source), which throws on anything that is not an absolute URL.
+const isWebUrl = (s: unknown): s is string => {
+  if (!isText(s)) return false;
+  try { return ['https:', 'http:'].includes(new URL(s).protocol); } catch { return false; }
+};
+// Own keys only: a provider called "constructor" or "toString" must not match an object's inherited property.
+// A null or non-object row (malformed history JSON) has no provider, so it maps to nothing instead of throwing.
+// A recognized provider still needs a real date, quote and source: sorting, feeds and share text rely on them.
+const legacyEntryId = (row: unknown): string | undefined => {
+  const r = row as Record<string, unknown> | null | undefined;
+  if (!r || typeof r !== 'object') return undefined;
+  const provider = r.provider;
+  if (typeof provider !== 'string' || !Object.hasOwn(legacyIds, provider)) return undefined;
+  return isDay(r.date) && isText(r.quote) && isWebUrl(r.source) ? legacyIds[provider] : undefined;
+};
 export function legacyRecords(rows: LegacyChange[]): PublicChange[] {
-  return rows.filter((row) => legacyIds[row.provider]).map((row) => ({
-    id: `history-${legacyIds[row.provider]}`, entryId: legacyIds[row.provider], category: 'llm-apis',
-    provider: row.provider, fact: 'Free offering', date: row.date, type: 'ended',
-    old: { value: '', quote: '' }, new: { value: row.quote, quote: row.quote },
-    source: row.source,
-  }));
+  // The history document is outside data: if it is not an array at all (null, an object, a string), it has no records.
+  if (!Array.isArray(rows)) return [];
+  return rows.flatMap((row) => {
+    const entryId = legacyEntryId(row);
+    return entryId ? [{
+      id: `history-${entryId}`, entryId, category: 'llm-apis',
+      provider: row.provider, fact: 'Free offering', date: row.date, type: 'ended',
+      old: { value: '', quote: '' }, new: { value: row.quote, quote: row.quote },
+      source: row.source,
+    } as PublicChange] : [];
+  });
 }
 export function mergeChanges(legacy: PublicChange[], confirmed: PublicChange[]): PublicChange[] {
   const seen = new Set(confirmed.map((c) => `${c.category}/${c.entryId}/${c.date}`));
