@@ -1,0 +1,60 @@
+{
+  "id": "codex-for-oss",
+  "name": "Codex for Open Source",
+  "url": "https://developers.openai.com/community/codex-for-oss",
+  "summary": "Open-source maintainers can apply for six months of ChatGPT Pro with Codex and API credits.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "ChatGPT Pro",
+      "value": "Six months with Codex",
+      "quote": "Six months of ChatGPT Pro with Codex",
+      "source": "https://developers.openai.com/community/codex-for-oss",
+      "highlight": 1
+    },
+    {
+      "what": "API credits",
+      "value": "Through the Codex Open Source Fund",
+      "quote": "API credits through the Codex Open Source Fund",
+      "source": "https://developers.openai.com/community/codex-for-oss",
+      "highlight": 2
+    },
+    {
+      "what": "Who should apply",
+      "value": "Core maintainers or widely used public projects",
+      "quote": "If you're a core maintainer or run a widely used public project",
+      "source": "https://developers.openai.com/community/codex-for-oss",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Codex Security",
+      "value": "Conditional access, reviewed case by case",
+      "quote": "Conditional access to Codex Security",
+      "source": "https://developers.openai.com/community/codex-for-oss",
+      "kind": "watch"
+    }
+  ],
+  "category": "ai-coding",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developers.openai.com/community/codex-for-oss",
+      "title": "Codex for Open Source"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21"
+}

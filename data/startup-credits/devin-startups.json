@@ -1,0 +1,64 @@
+{
+  "id": "devin-startups",
+  "name": "Devin for Startups",
+  "url": "https://devin.ai/startups",
+  "summary": "$15K in Devin credits for accepted early-stage startups, plus matching grants up to $50K.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credits",
+      "value": "$15K in Devin credits",
+      "quote": "$15K in free credits hit your account.",
+      "source": "https://devin.ai/startups",
+      "n": {
+        "amount": 15000,
+        "unit": "credits_usd",
+        "per": "once"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Matching grants",
+      "value": "Up to $50K on money you reload",
+      "quote": "we add the same amount as a grant, up to $50K in total",
+      "source": "https://devin.ai/startups",
+      "highlight": 2
+    },
+    {
+      "what": "Expiry",
+      "value": "Credits do not expire",
+      "quote": "Your $15K in credits and any matching grants stay in your account until you use them.",
+      "source": "https://devin.ai/startups",
+      "highlight": 3
+    },
+    {
+      "what": "Who qualifies",
+      "value": "VC-backed early stage, or bootstrapped with traction",
+      "quote": "Early-stage VC-backed startups, or bootstrapped startups with significant market traction.",
+      "source": "https://devin.ai/startups",
+      "kind": "eligibility"
+    }
+  ],
+  "category": "startup-credits",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://devin.ai/startups",
+      "title": "Devin for Startups"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21"
+}

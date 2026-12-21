@@ -1,0 +1,59 @@
+{
+  "id": "google-antigravity",
+  "name": "Google Antigravity",
+  "url": "https://antigravity.google/",
+  "summary": "Google's agent coding app, CLI and IDE extensions, free for individuals with a weekly agent quota.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Price",
+      "value": "$0 a month",
+      "quote": "Experience Antigravity without a subscription plan",
+      "source": "https://antigravity.google/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Agent quota",
+      "value": "Baseline quota, refreshed weekly",
+      "quote": "Baseline agent quota refreshed weekly",
+      "source": "https://antigravity.google/pricing",
+      "highlight": 2
+    },
+    {
+      "what": "Remote and background agents",
+      "value": "Parallel background agents, subagents, Remote Agents, scheduled tasks",
+      "quote": "Remote Agents",
+      "source": "https://antigravity.google/pricing",
+      "highlight": 3
+    },
+    {
+      "what": "Limits vary",
+      "value": "By plan, trial status and task complexity",
+      "quote": "Rate limits and AI credit pools vary by plan, trial status, and task complexity",
+      "source": "https://antigravity.google/pricing",
+      "kind": "watch"
+    }
+  ],
+  "category": "ai-coding",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://antigravity.google/pricing",
+      "title": "Google Antigravity pricing"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21"
+}

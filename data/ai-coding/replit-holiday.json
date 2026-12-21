@@ -1,0 +1,60 @@
+{
+  "id": "replit-holiday",
+  "name": "Replit Pro holiday offer",
+  "url": "https://replit.com/holiday-promo-2026",
+  "summary": "Two months of Replit Pro free for new sign-ups with an eligible business email, until Dec 31.",
+  "free_type": "trial",
+  "limits": [
+    {
+      "what": "Free period",
+      "value": "2 months of Replit Pro",
+      "quote": "receive 2 months of Replit Pro free",
+      "source": "https://replit.com/holiday-promo-2026",
+      "highlight": 1
+    },
+    {
+      "what": "Who qualifies",
+      "value": "New sign-ups with a business email",
+      "quote": "sign up during the Offer Period with a business email at an eligible company domain",
+      "source": "https://replit.com/holiday-promo-2026",
+      "kind": "eligibility",
+      "highlight": 2
+    },
+    {
+      "what": "Not eligible",
+      "value": "Personal emails",
+      "quote": "Personal emails and emails already linked to a Replit account with an existing subscription are not eligible.",
+      "source": "https://replit.com/holiday-promo-2026",
+      "kind": "watch"
+    }
+  ],
+  "category": "ai-coding",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card required.",
+      "source": "https://replit.com/holiday-promo-2026"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://replit.com/holiday-promo-2026",
+      "title": "Replit holiday promo"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-21",
+  "ends": {
+    "date": "2026-12-31",
+    "quote": "Valid December 10, 2026 through December 31, 2026, 11:59 p.m. PST.",
+    "source": "https://replit.com/holiday-promo-2026"
+  }
+}
