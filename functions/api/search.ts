@@ -19,7 +19,8 @@ const json = (body: unknown, status = 200, cache = 'public, max-age=86400') =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 
 export const onRequestGet = async ({ request, env, waitUntil }: { request: Request; env: Env; waitUntil: (p: Promise<unknown>) => void }) => {
-  const q = (new URL(request.url).searchParams.get('q') ?? '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 120);
+  // Cut by code point, not code unit: slice() can split an emoji in half, and the lone surrogate then makes encodeURIComponent throw.
+  const q = Array.from((new URL(request.url).searchParams.get('q') ?? '').trim().toLowerCase().replace(/\s+/g, ' ')).slice(0, 120).join('');
   if (q.length < 3) return json({ results: [] });
   if (!env.AI || !ids.length) return json({ error: 'meaning search is not set up' }, 503, 'no-store');
 
@@ -42,10 +43,19 @@ export const onRequestGet = async ({ request, env, waitUntil }: { request: Reque
     return res;
   }
 
-  let v: number[];
-  try { v = (await env.AI.run(data.model, { text: [PREFIX + q] })).data[0]; }
+  let answer: unknown;
+  try { answer = (await env.AI.run(data.model, { text: [PREFIX + q] })).data[0]; }
   catch { return json({ error: 'meaning search is unavailable right now' }, 503, 'no-store'); }
-  const norm = Math.sqrt(v.reduce((s, x) => s + x * x, 0)) || 1;
+  // A reply that isn't one vector of the stored size would score every entry as NaN, so treat it as unavailable.
+  const dims = data.entries[ids[0]].v.length;
+  const unavailable = () => json({ error: 'meaning search is unavailable right now' }, 503, 'no-store');
+  if (!Array.isArray(answer) || answer.length !== dims || !answer.every((x) => typeof x === 'number' && Number.isFinite(x)))
+    return unavailable();
+  const v = answer as number[];
+  const norm = Math.sqrt(v.reduce((s, x) => s + x * x, 0));
+  // A zero vector (or one whose squares underflow or overflow) ranks nothing: the first three entries would be
+  // returned and cached for a day as if they were a real answer.
+  if (!(norm > 0 && Number.isFinite(norm))) return unavailable();
   const results = ids.map((id) => {
     const e = data.entries[id].v;
     let s = 0;
