@@ -63,6 +63,7 @@ const ORDER: Entry['free_type'][] = ['free-tier', 'free-models', 'open-weights',
 export const ENTRIES: Entry[] = Object.values(files).map((e) => ({ ...e, status: entryStatus(e) })).sort(
   (a, b) => ORDER.indexOf(a.free_type) - ORDER.indexOf(b.free_type) || a.name.localeCompare(b.name),
 );
+import popularity from '../../data/popularity.json';
 import changes from '../../data/changes.json';
 export const CHANGES = changes as Change[];
 import { confirmedRecords } from './change-records';
@@ -76,7 +77,11 @@ export type Ended = { id: string; category: string; offer?: 'promotion'; name: s
 // Newest first, by the stated end date or, failing that, the date we noticed.
 export const GRAVEYARD = (graveyard as Ended[]).slice().sort((a, b) => (b.ended ?? b.noticed).localeCompare(a.ended ?? a.noticed));
 
-export const byCategory = (id: string) => ENTRIES.filter((e) => e.category === id);
+// Inside a category the well-known ones lead, in the order set by data/popularity.json.
+// Ids not listed there keep the order of ENTRIES and come after the listed ones.
+const RANK: Record<string, string[]> = popularity;
+const rank = (e: Entry) => { const i = RANK[e.category]?.indexOf(e.id) ?? -1; return i < 0 ? Infinity : i; };
+export const byCategory = (id: string) => ENTRIES.filter((e) => e.category === id).sort((a, b) => rank(a) === rank(b) ? 0 : rank(a) - rank(b));
 export const categoryName = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? id;
 export const categoryTitle = (id: string) => CATEGORIES.find((c) => c.id === id)?.title ?? id;
 export const LIVE = CATEGORIES.filter((c) => byCategory(c.id).length);

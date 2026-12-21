@@ -1,0 +1,23 @@
+{
+  "ai-coding": ["google-antigravity", "github-copilot-free", "windsurf", "cline", "opencode", "zed", "warp", "kiro", "kilo-code", "jetbrains-ai-free", "amazon-q-developer", "codex-for-oss", "replit-holiday"],
+  "ai-image-video": ["stable-diffusion-3-5", "flux-schnell", "wan-2-1", "hunyuanvideo", "workers-ai-images"],
+  "auth": ["firebase-auth", "auth0", "clerk", "better-auth", "supertokens", "workos-authkit", "stytch", "logto", "kinde", "zitadel", "propelauth", "authgear"],
+  "ci-cd": ["github-actions", "gitlab-ci", "circleci", "azure-pipelines", "bitbucket-pipelines", "buildkite", "codemagic"],
+  "cron-jobs": ["vercel-cron-jobs", "cloudflare-cron-triggers", "google-cloud-scheduler", "upstash-qstash", "inngest", "trigger-dev", "cloudflare-queues", "netlify-scheduled-functions", "cron-job-org", "hatchet-cloud"],
+  "databases": ["supabase", "mongodb-atlas", "firestore", "neon", "cloudflare-d1", "upstash-redis", "cloudflare-r2", "appwrite", "convex", "prisma-postgres", "turso", "tigris"],
+  "email-apis": ["resend", "brevo", "mailgun", "postmark", "mailjet", "mailersend", "loops", "plunk"],
+  "forms-cms": ["tally"],
+  "gpus": ["google-colab", "kaggle-notebooks", "huggingface-zerogpu", "modal", "paperspace-gradient", "amd-developer-cloud", "nebius-builders", "google-trc"],
+  "hosting": ["vercel", "netlify", "cloudflare-pages", "github-pages", "cloudflare-workers", "firebase-hosting", "render", "railway", "fly-io", "deno-deploy", "civo", "webly"],
+  "llm-apis": ["google-gemini", "openrouter", "groq", "nvidia-build", "cloudflare-workers-ai", "cerebras", "cohere", "vercel-ai-gateway", "sambanova", "alibaba-model-studio"],
+  "monitoring": ["sentry", "grafana-cloud", "new-relic", "uptimerobot", "better-stack", "axiom", "honeycomb", "checkly", "healthchecks-io"],
+  "networking": ["cloudflare-tunnel", "ngrok", "tailscale"],
+  "oss-alternatives": ["ollama", "excalidraw", "posthog", "coolify", "plausible", "vaultwarden", "umami", "penpot", "forgejo"],
+  "public-apis": ["github-rest-api", "mapbox", "coingecko-api", "open-meteo", "hacker-news-api", "virustotal-api", "nominatim", "exchangerate-api", "defillama-api", "openalex"],
+  "search-scrape": ["algolia", "firecrawl", "tavily", "exa", "serpapi", "apify", "brave-search-api", "browserbase", "serper", "crawl4ai", "scrapingbee", "scraperapi", "jina-reader", "searxng", "monid", "tinyfish"],
+  "startup-credits": ["aws-activate", "microsoft-startups", "cloudflare-startups", "mongodb-startups", "devin-startups", "devin-holiday-bots"],
+  "students": ["github-student-pack", "github-copilot-student", "jetbrains-student-pack", "google-ai-students", "azure-for-students", "codex-for-students", "figma-education", "notion-education", "google-cloud-skills-students", "mongodb-students", "clerk-students", "appwrite-students", "new-relic-students", "sentry-students", "datadog-students", "heroku-students", "onepassword-students", "unity-student", "github-codespaces-students", "frontend-masters-students", "doppler-students", "termius-students", "namecheap-me-domain", "tech-domain-students"],
+  "templates": ["shadcn-blocks", "nextjs-examples", "astro-examples", "html5up", "cruip-free"],
+  "vector-databases": ["pinecone", "qdrant", "chroma", "milvus", "weaviate-cloud", "zilliz-cloud", "lancedb"],
+  "voice": ["elevenlabs", "whisper", "deepgram", "google-cloud-speech", "azure-speech", "assemblyai", "aws-speech", "cartesia", "kokoro", "piper", "speechmatics", "parakeet", "rime", "gladia", "vosk", "moonshine", "gnani"]
+}
