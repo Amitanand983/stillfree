@@ -224,7 +224,7 @@
   },
   "status": "partial",
   "verified_by": "agent+review",
-  "last_verified": "2026-12-25",
+  "last_verified": "2026-12-26",
   "quickstart": {
     "signup_url": "https://dashboard.render.com/register",
     "docs_url": "https://render.com/docs/free"
