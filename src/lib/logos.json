@@ -83,6 +83,7 @@
  "google-gemini": "/logos/google-gemini.svg?v=d2072588",
  "google-trc": "/logos/google-trc.svg?v=ca2c5c6c",
  "grafana-cloud": "/logos/grafana-cloud.svg?v=cc9a48fd",
+ "gregale": "/logos/gregale.png?v=3210a025",
  "groq": "/logos/groq.png?v=febebe1b",
  "hacker-news-api": "/logos/hacker-news-api.svg?v=e0a64784",
  "hatchet-cloud": "/logos/hatchet-cloud.svg?v=d42ece0c",
@@ -183,5 +184,6 @@
  "windsurf": "/logos/windsurf.svg?v=3cba2d14",
  "workers-ai-images": "/logos/workers-ai-images.svg?v=35aa4b15",
  "zed": "/logos/zed.svg?v=07797485",
- "zilliz-cloud": "/logos/zilliz-cloud.svg?v=693ef9b2"
+ "zilliz-cloud": "/logos/zilliz-cloud.svg?v=693ef9b2",
+ "zipline": "/logos/zipline.svg?v=c9fea301"
 }
