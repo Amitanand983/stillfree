@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { started, expired, lastDay, LIVE_DAYS } from '../src/lib/community-dates.ts';
+import { existsSync } from 'node:fs';
 import raw from '../data/community.json' with { type: 'json' };
 
 const at = (iso: string) => Date.parse(iso + 'T12:00:00Z');
@@ -21,5 +22,11 @@ test('every pick in data/community.json has a valid date and is credited to the 
   for (const r of raw) {
     assert.match(r.added, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(r.by, 'provider');
+  }
+});
+
+test('every art file named in data/community.json exists in public/', () => {
+  for (const r of raw as { id: string; art?: string }[]) {
+    if (r.art) assert.ok(existsSync(new URL(`../public${r.art}`, import.meta.url)), `${r.id}: ${r.art}`);
   }
 });
