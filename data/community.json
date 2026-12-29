@@ -1,4 +1,4 @@
 [
-  { "id": "gregale", "added": "2026-12-30", "by": "provider" },
-  { "id": "zipline", "added": "2026-12-30", "by": "provider" }
+  { "id": "gregale", "added": "2026-12-30", "by": "provider", "art": "/community/gregale.jpg", "art_pos": "50% 46%" },
+  { "id": "zipline", "added": "2026-12-30", "by": "provider", "art": "/community/zipline.jpg", "art_pos": "50% 12%" }
 ]

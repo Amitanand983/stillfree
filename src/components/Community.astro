@@ -3,6 +3,7 @@
 // one a normal checked entry (data/community.json). Labelled so it never reads as a paid ad, and it
 // clears itself LIVE_DAYS after an entry was added (build time here, again in the browser below).
 import Logo from './Logo.astro';
+import Illustration from './Illustration.astro';
 import { community, LIVE_DAYS } from '../lib/community';
 import { categoryName, formatDate, headline, host, limitShort } from '../lib/data';
 
@@ -19,20 +20,27 @@ const picks = community();
   </div>
 
   <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
-    {picks.map(({ e, until }) => {
+    {picks.map(({ e, until, art, art_pos }) => {
       const lim = headline(e);
       const noCard = e.signup.card_required.value === false;
       return (
-        <li data-community-item data-until={until} class="relative flex min-w-0 flex-col rounded-2xl border border-line bg-sheet p-4 transition-[border-color,box-shadow] duration-200 hover:border-free hover:shadow-[0_18px_40px_-24px_rgba(35,33,29,0.35)] sm:p-5">
-          <div class="flex items-center gap-3">
-            <Logo id={e.id} name={e.name} class="size-10" />
-            <div class="min-w-0 flex-1">
-              <h3 class="font-semibold leading-tight">
-                <a href={`/${e.category}/${e.id}`} class="break-words after:absolute after:inset-0 after:content-[''] hover:text-free">{e.name}</a>
-              </h3>
-              <p class="truncate text-xs text-muted">{categoryName(e.category)} · {host(e.url)}</p>
-              <p class="mt-1.5 w-fit max-w-full rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs text-ink/80">Suggested by the provider</p>
-            </div>
+        <li data-community-item data-until={until} class="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-sheet transition-[border-color,box-shadow] duration-200 hover:border-free hover:shadow-[0_18px_40px_-24px_rgba(35,33,29,0.35)]">
+          {/* Banner: the provider's own artwork when we have it (a text-free crop), else our category drawing. */}
+          <div class="relative h-28 shrink-0 overflow-hidden border-b border-line bg-paper sm:h-32" aria-hidden="true">
+            {art
+              ? <img src={art} alt="" class="size-full object-cover" style={`object-position:${art_pos ?? '50% 50%'}`} loading="lazy" decoding="async" />
+              : <div class="grid size-full place-items-center bg-free-soft"><Illustration id={e.category} class="h-[88%] w-auto" /></div>}
+          </div>
+          <div class="flex flex-1 flex-col p-4 pt-0 sm:p-5 sm:pt-0">
+          <div class="-mt-7 flex items-end gap-3">
+            <Logo id={e.id} name={e.name} class="relative size-14 shadow-[0_10px_24px_-12px_rgba(35,33,29,0.55)] ring-4 ring-sheet" eager />
+            <p class="mb-0.5 w-fit max-w-full rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs text-ink/80">Suggested by the provider</p>
+          </div>
+          <div class="mt-3 min-w-0">
+            <h3 class="font-semibold leading-tight">
+              <a href={`/${e.category}/${e.id}`} class="break-words after:absolute after:inset-0 after:content-[''] hover:text-free">{e.name}</a>
+            </h3>
+            <p class="truncate text-xs text-muted">{categoryName(e.category)} · {host(e.url)}</p>
           </div>
 
           <div class="mt-4 min-w-0 border-t border-line pt-3">
@@ -44,6 +52,7 @@ const picks = community();
           <p class="mt-auto pt-4 text-xs text-muted">
             {e.added_by && <span>Thanks <span class="font-medium text-ink/80">@{e.added_by}</span> · </span>}Shown until <span data-community-until>{formatDate(until)}</span>
           </p>
+          </div>
         </li>
       );
     })}

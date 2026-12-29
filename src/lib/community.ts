@@ -11,7 +11,7 @@ export { LIVE_DAYS, lastDay, expired };
 export const FRESH_DAYS = 14;
 export const MAX_SHOWN = 4;
 
-type Raw = { id: string; added: string; by: 'provider' };
+type Raw = { id: string; added: string; by: 'provider'; art?: string; art_pos?: string };
 export type Pick = Raw & { e: Entry; until: string };
 
 const day = 86_400_000;

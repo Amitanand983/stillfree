@@ -205,6 +205,7 @@ for (const c of community) {
   seenCommunity.add(c.id);
   if (!c.added || !DATE.test(c.added)) errors.push(`${where}: added must be YYYY-MM-DD`);
   if (c.by !== 'provider') errors.push(`${where}: by must be "provider"`);
+  if (c.art && !existsSync(join(root, 'public', c.art))) errors.push(`${where}: art file ${c.art} is not in public/`);
   if (!addedByOf.get(c.id)) errors.push(`${where}: the entry needs added_by, so the suggester is credited`);
 }
 
