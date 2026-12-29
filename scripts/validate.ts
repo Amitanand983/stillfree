@@ -185,6 +185,29 @@ for (const sp of spots) {
 }
 if (spots.filter((sp: any) => sp.kind === 'sponsored').length > 1) errors.push('data/spotlight.json: at most one sponsored slide');
 
+// Homepage row "New from the community" (data/community.json): each pick is a live entry that someone
+// else suggested (added_by), listed for a short, fixed stay.
+const community = JSON.parse(readFileSync(join(root, 'data/community.json'), 'utf8'));
+const seenCommunity = new Set<string>();
+const addedByOf = new Map<string, string | undefined>();
+for (const cat of readdirSync(join(root, 'data'))) {
+  const dir = join(root, 'data', cat);
+  if (!statSync(dir).isDirectory()) continue;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const e = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    addedByOf.set(e.id, e.added_by);
+  }
+}
+for (const c of community) {
+  const where = `data/community.json: ${c.id}`;
+  if (!addedByOf.has(c.id)) { errors.push(`${where} is not an entry`); continue; }
+  if (seenCommunity.has(c.id)) errors.push(`${where} is listed twice`);
+  seenCommunity.add(c.id);
+  if (!c.added || !DATE.test(c.added)) errors.push(`${where}: added must be YYYY-MM-DD`);
+  if (c.by !== 'provider') errors.push(`${where}: by must be "provider"`);
+  if (!addedByOf.get(c.id)) errors.push(`${where}: the entry needs added_by, so the suggester is credited`);
+}
+
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s) in ${files} entries:\n` + errors.map((e) => '  ' + e).join('\n'));
   process.exit(1);
