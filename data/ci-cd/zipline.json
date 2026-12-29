@@ -1,0 +1,93 @@
+{
+  "id": "zipline",
+  "name": "Zipline",
+  "url": "https://zipline.fast/",
+  "summary": "Runs GitHub Actions jobs on hosted Linux runners. The first 12,000 vCPU-minutes of every month are free on any runner size, and no card is needed for them.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Runner time (Free)",
+      "value": "12,000 vCPU-minutes a month, on any size",
+      "quote": "12,000 vCPU-minutes every month, on any size.",
+      "source": "https://zipline.fast/pricing",
+      "n": {
+        "amount": 12000,
+        "unit": "vcpu_minutes",
+        "per": "month"
+      },
+      "highlight": 1
+    },
+    {
+      "what": "Actions cache",
+      "value": "500 GiB free per organization",
+      "quote": "The first 500 GiB of each organization are free. You pay only for what is stored above them.",
+      "source": "https://zipline.fast/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Queued time",
+      "value": "Not billed",
+      "quote": "The time a job waits for its runner is not billed.",
+      "source": "https://zipline.fast/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "After the free minutes",
+      "value": "$0.001 per vCPU-minute",
+      "quote": "Each vCPU-minute after the first 12,000 of the month costs $0.001. The next month starts with 12,000 free again, on any size.",
+      "source": "https://zipline.fast/pricing",
+      "kind": "paid",
+      "price": {
+        "amount": 0.001,
+        "currency": "USD",
+        "per": 1,
+        "unit": "minutes",
+        "note": "per vCPU-minute"
+      }
+    },
+    {
+      "what": "Out of free minutes",
+      "value": "Jobs wait until you add a card",
+      "quote": "When they run out, jobs wait until you add one.",
+      "source": "https://zipline.fast/pricing",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Storage is not covered",
+      "value": "Free minutes do not pay for storage",
+      "quote": "Storage is billed for the time it is kept. The free vCPU-minutes do not pay for it.",
+      "source": "https://zipline.fast/pricing",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://zipline.fast/pricing",
+      "title": "Zipline pricing"
+    }
+  ],
+  "category": "ci-cd",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Not for the free minutes.",
+      "source": "https://zipline.fast/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-29",
+  "added_by": "shmuelhizmi",
+  "quickstart": {
+    "signup_url": "https://zipline.fast/app",
+    "docs_url": "https://zipline.fast/docs/quickstart"
+  }
+}

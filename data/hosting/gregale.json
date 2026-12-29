@@ -1,0 +1,71 @@
+{
+  "id": "gregale",
+  "name": "Gregale",
+  "url": "https://gregale.dev/",
+  "summary": "A recurring free plan with one 256 MB app and 20 GB-RAM-hours of compute a month. The app stops at the monthly limit instead of billing you.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Apps and compute (Free)",
+      "value": "One 256 MB app and 20 GB-RAM-hours of compute a month",
+      "quote": "Free includes one 256 MB app and 20 GB-RAM-hours of compute per month.",
+      "source": "https://gregale.dev/pricing",
+      "highlight": 1
+    },
+    {
+      "what": "Out of compute",
+      "value": "The app stops until next month or until you upgrade; no overage bill on Free",
+      "quote": "At the limit, your app stops until the next month or until you upgrade. There is no overage bill on Free.",
+      "source": "https://gregale.dev/pricing",
+      "kind": "overage",
+      "outcome": "paused"
+    },
+    {
+      "what": "Idle apps",
+      "value": "An idle app pauses and billing stops",
+      "quote": "About a second after its last request, an idle app pauses and billing stops",
+      "source": "https://gregale.dev/pricing",
+      "kind": "limit"
+    },
+    {
+      "what": "Managed PostgreSQL",
+      "value": "Not included on Free",
+      "quote": "Postgres databases —",
+      "source": "https://gregale.dev/pricing",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://gregale.dev/pricing",
+      "title": "Gregale pricing"
+    },
+    {
+      "url": "https://gregale.dev/signup",
+      "title": "Gregale sign-up"
+    }
+  ],
+  "category": "hosting",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card.",
+      "source": "https://gregale.dev/signup"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-29",
+  "added_by": "poyrazK",
+  "quickstart": {
+    "signup_url": "https://gregale.dev/signup",
+    "docs_url": "https://gregale.dev/pricing"
+  }
+}
