@@ -1,0 +1,5 @@
+---
+// The "SF" mark next to the wordmark. Its colours follow the site theme (--mark-* in styles/theme.css).
+import { markPaths, MARK_WIDE } from '../lib/brand-mark';
+---
+<svg viewBox={MARK_WIDE} class="h-[1.15em] w-auto shrink-0" aria-hidden="true" set:html={markPaths((t) => `var(--mark-${t})`)} />

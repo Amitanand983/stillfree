@@ -11,6 +11,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import Illustration from '../components/Illustration.astro';
 import { headline, ENTRIES, LIVE, LATEST, CHANGE_RECORDS, byCategory, formatDate, host, logoFaces, FREE_TYPE, cardLabel, type Entry } from './data';
 import logos from './logos.json';
+import { markPaths, MARK_COLOURS, MARK_WIDE } from './brand-mark';
 import { STACKS } from './stacks';
 import { spotlight } from './spotlight';
 import { SEO_PAGES } from './seo-pages';
@@ -85,8 +86,12 @@ async function drawing(cat: string): Promise<string> {
 }
 
 // The site's wordmark, as in the header: "stillfree" with a quieter ".dev".
+const MARK_URI = `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_WIDE}" width="560" height="390">${markPaths((t) => MARK_COLOURS.light[t])}</svg>`).toString('base64')}`;
 const wordmark = () =>
-  h('div', { fontSize: 30, fontWeight: 600, letterSpacing: -0.6 }, ['stillfree', h('span', { color: C.muted }, '.dev')]);
+  h('div', { alignItems: 'center', gap: 12, fontSize: 30, fontWeight: 600, letterSpacing: -0.6 }, [
+    img(MARK_URI, 40, 28),
+    h('div', {}, ['stillfree', h('span', { color: C.muted }, '.dev')]),
+  ]);
 
 const pill = (text: string, dark = false) =>
   h('div', { alignItems: 'center', padding: '8px 18px', borderRadius: 999, fontSize: 22, fontWeight: 600, background: dark ? C.ink : C.sheet, color: dark ? C.sheet : C.ink, border: dark ? 'none' : `2px solid ${C.line}` }, text);
