@@ -1,0 +1,58 @@
+{
+  "id": "context7",
+  "name": "Context7",
+  "url": "https://context7.com/",
+  "summary": "Up-to-date library docs for your AI coding tool. The Free plan covers public repositories with 1,000 API calls a month.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "API calls (Free)",
+      "value": "1,000 a month",
+      "quote": "1,000 API calls per month",
+      "source": "https://context7.com/plans",
+      "highlight": 1,
+      "n": {
+        "amount": 1000,
+        "unit": "requests",
+        "per": "month"
+      }
+    },
+    {
+      "what": "What Free includes",
+      "value": "Public repositories, basic access control",
+      "quote": "The Free plan includes access to public repositories, basic access control, and 1,000 API calls per month",
+      "source": "https://context7.com/plans",
+      "highlight": 2
+    },
+    {
+      "what": "At the monthly limit",
+      "value": "Blocked, with 20 bonus calls a day",
+      "quote": "we grant 20 bonus API calls each day while you're blocked",
+      "source": "https://context7.com/plans",
+      "kind": "watch"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://context7.com/plans",
+      "title": "Context7 plans"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "category": "ai-coding",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-30"
+}

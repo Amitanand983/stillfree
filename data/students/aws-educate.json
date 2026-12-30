@@ -1,0 +1,55 @@
+{
+  "id": "aws-educate",
+  "name": "AWS Educate",
+  "url": "https://aws.amazon.com/education/awseducate/",
+  "summary": "Free, self-paced AWS cloud and AI courses with hands-on labs and digital badges. Open to anyone aged 13 and up, no credit card.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Learning content",
+      "value": "Free self-paced training",
+      "quote": "Build your cloud skills at your own pace, on your own time, and completely for free",
+      "source": "https://aws.amazon.com/education/awseducate/",
+      "highlight": 1
+    },
+    {
+      "what": "Hands-on labs",
+      "value": "Free labs for registered learners",
+      "quote": "gaining access to free hands-on labs to learn and practice cloud skills in real-time",
+      "source": "https://aws.amazon.com/education/awseducate/",
+      "highlight": 2
+    },
+    {
+      "what": "Who can join",
+      "value": "Anyone 13 or older, email only",
+      "quote": "Learners as young as 13 can register for AWS Educate with just an email address",
+      "source": "https://aws.amazon.com/education/awseducate/",
+      "kind": "eligibility"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/education/awseducate/",
+      "title": "AWS Educate"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "No credit card needed",
+      "source": "https://aws.amazon.com/education/awseducate/"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "category": "students",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-30"
+}
