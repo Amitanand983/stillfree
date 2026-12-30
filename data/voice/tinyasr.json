@@ -1,0 +1,101 @@
+{
+  "id": "tinyasr",
+  "name": "TinyASR",
+  "url": "https://github.com/dkaraush/tinyasr",
+  "summary": "Telegram's small speech-to-text models (~30–38 MiB each) for phones, desktops and browsers. Apache 2.0, models included.",
+  "free_type": "open-weights",
+  "limits": [
+    {
+      "what": "Licence",
+      "value": "Apache 2.0 (library and models)",
+      "quote": "tinyasr, including the model files in `models/`, is licensed under the [Apache License 2.0](LICENSE)",
+      "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/README.md",
+      "highlight": 1
+    },
+    {
+      "what": "Model download size",
+      "value": "Gzipped: 30–38 MiB per model",
+      "quote": "at a tiny download size (~30–38 MiB per model)",
+      "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/README.md",
+      "kind": "limit",
+      "highlight": 2
+    },
+    {
+      "what": "Languages",
+      "value": "75 languages and script variants, including Hindi, Marathi and Urdu",
+      "quote": "covering 75 languages and script variants",
+      "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/README.md",
+      "kind": "limit",
+      "highlight": 3
+    },
+    {
+      "what": "Memory use",
+      "value": "Around 120 MiB of RAM",
+      "quote": "taking around 120 MiB in RAM",
+      "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/README.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Used in",
+      "value": "Telegram's Android app, for captions, live dictation and language detection",
+      "quote": "For a real-world integration reference — including spoken language identification (`tinylid`), video/audio captioning, and live dictation — see [Telegram-Android](https://github.com/TelegramMessenger/Telegram-Android).",
+      "source": "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/README.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Fine-tuning",
+      "value": "Float32 checkpoints and training scripts are published",
+      "quote": "Example scripts and recipes for data preparation, tokenizer training, training from scratch, fine-tuning float32 checkpoints",
+      "source": "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/README.md",
+      "kind": "limit"
+    },
+    {
+      "what": "Licence changed on 29 December 2026",
+      "value": "It was GPL v3 before. Use a copy from that date or later for Apache 2.0 terms.",
+      "quote": "License update from GPL-v3 to Apache 2.0",
+      "source": "https://github.com/dkaraush/tinyasr/commit/ded454fb883c967cbb970a866170ada4b7f85fc9",
+      "kind": "watch"
+    },
+    {
+      "what": "Training data needs credit",
+      "value": "Trained mainly on YODAS v3, which is CC BY 3.0; see its dataset card for attribution",
+      "quote": "Models were trained primarily on [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (ESPnet, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))",
+      "source": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/README.md",
+      "kind": "watch"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/README.md",
+      "title": "TinyASR README"
+    },
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/README.md",
+      "title": "TinyASR model card on Telegram's Hugging Face"
+    },
+    {
+      "url": "https://github.com/dkaraush/tinyasr/commit/ded454fb883c967cbb970a866170ada4b7f85fc9",
+      "title": "TinyASR licence change commit"
+    }
+  ],
+  "category": "voice",
+  "status": "partial",
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-30",
+  "quickstart": {
+    "docs_url": "https://github.com/dkaraush/tinyasr"
+  }
+}
