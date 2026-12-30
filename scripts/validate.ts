@@ -83,6 +83,11 @@ for (const cat of readdirSync(dataDir)) {
 }
 const stacks = JSON.parse(readFileSync(join(root, 'stacks/stacks.json'), 'utf8'));
 
+// Every entry has a place in its category's order (data/popularity.json), so new ones don't just land at the bottom.
+const popularity: Record<string, string[]> = JSON.parse(readFileSync(join(root, 'data/popularity.json'), 'utf8'));
+const ranked = new Set(Object.values(popularity).flat());
+for (const id of ids) if (!ranked.has(id)) errors.push(`data/popularity.json: add "${id}" to its category's list, placed by popularity and relevance`);
+
 // "No longer free" (data/graveyard.json) and "What changed" (data/changes.json): dated, quoted records.
 const DATE = /^\d{4}-\d{2}(-\d{2})?$/;
 const graveyard = JSON.parse(readFileSync(join(root, 'data/graveyard.json'), 'utf8'));
