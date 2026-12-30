@@ -37,24 +37,6 @@ const groups: [string, [string, string][]][] = [
   </div>
   <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-5 text-sm text-muted sm:px-8">
     <p>Not affiliated with any provider listed. Code MIT, data CC BY 4.0. Built in public by <a href="https://x.com/meowsbyamit" class="tap-zone underline decoration-line underline-offset-4 hover:text-ink">@meowsbyamit</a>.</p>
-    {visits && <p data-visits hidden class="tabular-nums"><span data-visits-n></span> <span data-visits-word>visits</span> to this page</p>}
+    {visits && <p data-visits hidden class="tabular-nums"><span data-visits-n></span> <span data-visits-word>visitors</span></p>}
   </div>
 </footer>
-{visits && (
-  <script>
-    // One count per browser tab session; reloads only read the number. Hidden if the counter is down.
-    const el = document.querySelector<HTMLElement>('[data-visits]');
-    if (el) {
-      const counted = sessionStorage.getItem('stillfree-visit') === '1';
-      fetch('/api/visits', { method: counted ? 'GET' : 'POST' })
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then(({ n }: { n: number }) => {
-          if (!counted) sessionStorage.setItem('stillfree-visit', '1');
-          el.querySelector('[data-visits-n]')!.textContent = n.toLocaleString('en-US');
-          if (n === 1) el.querySelector('[data-visits-word]')!.textContent = 'visit';
-          el.hidden = false;
-        })
-        .catch(() => {});
-    }
-  </script>
-)}

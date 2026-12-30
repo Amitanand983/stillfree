@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { stripTypeScriptTypes } from 'node:module';
 import { clientId, network, secondsToMidnight, take, type D1 } from '../src/lib/daily-guard.ts';
 import { onRequestGet, onRequestPost } from '../functions/api/visits.ts';
+import { automated } from '../src/lib/automated.ts';
 
 // D1 is SQLite, so the real migration and the real SQL run here.
 function database(migrated = true) {
@@ -19,7 +20,8 @@ function database(migrated = true) {
   });
   return { raw, db: { prepare: (q: string) => statement(q) } as D1 };
 }
-const from = (ip: string, url = 'https://stillfree.dev/api/visits') => new Request(url, { headers: { 'cf-connecting-ip': ip } });
+const BROWSER = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1';
+const from = (ip: string, url = 'https://stillfree.dev/api/visits') => new Request(url, { headers: { 'cf-connecting-ip': ip, 'user-agent': BROWSER } });
 
 test('IPv6 addresses count by their /64', () => {
   assert.equal(network('203.0.113.7'), '203.0.113.7');
@@ -85,4 +87,14 @@ test('search answers 429 past a limit, never for cached queries, and works witho
     assert.equal(calls, 2);
     assert.equal((await ask('fourth', '203.0.113.9', database(false).db)).status, 200);
   } finally { delete (globalThis as any).caches; }
+});
+
+test('automated clients get the number without adding to it', async () => {
+  const { db } = database();
+  const agents = ['', 'curl/8.7.1', 'python-requests/2.32', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'Mozilla/5.0 AppleWebKit/537.36 HeadlessChrome/140.0', 'meta-externalagent/1.1'];
+  for (const [i, agent] of agents.entries()) {
+    const request = new Request('https://stillfree.dev/api/visits', { headers: { 'cf-connecting-ip': `198.51.100.${i}`, 'user-agent': agent } });
+    assert.equal((await (await onRequestPost({ request, env: { VISITS: db } })).json()).n, 100, agent);
+  }
+  assert.ok(!automated(BROWSER) && !automated('Mozilla/5.0 (Linux; Android 13; CUBOT P80) Chrome/140.0 Mobile'));
 });

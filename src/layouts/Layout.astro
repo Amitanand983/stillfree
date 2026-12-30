@@ -139,6 +139,7 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
       setupTheme(document.documentElement, document.querySelector<HTMLElement>('#theme-choice'), matchMedia('(prefers-color-scheme: dark)'), storage);
       import { applyDates } from '../lib/relative-dates';
       applyDates();
+      import '../scripts/visits';
     </script>
   </body>
 </html>
