@@ -46,6 +46,146 @@
     ]
   },
   {
+    "id": "saas-starter",
+    "title": "A SaaS side project",
+    "summary": "A marketing site and app with sign-in, a database, email, CI and uptime alerts.",
+    "parts": [
+      {
+        "role": "Starter code",
+        "entry": "astro-examples",
+        "why": "Fast static pages for the marketing site and docs."
+      },
+      {
+        "role": "Hosting",
+        "entry": "cloudflare-pages",
+        "why": "Static pages plus functions for the app's API."
+      },
+      {
+        "role": "Database",
+        "entry": "neon",
+        "limit": "Storage (Free)",
+        "why": "Serverless Postgres on a free plan with no time limit."
+      },
+      {
+        "role": "Sign-in",
+        "entry": "clerk",
+        "why": "Hosted sign-in screens and user management."
+      },
+      {
+        "role": "Email",
+        "entry": "resend",
+        "why": "Transactional email for receipts and password resets."
+      },
+      {
+        "role": "CI",
+        "entry": "github-actions",
+        "why": "Tests and deploys on every push."
+      },
+      {
+        "role": "Uptime alerts",
+        "entry": "better-stack",
+        "limit": "Monitors (Free)",
+        "why": "Tells you when the site is down."
+      }
+    ],
+    "swaps": [
+      "nextjs-examples",
+      "netlify",
+      "supabase",
+      "auth0",
+      "postmark",
+      "sentry"
+    ]
+  },
+  {
+    "id": "ai-prototype",
+    "title": "An AI prototype",
+    "summary": "Try an idea with a free model, live docs for your coding tool, web search and tracing before you spend anything.",
+    "parts": [
+      {
+        "role": "Coding tool",
+        "entry": "zed",
+        "why": "A free Personal plan; bring your own API keys or agents."
+      },
+      {
+        "role": "Live library docs",
+        "entry": "context7",
+        "why": "Gives your coding tool current docs so it stops guessing old APIs."
+      },
+      {
+        "role": "Model",
+        "entry": "cloudflare-workers-ai",
+        "why": "Open models behind one API, 10,000 Neurons a day free."
+      },
+      {
+        "role": "Web search",
+        "entry": "exa",
+        "why": "Search API for AI apps, with $10 in free credits a month."
+      },
+      {
+        "role": "Tracing",
+        "entry": "langfuse",
+        "why": "See each prompt and response, and what it cost."
+      },
+      {
+        "role": "Hosting",
+        "entry": "cloudflare-workers",
+        "why": "Deploy the API next to the model."
+      }
+    ],
+    "swaps": [
+      "kiro",
+      "groq",
+      "google-gemini",
+      "openrouter",
+      "upstash-redis"
+    ]
+  },
+  {
+    "id": "student-portfolio",
+    "title": "A student portfolio site",
+    "summary": "A personal site with a free domain, hosting, a small database and an AI coding helper, all free while you study.",
+    "parts": [
+      {
+        "role": "Student bundle",
+        "entry": "github-student-pack",
+        "why": "One application unlocks many of the offers below and more."
+      },
+      {
+        "role": "Domain",
+        "entry": "namecheap-me-domain",
+        "why": "A free .me domain for a year through the student pack."
+      },
+      {
+        "role": "Hosting",
+        "entry": "cloudflare-pages",
+        "why": "Free static hosting with a global CDN; push to Git and it deploys."
+      },
+      {
+        "role": "Database",
+        "entry": "turso",
+        "why": "A small SQLite database for a guestbook or project list."
+      },
+      {
+        "role": "AI coding help",
+        "entry": "github-copilot-student",
+        "why": "Free Copilot while you are a student."
+      },
+      {
+        "role": "Error tracking",
+        "entry": "sentry",
+        "why": "Shows you what breaks when a recruiter visits."
+      }
+    ],
+    "swaps": [
+      "github-pages",
+      "netlify",
+      "tech-domain-students",
+      "jetbrains-student-pack",
+      "neon"
+    ]
+  },
+  {
     "id": "rag-search",
     "title": "AI search over web pages",
     "summary": "Fetch pages, store them as embeddings, and answer questions with sources.",
@@ -127,55 +267,34 @@
     ]
   },
   {
-    "id": "saas-starter",
-    "title": "A SaaS side project",
-    "summary": "A marketing site and app with sign-in, a database, email, CI and uptime alerts.",
+    "id": "cloud-learning-lab",
+    "title": "A cloud learning lab",
+    "summary": "Learn AWS, Google Cloud and Azure by doing, with free courses, labs and starter credits.",
     "parts": [
       {
-        "role": "Starter code",
-        "entry": "astro-examples",
-        "why": "Fast static pages for the marketing site and docs."
+        "role": "AWS courses and labs",
+        "entry": "aws-educate",
+        "why": "Free self-paced training and hands-on labs, no card."
       },
       {
-        "role": "Hosting",
-        "entry": "cloudflare-pages",
-        "why": "Static pages plus functions for the app's API."
+        "role": "Google Cloud labs",
+        "entry": "google-cloud-skills-students",
+        "why": "Skills credits for labs and badges, for university students."
       },
       {
-        "role": "Database",
-        "entry": "neon",
-        "limit": "Storage (Free)",
-        "why": "Serverless Postgres on a free plan with no time limit."
+        "role": "Azure credit",
+        "entry": "azure-for-students",
+        "why": "Credit and free services, for full-time university students only."
       },
       {
-        "role": "Sign-in",
-        "entry": "clerk",
-        "why": "Hosted sign-in screens and user management."
-      },
-      {
-        "role": "Email",
-        "entry": "resend",
-        "why": "Transactional email for receipts and password resets."
-      },
-      {
-        "role": "CI",
-        "entry": "github-actions",
-        "why": "Tests and deploys on every push."
-      },
-      {
-        "role": "Uptime alerts",
-        "entry": "better-stack",
-        "limit": "Monitors (Free)",
-        "why": "Tells you when the site is down."
+        "role": "Practice code hosting",
+        "entry": "github-codespaces-students",
+        "why": "A cloud dev box to follow along without installing anything."
       }
     ],
     "swaps": [
-      "nextjs-examples",
-      "netlify",
-      "supabase",
-      "auth0",
-      "postmark",
-      "sentry"
+      "github-student-pack",
+      "aws-activate"
     ]
   },
   {
@@ -241,125 +360,6 @@
     "swaps": [
       "modal",
       "paperspace-gradient"
-    ]
-  },
-  {
-    "id": "student-portfolio",
-    "title": "A student portfolio site",
-    "summary": "A personal site with a free domain, hosting, a small database and an AI coding helper, all free while you study.",
-    "parts": [
-      {
-        "role": "Student bundle",
-        "entry": "github-student-pack",
-        "why": "One application unlocks many of the offers below and more."
-      },
-      {
-        "role": "Domain",
-        "entry": "namecheap-me-domain",
-        "why": "A free .me domain for a year through the student pack."
-      },
-      {
-        "role": "Hosting",
-        "entry": "cloudflare-pages",
-        "why": "Free static hosting with a global CDN; push to Git and it deploys."
-      },
-      {
-        "role": "Database",
-        "entry": "turso",
-        "why": "A small SQLite database for a guestbook or project list."
-      },
-      {
-        "role": "AI coding help",
-        "entry": "github-copilot-student",
-        "why": "Free Copilot while you are a student."
-      },
-      {
-        "role": "Error tracking",
-        "entry": "sentry",
-        "why": "Shows you what breaks when a recruiter visits."
-      }
-    ],
-    "swaps": [
-      "github-pages",
-      "netlify",
-      "tech-domain-students",
-      "jetbrains-student-pack",
-      "neon"
-    ]
-  },
-  {
-    "id": "ai-prototype",
-    "title": "An AI prototype",
-    "summary": "Try an idea with a free model, live docs for your coding tool, web search and tracing before you spend anything.",
-    "parts": [
-      {
-        "role": "Coding tool",
-        "entry": "zed",
-        "why": "A free Personal plan; bring your own API keys or agents."
-      },
-      {
-        "role": "Live library docs",
-        "entry": "context7",
-        "why": "Gives your coding tool current docs so it stops guessing old APIs."
-      },
-      {
-        "role": "Model",
-        "entry": "cloudflare-workers-ai",
-        "why": "Open models behind one API, 10,000 Neurons a day free."
-      },
-      {
-        "role": "Web search",
-        "entry": "exa",
-        "why": "Search API for AI apps, with $10 in free credits a month."
-      },
-      {
-        "role": "Tracing",
-        "entry": "langfuse",
-        "why": "See each prompt and response, and what it cost."
-      },
-      {
-        "role": "Hosting",
-        "entry": "cloudflare-workers",
-        "why": "Deploy the API next to the model."
-      }
-    ],
-    "swaps": [
-      "kiro",
-      "groq",
-      "google-gemini",
-      "openrouter",
-      "upstash-redis"
-    ]
-  },
-  {
-    "id": "cloud-learning-lab",
-    "title": "A cloud learning lab",
-    "summary": "Learn AWS, Google Cloud and Azure by doing, with free courses, labs and starter credits.",
-    "parts": [
-      {
-        "role": "AWS courses and labs",
-        "entry": "aws-educate",
-        "why": "Free self-paced training and hands-on labs, no card."
-      },
-      {
-        "role": "Google Cloud labs",
-        "entry": "google-cloud-skills-students",
-        "why": "Skills credits for labs and badges, for university students."
-      },
-      {
-        "role": "Azure credit",
-        "entry": "azure-for-students",
-        "why": "Credit and free services, for full-time university students only."
-      },
-      {
-        "role": "Practice code hosting",
-        "entry": "github-codespaces-students",
-        "why": "A cloud dev box to follow along without installing anything."
-      }
-    ],
-    "swaps": [
-      "github-student-pack",
-      "aws-activate"
     ]
   }
 ]
