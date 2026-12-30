@@ -5,7 +5,7 @@ import CopyButton from './CopyButton.astro';
 interface Props { url: string; name: string; class?: string }
 const { url, name, class: cls = '' } = Astro.props;
 const img = (v: string) => `https://stillfree.dev/badge/listed-${v}.svg`;
-const html = (v: string) => `<a href="${url}"><img src="${img(v)}" alt="Listed on stillfree" width="168" height="36"></a>`;
+const html = (v: string) => `<a href="${url}"><img src="${img(v)}" alt="Listed on stillfree" width="176" height="36"></a>`;
 const md = (v: string) => `[![Listed on stillfree](${img(v)})](${url})`;
 ---
 <div class={`rounded-2xl border border-line bg-sheet p-5 sm:p-6 ${cls}`}>
@@ -14,7 +14,7 @@ const md = (v: string) => `[![Listed on stillfree](${img(v)})](${url})`;
     {(['light', 'dark'] as const).map((v) => (
       <div>
         <div class={`flex h-16 items-center justify-center rounded-xl border border-line ${v === 'dark' ? 'bg-[#15140f]' : 'bg-paper'}`}>
-          <img src={`/badge/listed-${v}.svg`} alt={`Listed on stillfree badge for ${name}, ${v} version`} width="168" height="36" loading="lazy" />
+          <img src={`/badge/listed-${v}.svg`} alt={`Listed on stillfree badge for ${name}, ${v} version`} width="176" height="36" loading="lazy" />
         </div>
         <div class="mt-2 flex flex-wrap gap-2">
           <CopyButton text={html(v)} label="Copy HTML" class="min-h-9" />
