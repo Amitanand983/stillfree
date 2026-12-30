@@ -1,0 +1,53 @@
+{
+  "id": "langfuse",
+  "name": "Langfuse",
+  "url": "https://langfuse.com/",
+  "summary": "Open-source tracing and evaluation for LLM apps. The Hobby plan is free with 50k units a month and 30 days of data access.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Units (Hobby)",
+      "value": "50k a month",
+      "quote": "50k units / month included",
+      "source": "https://langfuse.com/pricing",
+      "highlight": 1,
+      "n": {
+        "amount": 50000,
+        "unit": "requests",
+        "per": "month"
+      }
+    },
+    {
+      "what": "Data access (Hobby)",
+      "value": "30 days",
+      "quote": "30 days data access",
+      "source": "https://langfuse.com/pricing",
+      "highlight": 2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://langfuse.com/pricing",
+      "title": "Langfuse pricing"
+    }
+  ],
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "Get started on the Hobby plan for free. No credit card required.",
+      "source": "https://langfuse.com/pricing"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "category": "monitoring",
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "status": "partial",
+  "verified_by": "manual",
+  "last_verified": "2026-12-30"
+}
