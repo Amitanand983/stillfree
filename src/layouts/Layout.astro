@@ -32,7 +32,9 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
          proxy, and the proxy route is slow from some Indian ISPs); a Pages Function on every request would spend
          the free quota. Runs before anything draws; the canonical link below tells search engines the same. -->
     <script is:inline>if (location.hostname === 'www.stillfree.dev') location.replace('https://stillfree.dev' + location.pathname + location.search + location.hash);</script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

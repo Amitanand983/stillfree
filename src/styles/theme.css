@@ -1,5 +1,6 @@
 /* The initializer sets data-theme before the page paints. */
 html[data-theme='light'] {
+  --mark-a: #1d6b4f; --mark-b: #0f3d2e; --mark-c: #35a878;
   color-scheme: light;
   --color-warning-bg: #fdf6e3;
   --color-warning-fg: #7a4b00;
@@ -18,6 +19,7 @@ html[data-theme='light'] {
   --color-spot-tab-muted: var(--color-muted);
 }
 html[data-theme='dark'] {
+  --mark-a: #6fdca8; --mark-b: #35a878; --mark-c: #c9f5df;
   color-scheme: dark;
   --color-paper: #181b19;
   --color-sheet: #242925;
