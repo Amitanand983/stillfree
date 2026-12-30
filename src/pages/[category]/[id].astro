@@ -5,6 +5,7 @@ import { ENTRIES, OPEN_SOURCE, CONTACT_URL, categoryTitle, categoryName, headlin
 import { editUrl, reportUrl } from '../../lib/github';
 import ShareRow from '../../components/ShareRow.astro';
 import { SIMILAR } from '../../lib/similar';
+import BadgeEmbed from '../../components/BadgeEmbed.astro';
 import Logo from '../../components/Logo.astro';
 import { SEO_PAGES } from '../../lib/seo-pages';
 import { answerText, answerTitle, offerJsonLd } from '../../lib/answer';
@@ -51,6 +52,10 @@ const jsonld = {
     </p>
     <ShareRow path={`/${entry.category}/${entry.id}/`} text={shareText(entry)} />
     </div>
+    <details class="group mt-8 rounded-2xl border border-line bg-sheet">
+      <summary class="tap-zone cursor-pointer list-none rounded-2xl px-5 py-4 text-sm font-medium hover:text-free [&::-webkit-details-marker]:hidden">Are you {entry.name}? <span class="text-free underline underline-offset-4">Add the “Listed on stillfree” badge</span></summary>
+      <BadgeEmbed url={`https://stillfree.dev/${entry.category}/${entry.id}/`} name={entry.name} class="m-3 mt-0 border-0 !bg-transparent !p-2 sm:!p-3" />
+    </details>
     {similar.length > 0 && (
       <section class="mt-10" aria-labelledby="similar-h">
         <h2 id="similar-h" class="text-lg font-semibold">Similar free tiers</h2>
