@@ -9,7 +9,7 @@ import { ENTRIES, type Entry } from './data';
 export type SpotKind = 'ends' | 'new' | 'value' | 'sponsored';
 // Art scenes drawn in src/components/SpotArt.astro; "drawing" is the category illustration.
 export type SpotArt = 'drawing' | 'voice' | 'transcript' | 'race' | 'cluster';
-type Raw = { id: string; kind: SpotKind; added: string; big: string; unit: string; pitch: string; upto?: boolean; art?: SpotArt };
+type Raw = { id: string; kind: SpotKind; added: string; big: string; unit: string; pitch: string; upto?: boolean; art?: SpotArt; tab?: string };
 export type Spot = Raw & { art: SpotArt; e: Entry };
 
 // A slide needs a check within this many days; "new" turns into "Big value" after this long.

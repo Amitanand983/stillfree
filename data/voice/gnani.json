@@ -2,7 +2,7 @@
   "id": "gnani",
   "name": "Gnani AI",
   "url": "https://www.gnani.ai/",
-  "summary": "Text to speech and speech to text for Indian languages. ₹5,000 in free credits on sign-up (about 15,000 STT minutes or 27.8 lakh TTS characters), no card needed.",
+  "summary": "Text to speech and speech to text for Indian languages. ₹5,000 in free credits on sign-up; the TTS page says no card is needed.",
   "free_type": "free-credits",
   "limits": [
     {
@@ -12,14 +12,6 @@
       "source": "https://x.com/ganeshgo/status/2130835944974725605",
       "highlight": 1,
       "quote_context": "Post by Gnani's co-founder and CEO, 10 Dec 2026; the sign-up link in his reply is app.gnani.ai."
-    },
-    {
-      "what": "What the free credits buy",
-      "value": "About 15,000 minutes of speech to text or about 27.8 lakh characters of text to speech",
-      "quote": "~15k mins of STT or ~27.8L Chars of TTS",
-      "source": "https://app.gnani.ai/voice/billing",
-      "kind": "limit",
-      "quote_context": "Gnani's billing page after sign-up and email check (sign-in needed), under Credits Left: 5,000. Seen 10 Dec 2026."
     },
     {
       "what": "Free minutes to start",
@@ -56,10 +48,6 @@
     {
       "url": "https://x.com/ganeshgo/status/2130835944974725605",
       "title": "Announcement by Gnani's CEO on X"
-    },
-    {
-      "url": "https://app.gnani.ai/voice/billing",
-      "title": "Gnani billing page (sign-in needed)"
     }
   ],
   "category": "voice",
@@ -80,5 +68,5 @@
   },
   "status": "partial",
   "verified_by": "manual",
-  "last_verified": "2026-12-13"
+  "last_verified": "2026-12-30"
 }
