@@ -9,6 +9,7 @@ import { duplicateEntryId } from './entry-ids.ts';
 import { unlimitedProblem } from '../src/lib/unlimited.ts';
 import { entryStatus, unquotedFacts } from '../src/lib/status.ts';
 import { confirmedRecords } from '../src/lib/change-records.ts';
+import { unsafeLinks } from './safe-links.ts';
 
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -215,6 +216,15 @@ for (const c of community) {
   if (!c.added || !DATE.test(c.added)) errors.push(`${where}: added must be YYYY-MM-DD`);
   if (c.by !== 'provider') errors.push(`${where}: by must be "provider"`);
   if (!addedByOf.get(c.id)) errors.push(`${where}: the entry needs added_by, so the suggester is credited`);
+}
+
+// Links: entries, stacks, ended offers and change records alike (scripts/safe-links.ts).
+const linkFiles = readdirSync(dataDir, { recursive: true, encoding: 'utf8' })
+  .filter((f) => f.endsWith('.json') && !/^changes[\\/]pending[\\/]/.test(f)).map((f) => `data/${f}`);
+for (const path of [...linkFiles, 'stacks/stacks.json']) {
+  try {
+    for (const why of unsafeLinks(JSON.parse(readFileSync(join(root, path), 'utf8')))) errors.push(`${path}: ${why}`);
+  } catch { /* invalid JSON is reported above */ }
 }
 
 if (errors.length) {
