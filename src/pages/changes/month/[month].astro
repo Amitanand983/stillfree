@@ -1,0 +1,55 @@
+---
+// One page per month: the free-tier changes we recorded, each with the provider's own words.
+import Layout from '../../../layouts/Layout.astro';
+import ChangeCard from '../../../components/ChangeCard.astro';
+import ShareRow from '../../../components/ShareRow.astro';
+import { CHANGE_RECORDS, GRAVEYARD, categoryName, formatDate, host } from '../../../lib/data';
+import { monthRoundups, monthLabel } from '../../../lib/change-months';
+
+export function getStaticPaths() {
+  const all = monthRoundups(CHANGE_RECORDS, GRAVEYARD);
+  return all.map((r, i) => ({ params: { month: r.month }, props: { round: r, newer: all[i - 1]?.month, older: all[i + 1]?.month } }));
+}
+const { round, newer, older } = Astro.props;
+const label = monthLabel(round.month);
+const n = round.changes.length + round.alsoEnded.length;
+const title = `Free developer tiers that changed in ${label} | stillfree.dev`;
+const description = `${n} free-tier ${n === 1 ? 'change' : 'changes'} recorded in ${label}, each with the provider's own words and a link to its page.`;
+const byType = (t: string) => round.changes.filter((c) => c.type === t).length;
+const ended = byType('ended') + round.alsoEnded.length;
+const parts = [
+  ended && `${ended} ended`, byType('reduced') && `${byType('reduced')} reduced`, byType('new-card-requirement') && `${byType('new-card-requirement')} now ask for a card`,
+  byType('increased') && `${byType('increased')} increased`, byType('moved') && `${byType('moved')} moved`,
+].filter(Boolean) as string[];
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `Free developer tiers that changed in ${label}`, numberOfItems: n,
+  itemListElement: round.changes.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${c.provider}: ${c.fact}`, url: `https://stillfree.dev/changes/${c.id}/` })),
+};
+---
+<Layout title={title} description={description} image="/og/pages/changes.png" jsonld={jsonld}>
+  <main class="mx-auto max-w-4xl px-5 pt-8 pb-16 sm:px-8">
+    <a href="/changes/" class="tap-zone text-sm text-free underline">← All changes</a>
+    <p class="mt-6 text-sm text-muted">Monthly roundup</p>
+    <h1 class="mt-1 text-[clamp(2rem,5vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Free tiers that changed in {label}</h1>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted">{n} recorded{parts.length > 0 && <> ({parts.join(", ")})</>}. Every line comes with the provider’s own words and a link to their page. Dates show when we recorded the change, which can be later than when it took effect.</p>
+
+    {round.changes.length > 0 && <ol class="mt-8 space-y-4">{round.changes.map((c) => <li><ChangeCard change={c} /></li>)}</ol>}
+
+    {round.alsoEnded.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-xl font-semibold tracking-tight">Also noticed as ended</h2>
+        <ul class="mt-3 divide-y divide-line rounded-2xl border border-line bg-sheet">
+          {round.alsoEnded.map((g) => <li class="p-4 text-sm"><a href={`/no-longer-free/#${g.id}`} class="tap-zone font-medium text-free underline">{g.name}</a> <span class="text-muted">· noticed <time datetime={g.noticed}>{formatDate(g.noticed)}</time>{g.ended && <> · ended <time datetime={g.ended}>{formatDate(g.ended)}</time></>}</span></li>)}
+        </ul>
+      </section>
+    )}
+
+    <p class="mt-8 max-w-[60ch] text-sm text-muted">How we know: the daily check flags a change, then a person reads the provider’s page and approves the record. <a href="/how-we-check/" class="tap-zone underline">How we check</a> · <a href="/changes.xml" class="tap-zone underline">Follow by RSS</a></p>
+
+    <nav class="mt-8 flex flex-wrap justify-between gap-3 text-sm" aria-label="Other months">
+      {older ? <a href={`/changes/month/${older}/`} class="tap-zone text-free underline">← {monthLabel(older)}</a> : <span />}
+      {newer ? <a href={`/changes/month/${newer}/`} class="tap-zone text-free underline">{monthLabel(newer)} →</a> : <span />}
+    </nav>
+    <ShareRow class="mt-6" path={`/changes/month/${round.month}/`} text={`${n} free developer ${n === 1 ? 'tier' : 'tiers'} changed in ${label}, with the providers' own words.`} />
+  </main>
+</Layout>
