@@ -8,26 +8,28 @@
     {
       "what": "Monthly free credit (Starter)",
       "value": "$30 a month",
-      "quote": "$30 / month free credits",
+      "quote": "Included compute $30 / month",
       "source": "https://modal.com/pricing",
       "n": {
         "amount": 30,
         "unit": "credits_usd",
         "per": "month"
       },
-      "highlight": 1
+      "highlight": 1,
+      "quote_context": "Plan comparison table. Columns: Starter, Team, Enterprise (Starter is the free plan)"
     },
     {
       "what": "GPU concurrency (Starter)",
       "value": "10 GPUs",
-      "quote": "250 containers + 10 GPU concurrency",
+      "quote": "GPU concurrency 10 50",
       "source": "https://modal.com/pricing",
-      "highlight": 2
+      "highlight": 2,
+      "quote_context": "Plan comparison table. Columns: Starter, Team, Enterprise (Starter is the free plan)"
     },
     {
       "what": "Workspace seats (Starter)",
       "value": "3 seats",
-      "quote": "3 workspace seats included",
+      "quote": "The starter plan allows up to 3 users in a workspace.",
       "source": "https://modal.com/pricing",
       "kind": "limit",
       "n": {
@@ -39,7 +41,7 @@
     {
       "what": "Deployed apps (Starter)",
       "value": "200",
-      "quote": "Deployed apps 200 1000 1000",
+      "quote": "Deployed apps 200 1,000 1,000",
       "source": "https://modal.com/pricing",
       "kind": "limit",
       "quote_context": "Plan comparison, row ‘Deployed apps’. Columns: Starter, Team, Enterprise (Starter is the free plan)"
@@ -60,15 +62,16 @@
     },
     {
       "what": "Network egress (Starter)",
-      "value": "1 TiB a month free",
-      "quote": "1 TiB / month free network egress",
+      "value": "1 TiB a month included",
+      "quote": "Included network egress 1 TiB / month",
       "source": "https://modal.com/pricing",
       "kind": "limit",
       "n": {
         "amount": 1024,
         "unit": "gb_transfer",
         "per": "month"
-      }
+      },
+      "quote_context": "Plan comparison table. Columns: Starter, Team, Enterprise (Starter is the free plan)"
     },
     {
       "what": "Volumes",
@@ -102,7 +105,7 @@
     {
       "what": "Team plan",
       "value": "$250 a month plus compute; includes $100 a month credit and 50 GPU concurrency",
-      "quote": "Built for startups and larger organizations looking to scale quickly. $250 + compute / month",
+      "quote": "Team: $250 + compute / month",
       "source": "https://modal.com/pricing",
       "kind": "paid",
       "price": {
@@ -151,5 +154,5 @@
   },
   "status": "partial",
   "verified_by": "agent+review",
-  "last_verified": "2026-12-22"
+  "last_verified": "2026-12-30"
 }

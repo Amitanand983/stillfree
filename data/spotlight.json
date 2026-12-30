@@ -5,8 +5,17 @@
     "added": "2026-12-10",
     "big": "₹5,000",
     "unit": "in free credits on sign-up",
-    "pitch": "~15k mins of speech to text or ~27.8 lakh chars of text to speech. No card needed.",
+    "pitch": "Speech to text and text to speech for Indian languages. No card needed.",
     "art": "voice"
+  },
+  {
+    "id": "github-student-pack",
+    "kind": "value",
+    "added": "2026-12-30",
+    "big": "Free",
+    "unit": "GitHub Pro for students",
+    "tab": "GitHub Students",
+    "pitch": "Also Copilot Student, Codespaces and free domains. Verified students aged 13+."
   },
   {
     "id": "deepgram",
@@ -18,6 +27,14 @@
     "pitch": "Roughly 43,000 minutes of Nova-3 transcription. No card needed."
   },
   {
+    "id": "modal",
+    "kind": "value",
+    "added": "2026-12-30",
+    "big": "$30",
+    "unit": "in free compute and GPU credit every month",
+    "pitch": "Up to 10 GPUs at once. Usage past the credit is billed."
+  },
+  {
     "id": "civo",
     "kind": "value",
     "added": "2026-12-10",
@@ -25,5 +42,13 @@
     "big": "$250",
     "unit": "in free credit for your first month",
     "pitch": "Managed Kubernetes in 90 seconds. A verified card is needed to launch."
+  },
+  {
+    "id": "azure-for-students",
+    "kind": "value",
+    "added": "2026-12-30",
+    "big": "$100",
+    "unit": "of Azure credit for students",
+    "pitch": "Full-time university students aged 18+. No card needed."
   }
 ]

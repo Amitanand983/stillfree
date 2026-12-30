@@ -72,7 +72,7 @@ const DURATION = 6500;
             <button type="button" role="tab" class="bb-tab" aria-selected={i === 0 ? 'true' : 'false'} data-bb-tab={i}>
               <Logo id={s.e.id} name={s.e.name} class="size-7" />
               <span class="min-w-0 text-left leading-tight">
-                <span class="block truncate text-[0.8rem] font-medium">{s.e.name}</span>
+                <span class="block truncate text-[0.8rem] font-medium">{s.tab ?? s.e.name}</span>
                 <span class="bb-tab-detail block truncate text-xs">{s.upto ? 'Up to ' : ''}{s.big}</span>
               </span>
               <span class="bb-bar" aria-hidden="true"><span></span></span>
