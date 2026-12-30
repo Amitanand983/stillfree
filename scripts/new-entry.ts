@@ -58,4 +58,5 @@ Next steps:
   3. For card_required, phone_required and regions.restricted: use true/false with a quote and source, or leave value null if the page doesn't say.
   4. Once you have checked every fact, delete the "status" line (the site works it out from the quotes) and set last_verified to today.
   5. Optional: add "added_by" with your GitHub username to be credited.
+  6. Add "${id}" to the ${category} list in data/popularity.json, placed by popularity and relevance (not just at the end).
   6. Run: npm run validate && npm run check-quotes -- data/${category}/${id}.json`);

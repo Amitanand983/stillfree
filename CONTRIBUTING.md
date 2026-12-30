@@ -45,6 +45,10 @@ Fill in the file:
 | `ends` | Optional, for limited-time offers: `date` (YYYY-MM-DD, the last day), `quote` and `source` from the provider's own page. The site shows "Ends …" and switches to "Ended" by itself after that day. |
 | `snippet` | Optional: a minimal request you have run yourself, with `label`, and the endpoint quoted from the docs in `base_url_quote` / `base_url_source`. |
 
+### Where it appears
+
+Add the entry's id to its category's list in `data/popularity.json`. The list is the order on the category page, so place it by how widely it is used and how useful it is to developers, not at the end by default. `npm run validate` fails if an entry is missing.
+
 ### Quote rules
 
 - Copy the words **exactly** from the provider's own page (pricing, docs, licence or README). Keep quotes short, one sentence or a table cell.
