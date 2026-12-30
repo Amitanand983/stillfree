@@ -1,7 +1,8 @@
 // Sitemap of every public page, with the last check date for entries.
 import type { APIRoute } from 'astro';
-import { ENTRIES, LIVE, LATEST, CHANGE_RECORDS, byCategory } from '../lib/data';
+import { ENTRIES, LIVE, LATEST, CHANGE_RECORDS, GRAVEYARD, byCategory } from '../lib/data';
 import { STACKS } from '../lib/stacks';
+import { monthRoundups } from '../lib/change-months';
 import { SEO_PAGES } from '../lib/seo-pages';
 
 export const GET: APIRoute = ({ site }) => {
@@ -14,6 +15,7 @@ export const GET: APIRoute = ({ site }) => {
     ...STACKS.map((s): [string, string] => [`/stacks/${s.id}`, LATEST]),
     ['/changes', CHANGE_RECORDS[0]?.date ?? LATEST],
     ...CHANGE_RECORDS.map((c): [string, string] => [`/changes/${c.id}`, c.date]),
+    ...monthRoundups(CHANGE_RECORDS, GRAVEYARD).map((r): [string, string] => [`/changes/month/${r.month}`, [...r.changes.map((c) => c.date), ...r.alsoEnded.map((g) => g.noticed)].sort().at(-1)!]),
     ...SEO_PAGES.map((p): [string, string] => [`/${p.slug}`, p.lastmod]),
   ];
   const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');

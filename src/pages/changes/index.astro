@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ChangeCard from '../../components/ChangeCard.astro';
-import { CHANGE_RECORDS, CATEGORIES } from '../../lib/data';
+import { CHANGE_RECORDS, CATEGORIES, GRAVEYARD } from '../../lib/data';
+import { monthRoundups, monthLabel } from '../../lib/change-months';
+const months = monthRoundups(CHANGE_RECORDS, GRAVEYARD);
 const types = ['ended', 'reduced', 'increased', 'new-card-requirement', 'moved'];
 ---
 <Layout title="What changed | stillfree.dev" description="Confirmed changes to free developer tools, with source evidence." image="/og/pages/changes.png">
@@ -9,6 +11,7 @@ const types = ['ended', 'reduced', 'increased', 'new-card-requirement', 'moved']
     <h1 class="text-4xl font-semibold tracking-tight">What changed</h1>
     <p class="mt-3 text-muted">Changes to free developer tools, with the provider’s words. Dates show when the change was recorded, not necessarily when it took effect.</p>
     <p class="mt-3 text-sm"><a href="/changes.xml" class="tap-zone text-free underline">Follow by RSS</a> · <a href="/no-longer-free/" class="tap-zone text-free underline">No longer free</a></p>
+    {months.length > 0 && <p class="mt-3 text-sm"><span class="text-muted">Monthly roundups:</span> {months.map((m, i) => <>{i > 0 && ' · '}<a href={`/changes/month/${m.month}/`} class="tap-zone text-free underline">{monthLabel(m.month)}</a></>)}</p>}
     <form data-change-filters class="mt-7 flex flex-wrap items-end gap-4">
       <label class="grid gap-1 text-sm">Category <select name="category" class="rounded-lg border border-line bg-sheet p-2"><option value="">All categories</option>{CATEGORIES.map(c => <option value={c.id}>{c.name}</option>)}</select></label>
       <label class="grid gap-1 text-sm">Type <select name="type" class="rounded-lg border border-line bg-sheet p-2"><option value="">All types</option>{types.map(t => <option value={t}>{t.replaceAll('-', ' ')}</option>)}</select></label>

@@ -9,8 +9,9 @@ const pages = [
 ];
 const moduleUrl = (source: string) => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
 const stubs: Record<string, string> = {
-  '../lib/data': `export const OPEN_SOURCE = true, REPO = 'https://github.com/example/repo', ENTRIES = [], LIVE = [], CHANGE_RECORDS = [{id:'example',date:'2026-01-01'}], LATEST = '2026-01-01'; export const byCategory = () => []; export const headline = () => null; export const limitShort = () => '';`,
+  '../lib/data': `export const OPEN_SOURCE = true, REPO = 'https://github.com/example/repo', ENTRIES = [], LIVE = [], CHANGE_RECORDS = [{id:'example',date:'2026-01-01'}], LATEST = '2026-01-01', GRAVEYARD = []; export const byCategory = () => []; export const headline = () => null; export const limitShort = () => '';`,
   '../lib/stacks': 'export const STACKS = [];',
+  '../lib/change-months': 'export const monthRoundups = () => [];',
   '../lib/seo-pages': `export const SEO_PAGES = ${JSON.stringify(pages)};`,
 };
 async function loadPage(file: string) {
