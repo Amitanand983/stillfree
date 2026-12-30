@@ -19,5 +19,5 @@
   "students": ["github-student-pack", "github-copilot-student", "jetbrains-student-pack", "aws-educate", "google-ai-students", "azure-for-students", "codex-for-students", "figma-education", "notion-education", "google-cloud-skills-students", "mongodb-students", "clerk-students", "appwrite-students", "new-relic-students", "sentry-students", "datadog-students", "heroku-students", "onepassword-students", "unity-student", "github-codespaces-students", "frontend-masters-students", "doppler-students", "termius-students", "namecheap-me-domain", "tech-domain-students"],
   "templates": ["shadcn-blocks", "nextjs-examples", "astro-examples", "html5up", "cruip-free"],
   "vector-databases": ["pinecone", "qdrant", "chroma", "milvus", "weaviate-cloud", "zilliz-cloud", "lancedb"],
-  "voice": ["elevenlabs", "whisper", "deepgram", "google-cloud-speech", "azure-speech", "assemblyai", "aws-speech", "cartesia", "kokoro", "piper", "speechmatics", "parakeet", "rime", "gladia", "vosk", "moonshine", "gnani"]
+  "voice": ["elevenlabs", "whisper", "deepgram", "google-cloud-speech", "azure-speech", "assemblyai", "aws-speech", "cartesia", "kokoro", "piper", "speechmatics", "parakeet", "tinyasr", "rime", "gladia", "vosk", "moonshine", "gnani"]
 }
