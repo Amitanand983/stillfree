@@ -1,0 +1,27 @@
+---
+// "Listed on stillfree" badge for providers: preview, a choice of light/dark, and copy-ready HTML and Markdown.
+// Plain links to a static SVG on stillfree.dev: no script on the provider's site, nothing tracked.
+import CopyButton from './CopyButton.astro';
+interface Props { url: string; name: string; class?: string }
+const { url, name, class: cls = '' } = Astro.props;
+const img = (v: string) => `https://stillfree.dev/badge/listed-${v}.svg`;
+const html = (v: string) => `<a href="${url}"><img src="${img(v)}" alt="Listed on stillfree" width="176" height="36"></a>`;
+const md = (v: string) => `[![Listed on stillfree](${img(v)})](${url})`;
+---
+<div class={`rounded-2xl border border-line bg-sheet p-5 sm:p-6 ${cls}`}>
+  <p class="text-sm text-muted">Proud of your free tier? Add this badge to your README or docs. It links back to the page that shows your checked limits.</p>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    {(['light', 'dark'] as const).map((v) => (
+      <div>
+        <div class={`flex h-16 items-center justify-center rounded-xl border border-line ${v === 'dark' ? 'bg-[#15140f]' : 'bg-paper'}`}>
+          <img src={`/badge/listed-${v}.svg`} alt={`Listed on stillfree badge for ${name}, ${v} version`} width="176" height="36" loading="lazy" />
+        </div>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <CopyButton text={html(v)} label="Copy HTML" class="min-h-9" />
+          <CopyButton text={md(v)} label="Copy Markdown" class="min-h-9" />
+        </div>
+        <pre class="mt-2 max-w-full overflow-x-auto rounded-lg bg-paper p-2.5 text-[11px] leading-relaxed text-ink/80"><code>{html(v)}</code></pre>
+      </div>
+    ))}
+  </div>
+</div>

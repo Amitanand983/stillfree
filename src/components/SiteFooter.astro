@@ -5,7 +5,7 @@ interface Props { inline?: boolean; visits?: boolean }
 const { inline = false, visits = false } = Astro.props;
 const groups: [string, [string, string][]][] = [
   ['Directory', [['/#categories', 'Categories'], ['/shortlists', 'Shortlists'], ['/stacks', 'Free stacks'], ['/my-stack', 'My Free Stack'], ['/fit', 'Will it fit?'], ['/compare', 'Compare']]],
-  ['Project', [['/about', 'About'], ['/how-we-check', 'How we check'], ['/changes/', 'What changed'], ['/contribute', 'Contribute'], ['/privacy', 'Privacy'], ...(OPEN_SOURCE ? [[REPO, 'GitHub'] as [string, string]] : [])]],
+  ['Project', [['/about', 'About'], ['/how-we-check', 'How we check'], ['/changes/', 'What changed'], ['/contribute', 'Contribute'], ['/badge', 'Badge'], ['/privacy', 'Privacy'], ...(OPEN_SOURCE ? [[REPO, 'GitHub'] as [string, string]] : [])]],
   ['Open data', [['/api/entries.json', 'All entries (JSON)'], ['/changes.xml', 'What changed (RSS)'], ['/no-longer-free', 'No longer free'], ['/llms.txt', 'llms.txt'], ['/about#data', 'Licence and reuse']]],
 ];
 ---

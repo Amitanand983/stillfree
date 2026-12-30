@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BadgeEmbed from '../components/BadgeEmbed.astro';
+---
+<Layout title="Listed on stillfree badge" description="Add the “Listed on stillfree” badge to your README or docs. It links to your entry with the free limits we checked against your own page.">
+  <main class="mx-auto max-w-3xl px-5 pt-8 pb-16 sm:px-8">
+    <h1 class="text-[clamp(2rem,5vw,3rem)] leading-[1.05] font-semibold tracking-[-0.03em]">Listed on stillfree</h1>
+    <p class="mt-4 max-w-[56ch] text-lg leading-relaxed text-muted">If your free tier is in stillfree, you can show it. Find your entry, open it, and copy the badge from there: the link then points straight to your page. Below is the same badge pointing at the homepage.</p>
+    <BadgeEmbed url="https://stillfree.dev/" name="your product" class="mt-6" />
+    <p class="mt-6 text-sm text-muted">Not listed yet? <a href="/contribute" class="font-medium text-free underline underline-offset-4">Suggest your free tier</a>. We add it only with a quote from your own page.</p>
+  </main>
+</Layout>
