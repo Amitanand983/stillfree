@@ -1,0 +1,78 @@
+{
+  "id": "exa-oss",
+  "name": "Exa for Open Source",
+  "url": "https://exa.ai/oss",
+  "summary": "Selected projects get up to $10,000 a month in Exa API credits, and some get up to $1,000 a month in cash.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "API credits",
+      "value": "$50 to $10,000 a month",
+      "quote": "$50 to $10,000 in Exa credits that reset every month",
+      "source": "https://exa.ai/blog/exa-for-open-source",
+      "highlight": 1
+    },
+    {
+      "what": "Cash grant",
+      "value": "Up to $1,000 a month, select projects",
+      "quote": "Up to $1000 per project, per month for select projects",
+      "source": "https://exa.ai/blog/exa-for-open-source",
+      "highlight": 2
+    },
+    {
+      "what": "Who can apply",
+      "value": "Public GitHub repo with an OSI-approved licence",
+      "quote": "Apply for a public GitHub repository with an OSI-approved license.",
+      "source": "https://exa.ai/oss",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Excluded",
+      "value": "Forks, archived and disabled repositories",
+      "quote": "Forks, archived repositories, and disabled repositories do not qualify.",
+      "source": "https://exa.ai/oss",
+      "kind": "eligibility"
+    },
+    {
+      "what": "If selected",
+      "value": "You’re asked to list Exa as a sponsor in your README",
+      "quote": "list Exa as a sponsor in your README",
+      "source": "https://exa.ai/blog/exa-for-open-source",
+      "kind": "watch"
+    },
+    {
+      "what": "Credits use",
+      "value": "Exa API only",
+      "quote": "Credits cover Exa API usage only",
+      "source": "https://exa.ai/oss",
+      "kind": "watch"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://exa.ai/oss",
+      "title": "Exa for Open Source"
+    },
+    {
+      "url": "https://exa.ai/blog/exa-for-open-source",
+      "title": "Exa for Open Source announcement"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

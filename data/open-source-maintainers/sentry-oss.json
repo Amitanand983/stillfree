@@ -1,0 +1,83 @@
+{
+  "id": "sentry-oss",
+  "name": "Sentry for Open Source",
+  "url": "https://sentry.io/for/open-source/",
+  "summary": "Sponsored Sentry account for open-source projects: 5M errors, 5,000GB of logs and Business features, no term limit.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Errors",
+      "value": "5M",
+      "quote": "5M errors",
+      "source": "https://sentry.io/for/open-source/",
+      "highlight": 1
+    },
+    {
+      "what": "Logs",
+      "value": "5,000GB",
+      "quote": "5,000GB logs",
+      "source": "https://sentry.io/for/open-source/",
+      "highlight": 2
+    },
+    {
+      "what": "Term",
+      "value": "No term limit",
+      "quote": "No term limit",
+      "source": "https://sentry.io/for/open-source/",
+      "highlight": 3
+    },
+    {
+      "what": "Features",
+      "value": "Business features",
+      "quote": "Business features",
+      "source": "https://sentry.io/for/open-source/"
+    },
+    {
+      "what": "Replays",
+      "value": "100K",
+      "quote": "100K replays",
+      "source": "https://sentry.io/for/open-source/"
+    },
+    {
+      "what": "Spans",
+      "value": "1B",
+      "quote": "1B spans",
+      "source": "https://sentry.io/for/open-source/"
+    },
+    {
+      "what": "AI debugging",
+      "value": "Seer for 5 active contributors",
+      "quote": "Seer for 5 active contributors",
+      "source": "https://sentry.io/for/open-source/"
+    },
+    {
+      "what": "Licence",
+      "value": "A friendly licence such as Apache or MIT",
+      "quote": "Make sure it's released under a friendly license like Apache or MIT.",
+      "source": "https://sentry.io/for/open-source/",
+      "kind": "eligibility"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://sentry.io/for/open-source/",
+      "title": "Sentry for Open Source"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

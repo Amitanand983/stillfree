@@ -10,7 +10,7 @@ export const docText = (e: Entry) =>
 
 const STOP = new Set('a an and or the of to in on for with by per is are be at as from up it its this that your you free plan tier limit limits month day minute hour year requests request per not no yes more most first each all any one two can student students education educational pack school academic verified startup startups credits credit program self hosted open source api'.split(' '));
 // Categories that group things by who they're for, not what they do: similarity there comes from purpose, not the shared label.
-const MIXED = new Set(['students', 'startup-credits', 'oss-alternatives', 'public-apis']);
+const MIXED = new Set(['students', 'startup-credits', 'open-source-maintainers', 'oss-alternatives', 'public-apis']);
 const cos = (a: number[], b: number[]) => { let s = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return s / (Math.sqrt(x * y) || 1); };
 
 const brand = (name: string) => name.toLowerCase().replace(/^(github|google|the)\s+/, '$1 ').split(/[\s.(]/).filter(Boolean).slice(0, name.toLowerCase().startsWith('github') || name.toLowerCase().startsWith('google') ? 2 : 1).join(' ');

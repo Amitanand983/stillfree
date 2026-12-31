@@ -54,6 +54,7 @@ export const CATEGORIES = [
   { id: 'forms-cms', name: 'Forms and CMS', title: 'Free form backends and headless CMS', blurb: 'Collect submissions and manage content' },
   { id: 'public-apis', name: 'Public APIs', title: 'Free public APIs', blurb: 'Open data APIs you can call today' },
   { id: 'students', name: 'Student offers', title: 'Free student offers for developers', blurb: 'Free plans and credits for students, and how to qualify' },
+  { id: 'open-source-maintainers', name: 'Open-source maintainers', title: 'Free programs for open-source maintainers', blurb: 'Free tools, credits and funding if you maintain an open-source project' },
   { id: 'startup-credits', name: 'Startup credits', title: 'Free startup credits', blurb: 'Credits you apply for' },
 ] as const;
 

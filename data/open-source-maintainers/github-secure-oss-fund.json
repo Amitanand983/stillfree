@@ -1,0 +1,88 @@
+{
+  "id": "github-secure-oss-fund",
+  "name": "GitHub Secure Open Source Fund",
+  "url": "https://github.com/open-source/github-secure-open-source-fund",
+  "summary": "$10,000 per selected project, with a 3-week security programme and $10,000 in Azure credits.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Funding",
+      "value": "$10,000 per project",
+      "quote": "$10,000 per project in funding aligned with the program outcomes",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "highlight": 1
+    },
+    {
+      "what": "Azure credits",
+      "value": "$10,000",
+      "quote": "$10,000 in Azure credits.",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "highlight": 2
+    },
+    {
+      "what": "Who can apply",
+      "value": "Current maintainers of an open-source project",
+      "quote": "Anyone who is a current maintainer of an open source project.",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Region",
+      "value": "Must be in a GitHub Sponsors region",
+      "quote": "Be located in one of the regions supported by GitHub Sponsors",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Age",
+      "value": "18 or older",
+      "quote": "Be age eighteen (18) or older",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Payment schedule",
+      "value": "$6,000 during the programme, then $2,000 at 6 and 12 months",
+      "quote": "$6,000 during program, $2,000 at 6 month check-in, and $2,000 at 12 month check-in.",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "kind": "watch"
+    },
+    {
+      "what": "Time commitment",
+      "value": "15 hours over 3 weeks, plus later check-ins",
+      "quote": "Selected participants must be able to commit 15 hours over a 3-week period",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "kind": "watch"
+    },
+    {
+      "what": "Applications",
+      "value": "Rolling",
+      "quote": "Applications are open on a rolling basis",
+      "source": "https://github.com/open-source/github-secure-open-source-fund",
+      "kind": "limit"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://github.com/open-source/github-secure-open-source-fund",
+      "title": "GitHub Secure Open Source Fund"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

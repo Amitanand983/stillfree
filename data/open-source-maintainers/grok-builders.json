@@ -1,0 +1,53 @@
+{
+  "id": "grok-builders",
+  "name": "Grok for Builders",
+  "url": "https://grok.com/builders",
+  "summary": "Developers and open-source maintainers accepted to the programme get Grok Ultra and early access to new features.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Subscription",
+      "value": "Ultra for everyone in the programme",
+      "quote": "Everyone in the program gets Ultra to build with Grok.",
+      "source": "https://grok.com/builders",
+      "highlight": 1
+    },
+    {
+      "what": "Early access",
+      "value": "New models and features before launch",
+      "quote": "Try new models and features before they launch",
+      "source": "https://grok.com/builders",
+      "highlight": 2
+    },
+    {
+      "what": "Who it is for",
+      "value": "Developers and open-source maintainers building with Grok",
+      "quote": "For developers and open source maintainers building with Grok",
+      "source": "https://grok.com/builders",
+      "kind": "eligibility",
+      "highlight": 3
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://grok.com/builders",
+      "title": "Grok for Builders"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

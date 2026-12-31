@@ -1,0 +1,65 @@
+{
+  "id": "devin-oss",
+  "name": "Devin Open Source Initiative",
+  "url": "https://cognition.com/blog/open-source-initiative-is-back",
+  "summary": "$500 in Devin credits for open-source projects with over 100 forks; smaller ones are still considered.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Devin credits",
+      "value": "$500",
+      "quote": "we’re offering $500 in Devin ACUs (credits) to any open source GitHub project with over 100 forks.",
+      "source": "https://cognition.com/blog/open-source-initiative-is-back",
+      "highlight": 1,
+      "n": {
+        "amount": 500,
+        "unit": "credits_usd",
+        "per": "once"
+      }
+    },
+    {
+      "what": "Smaller projects",
+      "value": "Under 100 forks still considered",
+      "quote": "Projects under the threshold will still be considered.",
+      "source": "https://cognition.com/blog/open-source-initiative-is-back",
+      "highlight": 2
+    },
+    {
+      "what": "Who can apply",
+      "value": "OSI-approved licence and actively maintained",
+      "quote": "projects should have an OSI-approved license and be actively maintained.",
+      "source": "https://cognition.com/blog/open-source-initiative-is-back",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Older announcement",
+      "value": "Announced May 2025; check it is still running",
+      "quote": "2025.05.19",
+      "source": "https://cognition.com/blog/open-source-initiative-is-back",
+      "kind": "watch"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://cognition.com/blog/open-source-initiative-is-back",
+      "title": "The Devin Open Source Initiative is Back"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

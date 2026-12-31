@@ -1,6 +1,6 @@
 # stillfree.dev
 
-**Is it still free?** A community directory of free developer resources (LLM APIs, GPUs, voice, search and scraping, hosting, databases, vector databases, email, AI image and video, CI/CD, monitoring, public APIs, startup credits, open-source alternatives and templates) where every limit is quoted from the provider's own page, with the date it was checked.
+**Is it still free?** A community directory of free developer resources (LLM APIs, GPUs, voice, search and scraping, hosting, databases, vector databases, email, AI image and video, CI/CD, monitoring, public APIs, startup credits, programs for open-source maintainers, open-source alternatives and templates) where every limit is quoted from the provider's own page, with the date it was checked.
 
 Live at **[stillfree.dev](https://stillfree.dev)** · Updates on X: [@stillfreedev](https://x.com/stillfreedev) · Built in public by [@meowsbyamit](https://x.com/meowsbyamit)
 

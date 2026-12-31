@@ -1,0 +1,70 @@
+{
+  "id": "github-maintainer-benefits",
+  "name": "GitHub for open-source maintainers",
+  "url": "https://github.com/open-source",
+  "summary": "Free Copilot Pro for eligible maintainers, plus unlimited Actions minutes and free security tools on public repositories.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Copilot Pro",
+      "value": "Free for eligible maintainers",
+      "quote": "free Copilot Pro for eligible maintainers",
+      "source": "https://github.com/open-source",
+      "highlight": 1
+    },
+    {
+      "what": "Actions on public repos",
+      "value": "Unlimited minutes and storage by default",
+      "quote": "Public repositories get unlimited Actions minutes and storage by default.",
+      "source": "https://github.com/open-source",
+      "highlight": 2
+    },
+    {
+      "what": "Security tools",
+      "value": "CodeQL, Dependabot and secret scanning, free on public repos",
+      "quote": "Secure open source projects with CodeQL, Dependabot, and secret scanning",
+      "source": "https://github.com/open-source"
+    },
+    {
+      "what": "Who gets Copilot Pro",
+      "value": "Maintainers of a popular open-source repository",
+      "quote": "As a maintainer of a popular open-source repository.",
+      "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Rechecked monthly",
+      "value": "Eligibility is reviewed every month",
+      "quote": "GitHub reevaluates your eligibility every month.",
+      "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+      "kind": "watch"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://github.com/open-source",
+      "title": "GitHub open source"
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
+      "title": "Copilot Pro for maintainers"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

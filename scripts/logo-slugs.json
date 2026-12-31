@@ -1,4 +1,5 @@
 {
+ "coderabbit-oss": "coderabbit",
  "auth0": "auth0",
  "clerk": "clerk",
  "cloudflare-d1": "cloudflare",

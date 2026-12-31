@@ -75,7 +75,7 @@ function conditions(e) {
     add('card', `${l.what}: the provider doesn't say if this offer needs a card${why ? ` (${why.what}: ${why.value})` : ''}`, why);
   }
   if (e.use === 'personal') add('use', 'Personal or non-commercial use only', (e.limits || []).find((l) => ['watch', 'eligibility'].includes(l.kind) && /personal|commercial/i.test(`${l.what} ${l.value} ${l.quote}`)));
-  const gated = ['students', 'startup-credits'].includes(e.category) || e.free_type === 'application';
+  const gated = ['students', 'startup-credits', 'open-source-maintainers'].includes(e.category) || e.free_type === 'application';
   for (const l of (e.limits || []).filter((x) => (gated ? QUALIFY.test(x.what) && x.kind !== 'paid' && !/\bcard\b/i.test(x.what) : x.kind === 'eligibility' && /who (?:gets|qualifies)/i.test(x.what))).slice(0, 3)) add('eligibility', `${l.what}: ${l.value}`, l);
   if (e.regions?.restricted?.value === true) add('region', 'Not available everywhere', e.regions.restricted);
   if (e.conflict) add('conflict', `The provider's pages disagree: ${e.conflict}`);
@@ -139,9 +139,9 @@ const OPPOSITE = { stt: MEANS.tts, tts: MEANS.stt };
 const TOPICS = Object.fromEntries(Object.entries({
   hosting: 'hosting host hosts deploy deployment website websites', databases: 'database databases db dbs sql', auth: 'auth authentication login sso', 'email-apis': 'email emails smtp mail', gpus: 'gpu gpus',
   'cron-jobs': 'cron scheduler scheduling', monitoring: 'monitoring uptime logging', 'ci-cd': 'ci cicd', 'ai-coding': 'coding copilot', 'llm-apis': 'llm llms', 'search-scrape': 'scraping scraper crawler crawling',
-  'vector-databases': 'vector', voice: 'stt tts', networking: 'tunnel tunnels', templates: 'template templates', students: 'student students', 'startup-credits': 'startup startups',
+  'vector-databases': 'vector', voice: 'stt tts', networking: 'tunnel tunnels', templates: 'template templates', students: 'student students', 'startup-credits': 'startup startups', 'open-source-maintainers': 'maintainer maintainers',
 }).flatMap(([c, ws]) => ws.split(' ').map((w) => [w, c])));
-const AUDIENCE = ['students', 'startup-credits']; // who an offer is for, not what it does
+const AUDIENCE = ['students', 'startup-credits', 'open-source-maintainers']; // who an offer is for, not what it does
 // Other words for the same thing, for offers outside the category itself ("dynos" are hosting).
 const RELATED = { hosting: /\bdynos?\b|\bdeploy\w*|\bcompute\b|\bweb ?sites?\b|\bweb apps?\b|\bhosting\b/i, databases: /\bpostgres\w*|\bmysql\b|\bsqlite\b|\bmongodb\b|\bdatabases?\b/i };
 // Only these may match our stack notes: the notes are prose, so ordinary words in them mean nothing.

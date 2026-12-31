@@ -1,0 +1,60 @@
+{
+  "id": "jetbrains-oss",
+  "name": "JetBrains for Open Source",
+  "url": "https://www.jetbrains.com/community/opensource/",
+  "summary": "Free IDEs for non-commercial open-source work, and All Products Pack subscriptions for established projects that apply.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "All Products Pack",
+      "value": "Complimentary for established open-source projects",
+      "quote": "we offer complimentary All Products Pack subscriptions",
+      "source": "https://www.jetbrains.com/community/opensource/",
+      "highlight": 1
+    },
+    {
+      "what": "Non-commercial IDEs",
+      "value": "Free for non-commercial open-source work, no application",
+      "quote": "you can use JetBrains IDEs for free. These non-commercial subscriptions provide full access to JetBrains IDEs for personal, non-commercial open-source development. There’s no application or approval process",
+      "source": "https://www.jetbrains.com/community/opensource/",
+      "highlight": 2
+    },
+    {
+      "what": "Who the pack is for",
+      "value": "Maintainers of established, actively developed projects",
+      "quote": "This program is intended for maintainers of established open-source projects with an active development lifecycle and a broad impact on the developer community.",
+      "source": "https://www.jetbrains.com/community/opensource/",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Reviewed one by one",
+      "value": "Each application is reviewed individually",
+      "quote": "Each application is reviewed individually",
+      "source": "https://www.jetbrains.com/community/opensource/",
+      "kind": "watch"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.jetbrains.com/community/opensource/",
+      "title": "JetBrains open source support"
+    }
+  ],
+  "verified_by": "manual",
+  "last_verified": "2026-12-31"
+}

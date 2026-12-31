@@ -1,5 +1,5 @@
 {
-  "ai-coding": ["google-antigravity", "github-copilot-free", "windsurf", "cline", "context7", "opencode", "zed", "warp", "kiro", "kilo-code", "jetbrains-ai-free", "amazon-q-developer", "codex-for-oss", "replit-holiday"],
+  "ai-coding": ["google-antigravity", "github-copilot-free", "windsurf", "cline", "context7", "opencode", "zed", "warp", "kiro", "kilo-code", "jetbrains-ai-free", "amazon-q-developer", "replit-holiday"],
   "ai-image-video": ["stable-diffusion-3-5", "flux-schnell", "wan-2-1", "hunyuanvideo", "workers-ai-images"],
   "auth": ["firebase-auth", "auth0", "clerk", "better-auth", "supertokens", "workos-authkit", "stytch", "logto", "kinde", "zitadel", "propelauth", "authgear"],
   "ci-cd": ["github-actions", "gitlab-ci", "circleci", "azure-pipelines", "bitbucket-pipelines", "buildkite", "codemagic", "zipline"],
@@ -12,6 +12,7 @@
   "llm-apis": ["google-gemini", "openrouter", "groq", "nvidia-build", "cloudflare-workers-ai", "cerebras", "cohere", "vercel-ai-gateway", "sambanova", "alibaba-model-studio"],
   "monitoring": ["sentry", "grafana-cloud", "langfuse", "new-relic", "uptimerobot", "better-stack", "axiom", "honeycomb", "checkly", "healthchecks-io"],
   "networking": ["cloudflare-tunnel", "ngrok", "tailscale"],
+  "open-source-maintainers": ["github-maintainer-benefits", "codex-for-oss", "coderabbit-oss", "sentry-oss", "jetbrains-oss", "cloudflare-alexandria", "github-secure-oss-fund", "grok-builders", "exa-oss", "devin-oss", "neon-oss", "greptile-oss", "hoplite-oss"],
   "oss-alternatives": ["ollama", "excalidraw", "posthog", "coolify", "plausible", "vaultwarden", "umami", "penpot", "forgejo"],
   "public-apis": ["github-rest-api", "mapbox", "coingecko-api", "open-meteo", "hacker-news-api", "virustotal-api", "nominatim", "exchangerate-api", "defillama-api", "openalex"],
   "search-scrape": ["algolia", "firecrawl", "tavily", "exa", "serpapi", "apify", "brave-search-api", "browserbase", "serper", "crawl4ai", "scrapingbee", "scraperapi", "jina-reader", "searxng", "monid", "tinyfish"],

@@ -1,0 +1,72 @@
+{
+  "id": "cloudflare-alexandria",
+  "name": "Cloudflare Project Alexandria",
+  "url": "https://www.cloudflare.com/lp/project-alexandria/",
+  "summary": "Recurring annual Cloudflare credits for non-profit open-source projects that apply.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Credits",
+      "value": "Recurring annual credits",
+      "quote": "Apply to receive recurring annual credits with Project Alexandria.",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/",
+      "highlight": 1
+    },
+    {
+      "what": "Plan upgrade",
+      "value": "Pro, Business or Enterprise",
+      "quote": "Upgrade to Cloudflare Pro, Business, or Enterprise plan.",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/",
+      "highlight": 2
+    },
+    {
+      "what": "More capacity",
+      "value": "More R2 storage for builds and artifacts",
+      "quote": "Increased R2 storage for builds and artifacts.",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/"
+    },
+    {
+      "what": "More requests",
+      "value": "Higher Workers and Pages request limits",
+      "quote": "Increased requests to Cloudflare Workers and Pages.",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/"
+    },
+    {
+      "what": "Licence",
+      "value": "A recognised OSS licence",
+      "quote": "maintain an open source project with a recognized OSS license",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Non-profit only",
+      "value": "Must operate solely on a non-profit basis",
+      "quote": "operate solely on a non-profit basis",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/",
+      "kind": "eligibility"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.cloudflare.com/lp/project-alexandria/",
+      "title": "Project Alexandria"
+    }
+  ],
+  "verified_by": "manual",
+  "last_verified": "2026-12-31"
+}
