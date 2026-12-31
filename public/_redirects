@@ -16,3 +16,5 @@
 /databases/firebase-auth/ /auth/firebase-auth/ 301
 /databases/logto /auth/logto/ 301
 /databases/logto/ /auth/logto/ 301
+/ai-coding/codex-for-oss /open-source-maintainers/codex-for-oss/ 301
+/ai-coding/codex-for-oss/ /open-source-maintainers/codex-for-oss/ 301

@@ -1,0 +1,73 @@
+{
+  "id": "coderabbit-oss",
+  "name": "CodeRabbit for Open Source",
+  "url": "https://www.coderabbit.ai/oss",
+  "summary": "AI pull request reviews free on every public repository, with no application.",
+  "free_type": "free-tier",
+  "limits": [
+    {
+      "what": "Code reviews",
+      "value": "Free on every public repository",
+      "quote": "AI code reviews are free on every public repository",
+      "source": "https://www.coderabbit.ai/oss",
+      "highlight": 1
+    },
+    {
+      "what": "Features",
+      "value": "Team-plan features on unlimited public repos",
+      "quote": "Open-source projects get the former Team plan’s features on unlimited public repositories without a paid subscription or credit card.",
+      "source": "https://docs.coderabbit.ai/management/plans",
+      "highlight": 2
+    },
+    {
+      "what": "Application",
+      "value": "Not needed",
+      "quote": "You can enable free CodeRabbit Review on supported public repositories without an application.",
+      "source": "https://www.coderabbit.ai/oss",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Rate limits",
+      "value": "Vary with the project’s community and popularity",
+      "quote": "vary with the project’s community and popularity.",
+      "source": "https://docs.coderabbit.ai/management/plans",
+      "kind": "watch"
+    },
+    {
+      "what": "Manual trigger",
+      "value": "Some public repos need reviews started by hand",
+      "quote": "Some public repositories need a manual review trigger.",
+      "source": "https://www.coderabbit.ai/oss",
+      "kind": "watch"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": false,
+      "quote": "without a paid subscription or credit card",
+      "source": "https://docs.coderabbit.ai/management/plans"
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.coderabbit.ai/oss",
+      "title": "CodeRabbit for Open Source"
+    },
+    {
+      "url": "https://docs.coderabbit.ai/management/plans",
+      "title": "CodeRabbit plans"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

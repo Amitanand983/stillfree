@@ -177,6 +177,14 @@ const { id, class: cls = '' } = Astro.props;
       <circle cx="34" cy="28" r="3" class="fi" /><circle cx="132" cy="24" r="3" class="fi" />
     </g>
   )}
+  {id === 'open-source-maintainers' && (
+    <g>
+      <rect x="40" y="18" width="80" height="62" rx="10" class="s" />
+      <path d="M80 66 q-22 -13 -22 -27 q0 -10 11 -10 q7 0 11 7 q4 -7 11 -7 q11 0 11 10 q0 14 -22 27 Z" class="g" />
+      <path d="M50 30 l-6 6 l6 6 M110 30 l6 6 l-6 6" class="w" />
+      <circle cx="26" cy="34" r="3" class="fi" /><circle cx="134" cy="26" r="3" class="fi" /><circle cx="132" cy="70" r="3" class="gf" />
+    </g>
+  )}
   {id === 'startup-credits' && (
     <g>
       <path d="M80 16 q18 16 14 46 h-28 q-4 -30 14 -46 Z" class="s" />

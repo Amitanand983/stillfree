@@ -1,0 +1,53 @@
+{
+  "id": "hoplite-oss",
+  "name": "Hoplite for Open Source",
+  "url": "https://hoplite.com/oss",
+  "summary": "Sponsored team access to Hoplite’s cloud coding agents: 5 Team seats and $200 a month in credits.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Seats",
+      "value": "5 Team seats",
+      "quote": "5 Team seats.",
+      "source": "https://hoplite.com/oss",
+      "highlight": 1
+    },
+    {
+      "what": "Credits",
+      "value": "$200 a month",
+      "quote": "$200/mo in credits.",
+      "source": "https://hoplite.com/oss",
+      "highlight": 2
+    },
+    {
+      "what": "Who can apply",
+      "value": "Public, OSI-licensed repos under active maintenance",
+      "quote": "For public, OSI-licensed repositories under active maintenance.",
+      "source": "https://hoplite.com/oss",
+      "kind": "eligibility",
+      "highlight": 3
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://hoplite.com/oss",
+      "title": "Hoplite for Open Source"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

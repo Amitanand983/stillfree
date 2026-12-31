@@ -1,0 +1,74 @@
+{
+  "id": "neon-oss",
+  "name": "Neon Open Source Program",
+  "url": "https://neon.com/programs/open-source",
+  "summary": "Sponsorship through GitHub Sponsors plus Neon and AI Gateway credits for maintained open-source projects.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Sponsorship",
+      "value": "Paid once or monthly over six months",
+      "quote": "Get paid through GitHub Sponsors once or monthly over a six‑month term.",
+      "source": "https://neon.com/programs/open-source",
+      "highlight": 1
+    },
+    {
+      "what": "Credits",
+      "value": "Neon credits and an extended Free plan",
+      "quote": "Use credits and an extended Free plan for your project or anything else you build.",
+      "source": "https://neon.com/programs/open-source",
+      "highlight": 2
+    },
+    {
+      "what": "Who can apply",
+      "value": "Any open-source project developers rely on; Neon use not required",
+      "quote": "No. Any open source project developers rely on can apply, whatever database it uses, if any.",
+      "source": "https://neon.com/programs/open-source",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "GitHub Sponsors needed",
+      "value": "The payment goes to a GitHub Sponsors profile",
+      "quote": "which is where the payment goes.",
+      "source": "https://neon.com/programs/open-source",
+      "kind": "eligibility"
+    },
+    {
+      "what": "Badge",
+      "value": "Show a Neon badge in your README or docs",
+      "quote": "Keep it up for the term",
+      "source": "https://neon.com/programs/open-source",
+      "kind": "watch"
+    },
+    {
+      "what": "No auto-renewal",
+      "value": "Apply again after six months",
+      "quote": "Nothing renews automatically.",
+      "source": "https://neon.com/programs/open-source",
+      "kind": "watch"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://neon.com/programs/open-source",
+      "title": "Neon Open Source Program"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}

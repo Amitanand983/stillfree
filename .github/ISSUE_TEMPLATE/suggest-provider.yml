@@ -39,6 +39,7 @@ body:
         - public-apis
         - startup-credits
         - students
+        - open-source-maintainers
         - Other / new category
     validations:
       required: true

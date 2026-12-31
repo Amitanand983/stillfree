@@ -26,6 +26,7 @@ const TASK: Record<string, string> = {
   monitoring: 'Add basic monitoring for my project with this service on the free plan.',
   'public-apis': 'Add a minimal call to this public API in my project, with caching so I stay well inside the limits.',
   students: 'Help me check whether I qualify for this student offer, what proof I need, and the steps to claim it.',
+  'open-source-maintainers': 'Help me check whether my open-source project qualifies for this programme and draft the application.',
   'startup-credits': 'Help me decide whether I am eligible for this programme and draft my application.',
   templates: 'Start a new project from this template and get it running locally.',
   'oss-alternatives': 'Help me self-host this tool with the simplest setup that works (Docker if available).',

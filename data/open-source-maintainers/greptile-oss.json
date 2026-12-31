@@ -1,0 +1,60 @@
+{
+  "id": "greptile-oss",
+  "name": "Greptile for Open Source",
+  "url": "https://www.greptile.com/open-source",
+  "summary": "Free AI code reviews with all features for non-commercial open-source repositories with 50 or more stars.",
+  "free_type": "application",
+  "limits": [
+    {
+      "what": "Code reviews",
+      "value": "Free for eligible open-source projects",
+      "quote": "Greptile provides free AI code reviews for eligible non-commercial open-source projects.",
+      "source": "https://www.greptile.com/open-source",
+      "highlight": 1
+    },
+    {
+      "what": "Features",
+      "value": "All Greptile features",
+      "quote": "Qualifying repos receive free access to all Greptile features",
+      "source": "https://www.greptile.com/open-source",
+      "highlight": 2
+    },
+    {
+      "what": "Who qualifies",
+      "value": "Public repo, 50+ stars, OSI-approved licence",
+      "quote": "Public GitHub or GitLab repositories with at least 50 stars and an OSI-approved license can qualify.",
+      "source": "https://www.greptile.com/open-source",
+      "kind": "eligibility",
+      "highlight": 3
+    },
+    {
+      "what": "Community projects only",
+      "value": "Not part of a commercial product",
+      "quote": "The repository must be a community project that is not part of a commercial product.",
+      "source": "https://www.greptile.com/open-source",
+      "kind": "eligibility"
+    }
+  ],
+  "category": "open-source-maintainers",
+  "signup": {
+    "card_required": {
+      "value": null
+    },
+    "phone_required": {
+      "value": null
+    }
+  },
+  "regions": {
+    "restricted": {
+      "value": null
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.greptile.com/open-source",
+      "title": "Greptile open source program"
+    }
+  ],
+  "verified_by": "agent+review",
+  "last_verified": "2026-12-31"
+}
