@@ -94,7 +94,7 @@
   "category": "voice",
   "status": "partial",
   "verified_by": "agent+review",
-  "last_verified": "2026-12-30",
+  "last_verified": "2026-12-31",
   "quickstart": {
     "docs_url": "https://github.com/dkaraush/tinyasr"
   }
