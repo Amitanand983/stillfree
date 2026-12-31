@@ -21,8 +21,14 @@
     },
     {
       "what": "More capacity",
-      "value": "Higher Workers and Pages requests and more R2 storage",
+      "value": "More R2 storage for builds and artifacts",
       "quote": "Increased R2 storage for builds and artifacts.",
+      "source": "https://www.cloudflare.com/lp/project-alexandria/"
+    },
+    {
+      "what": "More requests",
+      "value": "Higher Workers and Pages request limits",
+      "quote": "Increased requests to Cloudflare Workers and Pages.",
       "source": "https://www.cloudflare.com/lp/project-alexandria/"
     },
     {

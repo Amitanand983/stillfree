@@ -20,6 +20,12 @@
       "highlight": 2
     },
     {
+      "what": "AI Gateway credits",
+      "value": "For running agents through Neon AI Gateway",
+      "quote": "Use one API to run your agents on frontier and open models with Neon AI Gateway.",
+      "source": "https://neon.com/programs/open-source"
+    },
+    {
       "what": "Who can apply",
       "value": "Any open-source project developers rely on; Neon use not required",
       "quote": "No. Any open source project developers rely on can apply, whatever database it uses, if any.",
@@ -30,21 +36,21 @@
     {
       "what": "GitHub Sponsors needed",
       "value": "The payment goes to a GitHub Sponsors profile",
-      "quote": "which is where the payment goes.",
+      "quote": "The organization or a maintainer has an active GitHub Sponsors profile, which is where the payment goes.",
       "source": "https://neon.com/programs/open-source",
       "kind": "eligibility"
     },
     {
       "what": "Badge",
       "value": "Show a Neon badge in your README or docs",
-      "quote": "Keep it up for the term",
+      "quote": "Show a Neon badge in your README or docs",
       "source": "https://neon.com/programs/open-source",
       "kind": "watch"
     },
     {
       "what": "No auto-renewal",
       "value": "Apply again after six months",
-      "quote": "Nothing renews automatically.",
+      "quote": "Nothing renews automatically. About a month before the term ends, we email you, and you can apply again.",
       "source": "https://neon.com/programs/open-source",
       "kind": "watch"
     }

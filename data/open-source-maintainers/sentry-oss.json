@@ -20,16 +20,28 @@
       "highlight": 2
     },
     {
-      "what": "Plan",
-      "value": "Business features, no term limit",
+      "what": "Term",
+      "value": "No term limit",
       "quote": "No term limit",
       "source": "https://sentry.io/for/open-source/",
       "highlight": 3
     },
     {
-      "what": "Spans and replays",
-      "value": "1B spans, 100K replays",
+      "what": "Features",
+      "value": "Business features",
+      "quote": "Business features",
+      "source": "https://sentry.io/for/open-source/"
+    },
+    {
+      "what": "Replays",
+      "value": "100K",
       "quote": "100K replays",
+      "source": "https://sentry.io/for/open-source/"
+    },
+    {
+      "what": "Spans",
+      "value": "1B",
+      "quote": "1B spans",
       "source": "https://sentry.io/for/open-source/"
     },
     {
